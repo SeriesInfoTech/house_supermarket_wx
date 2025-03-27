@@ -2,7 +2,8 @@
   "pages": [
     "pages/home/home",
     "pages/service/service",
-    "pages/contact/contact"
+    "pages/contact/contact",
+    "pages/house/house"
   ],
   "window": {
     "navigationStyle": "custom",
@@ -33,3 +34,5 @@
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"
 }
+
+
