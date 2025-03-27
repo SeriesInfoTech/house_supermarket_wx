@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/service/service",
+    "pages/contact/contact"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "新宜居",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "list": [{
+      "pagePath": "pages/home/home",
+      "iconPath": "/images/tabs/home.png",
+      "text": "首页",
+      "selectedIconPath": "/images/tabs/home-active.png"
+    },{
+      "pagePath": "pages/service/service",
+      "iconPath": "/images/tabs/service.png",
+      "text": "服务",
+      "selectedIconPath": "/images/tabs/service-active.png"
+    },{
+      "pagePath": "pages/contact/contact",
+      "iconPath": "/images/tabs/us.png",
+      "text": "我们",
+      "selectedIconPath": "/images/tabs/us-active.png"
+    }]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
