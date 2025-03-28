@@ -5,10 +5,13 @@
     "pages/contact/contact",
     "pages/house/house"
   ],
+  "usingComponents": {
+    "van-tag": "@vant/weapp/tag/index"
+  },
   "window": {
-    "navigationStyle": "custom",
+
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "新宜居",
+    "navigationBarTitleText": "",
     "navigationBarBackgroundColor": "#ffffff"
   },
   "tabBar": {
@@ -29,7 +32,7 @@
       "selectedIconPath": "/images/tabs/us-active.png"
     }]
   },
-  "style": "v2",
+  
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"

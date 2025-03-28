@@ -1,2 +1,130 @@
-<!--pages/house/house.wxml-->
-<text>pages/house/house.wxml</text>
+<view class="page">
+    <!-- 渐变背景部分 -->
+    <view class="gradient-section">
+        <!-- 轮播图占位 -->
+        <view class="swiper-placeholder">
+            <view class="swiper-content">
+                <text class="swiper-text">1/8</text>
+            </view>
+        </view>
+
+        <!-- 产证核验标签 -->
+        <view class="cert-tag">
+            <text class="tag-text">产证核验</text>
+            <van-tag type="success" color="rgba(67, 230, 119, 1)">代售</van-tag>
+        </view>
+
+        <!-- 房产信息 -->
+        <view class="house-info">
+            <view class="house-name-container">
+                <text class="name">新投·润华森林云墅</text>
+                <view class="action-icons">
+                    <view class="icon-placeholder">
+                        <image src="/pages/house/image/分享.svg" mode="" />
+                    </view>
+                    <view class="icon-placeholder">
+                        <image src="/pages/house/image/点赞1.svg" mode="" />
+                    </view>
+                </view>
+            </view>
+
+            <view class="house-code">
+                <text class="code-label">房源核验统一编码：</text>
+                <text class="code-value">2024070202372</text>
+            </view>
+        </view>
+
+        <!-- 价格和标签 -->
+
+        <view class="tags">
+            <view class="tag">车位充足</view>
+            <view class="tag">绿化率高</view>
+            <view class="tag">朝南</view>
+        </view>
+
+        <view class="container_price">
+
+            <view class="info-item_price">
+                <view class="value">145.72m²</view>
+                <view class="label">面积</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">三室两厅两卫</view>
+                <view class="label">户型</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">188万</view>
+                <view class="label">总价</view>
+            </view>
+        </view>
+
+
+        <!-- 详细信息 -->
+        <view class="detail-info">
+            <view class="info-item">
+                <text class="info-label">单价</text>
+                <text class="info-value">12901/m²</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">类型</text>
+                <text class="info-value">住宅</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">装修</text>
+                <text class="info-value">精装修</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">小区</text>
+                <text class="info-value">润华森林别墅</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">区域</text>
+                <text class="info-value">红旗区</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">层高</text>
+                <text class="info-value">2.8</text>
+            </view>
+            <view class="info-item">
+                <text class="info-label">层数</text>
+                <text class="info-value">12层</text>
+            </view>
+
+        </view>
+
+        <!-- 地址信息 -->
+        <view class="address-info">
+            <view class="location-icon">
+                <image src="/pages/house/image/地址.svg" mode="" />
+            </view>
+            <text class="address-text">红旗区华兰大道999号</text>
+        </view>
+    </view>
+    <!-- 楼盘信息 -->
+
+
+    <view class="loupan_details">
+        <text class="loupan_tit">楼盘信息</text>
+        <van-row wx:for="{{loupan_details}}" wx:key="index">
+            <van-col span="6" class="info-label">{{item.label}}</van-col>
+            <van-col span="14" offset="4" class="info-value">{{item.value}}</van-col>
+        </van-row>
+    </view>
+
+    <!-- 底部二维码 -->
+    <view class="back_color">
+        <view class="bom_details">
+            <text class="bom_tit">新宜居</text>
+            <text class="bom_val">扫码入群聊购房、谈市场、避大坑</text>
+            <view class="bom_img"><image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode=""/></view>
+        </view>
+    </view>
+
+
+
+
+
+
+</view>
