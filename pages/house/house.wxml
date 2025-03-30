@@ -2,11 +2,16 @@
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
         <!-- 轮播图占位 -->
-        <view class="swiper-placeholder">
-            <view class="swiper-content">
-                <text class="swiper-text">1/8</text>
-            </view>
-        </view>
+        <t-swiper
+  current="{{current}}"
+  autoplay="{{autoplay}}"
+  duration="{{duration}}"
+  interval="{{interval}}"
+  navigation="{{navigation}}"
+  paginationPosition="{{paginationPosition}}"
+  list="{{swiperList}}"
+>
+</t-swiper>
 
         <!-- 产证核验标签 -->
         <view class="cert-tag">
@@ -113,12 +118,266 @@
         </van-row>
     </view>
 
+    <!-- 菜单1 -->
+    <view class="mum_1">
+        <van-row>
+            <block wx:for="{{tabs}}" wx:key="index">
+                <van-col span="{{item.span}}" bindtap="selectItem" data-index="{{index}}">
+                    <view class="mun_row {{currentIndex === index ? 'active' : ''}}">
+                        {{item.name}}
+
+                        <view class="underline" wx:if="{{currentIndex === index}}"></view>
+                    </view>
+                </van-col>
+            </block>
+        </van-row>
+    </view>
+    <!-- 楼盘表 -->
+    <block wx:if="{{currentIndex === 0}}">
+        <view class="estate">
+            <t-row>
+                <t-col span="2" t-class="dark">类型</t-col>
+                <t-col span="2" t-class="dark">></t-col>
+                <t-col span="2" t-class="dark">面积</t-col>
+                <t-col span="2" t-class="dark">></t-col>
+                <t-col span="2" t-class="dark">单元</t-col>
+                <t-col span="2" t-class="dark">></t-col>
+                <t-col span="2" t-class="dark">状态</t-col>
+                <t-col span="2" t-class="dark">></t-col>
+                <t-col span="2" t-class="dark">楼层</t-col>
+                <t-col span="2" t-class="dark">></t-col>
+            </t-row>
+            <view class="loupan_tags">
+                <view class="bac_red"></view>
+                <text>查封</text>
+                <view class="bac_green"></view>
+                <text>待售</text>
+                <view class="bac_blue"></view>
+                <text>已售</text>
+                <view class="bac_park"></view>
+                <text>锁定</text>
+                <view class="bac_yellow"></view>
+                <text>安居房</text>
+                <view class="bac_juhuang"></view>
+                <text>在线抵押</text>
+            </view>
+            <t-tag class="margin-16" variant="light" shape="round" style="font-size: 24rpx; color: #aaaaaa; font-weight: 400; line-height: 35rpx; margin-top: 10rpx; margin-left: 65%;">查看当前楼栋信息</t-tag>
+            <view class="loupan_box">
+                <view class="loupan_xinx">
+                    <text class="louceng">30层</text>
+                    <view class="loupan_right">
+                        <view class="loupan_item">
+                            <view class="loupan_item_name">
+                                <text>A单元 3401</text>
+                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                            </view>
+                            <text class="jushi">三居室</text>
+                            <text class="mianji">121.34m²</text>
+                            <view class="loupan_type">安居房</view>
+                        </view>
+                        <view class="loupan_item">
+                            <view class="loupan_item_name">
+                                <text>A单元 3401</text>
+                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                            </view>
+                            <text class="jushi">三居室</text>
+                            <text class="mianji">121.34m²</text>
+                            <view class="loupan_type">安居房</view>
+                        </view>
+                        <view class="loupan_item">
+                            <view class="loupan_item_name">
+                                <text>A单元 3401</text>
+                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                            </view>
+                            <text class="jushi">三居室</text>
+                            <text class="mianji">121.34m²</text>
+                            <view class="loupan_type">安居房</view>
+                        </view>
+                        <view class="loupan_item">
+                            <view class="loupan_item_name">
+                                <text>A单元 3401</text>
+                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                            </view>
+                            <text class="jushi">三居室</text>
+                            <text class="mianji">121.34m²</text>
+                            <view class="loupan_type">安居房</view>
+                        </view>
+                    </view>
+                </view>
+
+
+            </view>
+        </view>
+    </block>
+    <!-- 销售企业信息 -->
+    <block wx:if="{{currentIndex === 1}}">
+        <view class="gongsi">
+            <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
+                销售企业信息
+            </van-divider>
+            <van-row>
+                <van-col span="8" class="info-label">房源许可证号</van-col>
+                <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="8" class="info-label">经纪机构名称</van-col>
+                <van-col span="8" offset="2" class="info-value">0000000201265</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="8" class="info-label">经纪机构地址</van-col>
+                <van-col span="8" offset="2" class="info-value">0000000201265</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="8" class="info-label">经纪机构联系电话</van-col>
+                <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+            </van-row>
+
+            <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                销售人员信息
+            </van-divider>
+            <view class="gongsi_people">
+                <view class="people_row">
+                    <van-row>
+                        <van-col span="8" class="info-label">姓名</van-col>
+                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+                    </van-row>
+                    <van-row>
+                        <van-col span="8" class="info-label">工作证号</van-col>
+                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+                    </van-row>
+                    <van-row>
+                        <van-col span="8" class="info-label">联系电话</van-col>
+                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+                    </van-row>
+                </view>
+                <view class="people_img">
+
+                </view>
+            </view>
+        </view>
+    </block>
+    <!-- 项目动态 -->
+    <block wx:if="{{currentIndex === 2}}">
+        <view class="block">
+            <t-steps layout="vertical" current="{{current}}" bind:change="onThirdChange">
+                <t-step-item wx:for="{{1}}" wx:key="index" title="{{_.getText(third, index)}}" content="现售备案2025-03-13">
+
+                    <view slot="extra">
+                        <t-row wx:for="{{beian}}" wx:key="index">
+
+                            <t-col wx:if="{{index === 4}}" span='6' t-class="dark" class="text_label">{{item.label}}</t-col>
+
+                            <t-col wx:else span='4' t-class="dark" class="text_label">{{item.label}}</t-col>
+
+                            <t-col span="16" offset="2" t-class="light" class="text_value">{{item.value}}</t-col>
+                        </t-row>
+
+                    </view>
+
+                </t-step-item>
+                <t-step-item wx:for="{{3}}" wx:key="index" title="{{_.getText(third, index)}}" content="预售许可">
+                    <view slot="extra">
+
+                    </view>
+
+
+                </t-step-item>
+
+            </t-steps>
+        </view>
+    </block>
+    <!-- 证书信息 -->
+    <block wx:if="{{currentIndex === 3}}">
+        <view class="zhengshu_details">
+            <view class="zhengshu_top">
+                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                    土地合同信息
+                </van-divider>
+                <van-row>
+                    <van-col span="8" class="info-label">批准机关</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">使用年限</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">土地用途</van-col>
+                    <van-col span="15" offset="1" class="info-value">二类居住用地、城市道路用地、水域、公园绿地、教育设施用地</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">宗地面积</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+
+            </view>
+            <view class="zhengshu_item">
+                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                    建筑用地规范许可证
+                </van-divider>
+                <van-row>
+                    <van-col span="8" class="info-label">许可证号</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">项目名称</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">单位名称</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">发证机关</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">发证日期</van-col>
+                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                </van-row>
+            </view>
+
+        </view>
+    </block>
+    <!-- 户型图 -->
+    <block wx:if="{{currentIndex === 4}}">
+        <view class="huxing_details">
+
+            <block wx:for="{{huxing_tabs}}" wx:key="index">
+                <t-tag class="margin-16" variant="light" shape="round" style="{{huxingTagIndex === index ? 'background-color: #eef3ff; color: #457be9;' : ''}}" bindtap="onTagClick" data-index="{{index}}">
+                    {{item.label}}
+                </t-tag>
+            </block>
+            <view class="card-theme">
+                <swiper class="custom-swiper" current="{{current}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="3" bindchange="onChange">
+
+                    <block wx:for="{{swiperList}}" wx:key="index">
+                        <swiper-item class="huxing_item" bindtap="onImageClick" data-index="{{index}}">
+                            <image src="{{item.image}}" mode="aspectFill" class="swiper-image" style="{{currentImageIndex === index ? 'border: 8rpx solid #007bff;' : ''}}"></image>
+                            <text>二室一厅一厨一卫 77.94m²</text>
+                            <text>2室1厅1厨1卫</text>
+                        </swiper-item>
+                    </block>
+
+                </swiper>
+            </view>
+
+            <view class="big-img">
+
+            </view>
+
+        </view>
+    </block>
+
+
     <!-- 底部二维码 -->
     <view class="back_color">
         <view class="bom_details">
             <text class="bom_tit">新宜居</text>
             <text class="bom_val">扫码入群聊购房、谈市场、避大坑</text>
-            <view class="bom_img"><image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode=""/></view>
+            <view class="bom_img">
+                <image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode="" />
+            </view>
         </view>
     </view>
 

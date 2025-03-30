@@ -1,4 +1,13 @@
 // pages/house/house.js
+const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
+const swiperList = [
+  `${imageCdn}/swiper1.png`,
+  `${imageCdn}/swiper2.png`,
+  `${imageCdn}/swiper1.png`,
+  `${imageCdn}/swiper2.png`,
+  `${imageCdn}/swiper1.png`,
+];
+
 Page({
 
   /**
@@ -70,9 +79,95 @@ Page({
             label: "备注",
             value: "无"
         }
-    ]
+    ],
+    currentIndex: 0,
+    tabs: [
+        { name: "楼盘表", span: 4 },
+        { name: "销售企业信息", span: 7 },
+        { name: "项目动态", span: 5 },
+        { name: "证书信息", span: 5 },
+        { name: "户型图", span: 3 }
+      ],
+    //   项目动态
+    current: 3,
+    beian: [
+        { label: "备案证号", value: "" },
+        { label: "备案日期", value: "" },
+        { label: "备案套数", value: "" },
+        { label: "备案栋数", value: "" },
+        { label: "住宅备案均价", value: "" },
+        { label: "销售状态", value: "" },
+        { label: "建筑面积", value: "" },
+        { label: "售楼地址", value: "新乡市红旗区共妹子华南打到" },
+        { label: "售楼电话", value: "" }
+      ],
+    //   户型图
+    current: 0, 
+    
+    swiperList: [
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' },
+      { image: 'https://tse1-mm.cn.bing.net/th/id/OIP-C.lNpiATU3Oe6JQm15QutpFQHaE7?w=273&h=182&c=7&r=0&o=5&dpr=1.3&pid=1.7' }
+    ],
+    huxing_tabs:[
+        { label: '全部(5)' },
+      { label: '二居(5)' },
+      { label: '三居(5)' }
+    ],
+    huxingTagIndex: 0,
+    currentImageIndex: -1,
+    // 上方轮播图
+    current: 2,
+    autoplay: true,
+    duration: 500,
+    interval: 5000,
+    paginationPosition: 'bottom-right',
+    swiperList,
+    navigation: { type: 'fraction' },
   },
+//   tab
+  selectItem: function(e) {
+      this.setData({
+          currentIndex: parseInt(e.currentTarget.dataset.index)
+      })
+      
+  },
+//   项目动态
+// onFirstChange(e) {
+//       this.setData({ first: e.detail.current });
+//     },
+//     onSecondChange(e) {
+//       this.setData({ second: e.detail.current });
+//     },
+//     onThirdChange(e) {
+//       this.setData({ third: e.detail.current });
+//     },
 
+// 户型图
+onChange(e) {
+    console.log('Current Swiper Index:', e.detail.current);
+    this.setData({
+      current: e.detail.current
+    });
+  },
+  onTagClick(e) {
+    const index = e.currentTarget.dataset.index; 
+    this.setData({
+      huxingTagIndex: index
+    });
+  },
+  onImageClick(e) {
+      const index = e.currentTarget.dataset.index;
+      this.setData({
+        currentImageIndex: index
+      })
+  },
   /**
    * 生命周期函数--监听页面加载
    */

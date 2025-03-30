@@ -1,0 +1,14 @@
+<!--components/industry/industry.wxml-->
+<view class="content-title">行业信息</view>
+<view class="content-item">
+  <block wx:for="{{itemList}}" wx:key="id">
+    <view class="content-item-box" bindtag='onTtemTap' data-id="{{item.id}}">
+      <view class="icon-item">
+        <image src="{{item.src}}" class="icon"></image>
+      </view>
+      <view class="detail-title">
+        <text>{{item.title}}</text>
+      </view>
+    </view>
+  </block>
+</view>
