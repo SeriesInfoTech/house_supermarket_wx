@@ -1,0 +1,157 @@
+<view class="page">
+    <!-- 渐变背景部分 -->
+    <view class="gradient-section">
+        <!-- 轮播图占位 -->
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{swiperList}}">
+        </t-swiper>
+
+
+
+
+        <!-- 房产信息 -->
+        <view class="house-info">
+            <view class="house-name-container">
+                <view class="house_tag">
+                    <text class="name">新投·润华森林云墅</text>
+                    <!-- 产证核验标签 -->
+                    <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">待售</t-tag>
+                    <t-tag class="margin-16" theme="warning" style="background-color: #fcc629;border: #fcc629; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">经纪房源</t-tag>
+                </view>
+
+                <view class="action-icons">
+                    <view class="icon-placeholder">
+                        <image src="/images/tag_image/分享.svg" mode="" />
+                    </view>
+                    <view class="icon-placeholder">
+                        <image src="/images/tag_image/点赞1.svg" mode="" />
+                    </view>
+                </view>
+            </view>
+
+            <view class="house-code">
+                <text class="code-label">房源核验统一编码：</text>
+                <text class="code-value">2024070202372</text>
+            </view>
+        </view>
+
+
+        <view class="container_price">
+
+            <view class="info-item_price">
+                <view class="value">145.72m²</view>
+                <view class="label">面积</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">三室两厅两卫</view>
+                <view class="label">户型</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">188万</view>
+                <view class="label">总价</view>
+            </view>
+        </view>
+
+
+        <!-- 详细信息 -->
+        <view class="detail-info">
+            <t-row wx:for="{{base_details}}" wx:key="{{item.index}}" class="t-row">
+                <t-col span="4" t-class="dark" class="info-label">{{item.label}}</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{item.value}}</t-col>
+            </t-row>
+        </view>
+
+        <!-- 地址信息 -->
+        <view class="address-info">
+            <view class="location-icon">
+                <image src="/images/tag_image/地址.svg" mode="" />
+            </view>
+            <text class="address-text">红旗区华兰大道999号</text>
+        </view>
+    </view>
+
+
+    <!-- 挂牌信息 -->
+    <view class="guapai_xinx">
+        <text>挂牌信息</text>
+        <t-divider />
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">装修层度</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">无</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">房屋性质</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">无</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">户型结构</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">无</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">挂牌价</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">无</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">挂牌价历史</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">无</t-col>
+        </t-row>
+    </view>
+    <!-- 公司信息 -->
+    <view class="firm">
+        <view class="firm_tag1">
+            <image src="/images/tag_image/信用.svg" mode="" />
+            <text>新乡市xx不动产经济有限公司</text>
+        </view>
+        <text class="zhongjian">备案编号：3302810042x</text>
+        <text class="zhongjian">地址：红旗区华兰大道999号</text>
+        <view class="firm_tag2">
+            <image src="/images/tag_image/电话.svg" mode="" />
+            <text>18839280145</text>
+        </view>
+    </view>
+
+    <!-- 人员信息 -->
+    <view class="personnel">
+        <view class="per_box">
+            <t-avatar class="avatar-example" image="{{image}}" />
+            <view class="personnel_right">
+                <text class="personnel_gongsi">红旗区xx房源经济公司</text>
+                <view class="name">
+                    <text>李旭吧</text>
+                    <t-tag class="margin-16" variant="light" style="letter-spacing: 1rpx;">经济人</t-tag>
+                </view>
+                <text class="personnel_zhengshu">工作证号：0000000000000xxx</text>
+            </view>
+        </view>
+        <view class="personnel_dianhua">
+            <image src="/images/tag_image/电话2.svg" mode="" />
+        </view>
+    </view>
+    <!-- 户型图 -->
+    <view class="huxingtu">
+        <text>户型图</text>
+        <t-divider />
+        <view class="huxingtu_img">
+            <image src="" mode="" />
+            <text>三房二厅一厨二卫119.44㎡3室2厅1厨2卫</text>
+        </view>
+    </view>
+
+    <!-- 底部二维码 -->
+    <view class="back_color">
+        <view class="bom_details">
+            <text class="bom_tit">新宜居</text>
+            <text class="bom_val">扫码入群聊购房、谈市场、避大坑</text>
+            <view class="bom_img">
+                <image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode="" />
+            </view>
+        </view>
+    </view>
+
+
+
+
+
+
+</view>

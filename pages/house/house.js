@@ -7,13 +7,27 @@ const swiperList = [
   `${imageCdn}/swiper2.png`,
   `${imageCdn}/swiper1.png`,
 ];
-
+// 筛选
+import ActionSheet, { ActionSheetTheme } from 'tdesign-miniprogram/action-sheet/index';
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    //详细信息
+    xiangxi:[
+        { label: "单价", value: "12901/m²" },
+        { label: "类型", value: "住宅" },
+        { label: "装修", value: "精装修" },
+        { label: "小区", value: "润华森林别墅" },
+        { label: "区域", value: "红旗区" },
+        { label: "层高", value: "2.8m" },
+        { label: "层数", value: "12层" },
+    ],
+
+
+    // 楼盘
     loupan_details: [
         {
             label: "开发商",
@@ -167,6 +181,51 @@ onChange(e) {
       this.setData({
         currentImageIndex: index
       })
+  },
+//   筛选类型
+typeAction() {
+    ActionSheet.show({
+      theme: ActionSheetTheme.List,
+      selector: '#t-action-sheet',
+      context: this,
+      items: [
+        {
+          label: '住宅',
+        },
+        {
+          label: '办公',
+        },
+        {
+          label: '商业',
+        },
+        
+      ],
+    });
+  },
+// 筛选面积
+areaAction() {
+    ActionSheet.show({
+      theme: ActionSheetTheme.List,
+      selector: '#t-action-sheet',
+      context: this,
+      items: [
+        {
+          label: '90m²以下',
+        },
+        {
+          label: '90-120m²',
+        },
+        {
+          label: '120-140m²',
+        },
+        {
+            label: '140m²以上'
+        }
+      ],
+    });
+  },
+  handleSelected(e) {
+    console.log(e.detail.selected.label);
   },
   /**
    * 生命周期函数--监听页面加载

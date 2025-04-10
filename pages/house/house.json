@@ -1,4 +1,4 @@
-{
+{   "component": true,
     "usingComponents": {
         "van-cell": "@vant/weapp/cell/index",
         "van-cell-group": "@vant/weapp/cell-group/index",
@@ -15,5 +15,7 @@
         "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav"
     },
     "navigationBarTitleText": "商品房",
-    "navigationBarBackgroundColor": "#e3ecfd"
+    "navigationBarBackgroundColor": "#1F6CED",
+    "navigationBarTextStyle": "white"
+    
 }

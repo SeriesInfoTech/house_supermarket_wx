@@ -1,34 +1,28 @@
+<!-- 筛选弹出框 -->
+<t-action-sheet id="t-action-sheet" usingCustomNavbar bind:selected="handleSelected"/>
 <view class="page">
+    
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
         <!-- 轮播图占位 -->
-        <t-swiper
-  current="{{current}}"
-  autoplay="{{autoplay}}"
-  duration="{{duration}}"
-  interval="{{interval}}"
-  navigation="{{navigation}}"
-  paginationPosition="{{paginationPosition}}"
-  list="{{swiperList}}"
->
-</t-swiper>
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{swiperList}}">
+        </t-swiper>
 
-        <!-- 产证核验标签 -->
-        <view class="cert-tag">
-            <text class="tag-text">产证核验</text>
-            <van-tag type="success" color="rgba(67, 230, 119, 1)">代售</van-tag>
-        </view>
 
         <!-- 房产信息 -->
         <view class="house-info">
             <view class="house-name-container">
-                <text class="name">新投·润华森林云墅</text>
+                <view class="house_tag">
+                    <text class="name">新投·润华森林云墅</text>
+                    <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">待售</t-tag>
+                </view>
+
                 <view class="action-icons">
                     <view class="icon-placeholder">
-                        <image src="/pages/house/image/分享.svg" mode="" />
+                        <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
                     <view class="icon-placeholder">
-                        <image src="/pages/house/image/点赞1.svg" mode="" />
+                        <image src="/images/tag_image/点赞1.svg" mode="" />
                     </view>
                 </view>
             </view>
@@ -41,11 +35,11 @@
 
         <!-- 价格和标签 -->
 
-        <view class="tags">
+        <!-- <view class="tags">
             <view class="tag">车位充足</view>
             <view class="tag">绿化率高</view>
             <view class="tag">朝南</view>
-        </view>
+        </view> -->
 
         <view class="container_price">
 
@@ -68,41 +62,16 @@
 
         <!-- 详细信息 -->
         <view class="detail-info">
-            <view class="info-item">
-                <text class="info-label">单价</text>
-                <text class="info-value">12901/m²</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">类型</text>
-                <text class="info-value">住宅</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">装修</text>
-                <text class="info-value">精装修</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">小区</text>
-                <text class="info-value">润华森林别墅</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">区域</text>
-                <text class="info-value">红旗区</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">层高</text>
-                <text class="info-value">2.8</text>
-            </view>
-            <view class="info-item">
-                <text class="info-label">层数</text>
-                <text class="info-value">12层</text>
-            </view>
-
+            <van-row wx:for="{{xiangxi}}" wx:key="index">
+            <van-col span="6" class="info-label">{{item.label}}</van-col>
+            <van-col span="14" offset="4" class="info-value">{{item.value}}</van-col>
+        </van-row>
         </view>
 
         <!-- 地址信息 -->
         <view class="address-info">
             <view class="location-icon">
-                <image src="/pages/house/image/地址.svg" mode="" />
+                <image src="/images/tag_image/地址.svg" mode="" />
             </view>
             <text class="address-text">红旗区华兰大道999号</text>
         </view>
@@ -133,18 +102,19 @@
         </van-row>
     </view>
     <!-- 楼盘表 -->
+
     <block wx:if="{{currentIndex === 0}}">
         <view class="estate">
             <t-row>
-                <t-col span="2" t-class="dark">类型</t-col>
+                <t-col span="2" t-class="dark" bind:tap="typeAction">类型</t-col>
                 <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark">面积</t-col>
+                <t-col span="2" t-class="dark" bind:tap="areaAction">面积</t-col>
                 <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark">单元</t-col>
+                <t-col span="2" t-class="dark" bind:tap="">单元</t-col>
                 <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark">状态</t-col>
+                <t-col span="2" t-class="dark" bind:tap="">状态</t-col>
                 <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark">楼层</t-col>
+                <t-col span="2" t-class="dark" bind:tap="">楼层</t-col>
                 <t-col span="2" t-class="dark">></t-col>
             </t-row>
             <view class="loupan_tags">

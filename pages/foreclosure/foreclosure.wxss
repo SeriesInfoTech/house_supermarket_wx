@@ -1,0 +1,624 @@
+/* pages/foreclosure/foreclosure.wxss */
+/* 页面整体样式 */
+page {
+
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* 页面容器 */
+.page {
+    box-sizing: border-box;
+    background-color: #fafafa;
+}
+
+/* 渐变背景样式 */
+.gradient-section {
+    /* background: linear-gradient(to bottom, #dce7fc, #f1f5fe); */
+    background-color: #ffffff;
+    border-radius: 0 0 20rpx 20rpx;
+    /* 可选：底部圆角 */
+}
+
+/* 其他样式保持不变 */
+
+
+/* 轮播图占位 */
+.img {
+    width: 100%;
+    height: 100%;
+}
+
+/* 产证核验标签 */
+.cert-tag {
+    padding: 30rpx;
+    padding-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag-text {
+    display: inline-block;
+    padding: 8rpx 20rpx;
+    background-color: #e8faf7;
+    color: #4ebabd;
+    font-size: 24rpx;
+    border-radius: 9.3rpx;
+    border: 0.5rpx solid #4ebabd;
+    margin-right: 30rpx;
+    letter-spacing: 1rpx;
+
+}
+
+.tag-text2 {
+    background-color: #fcecec;
+    color: #FC5252;
+    border: 0.5rpx solid;
+    margin-right: 0;
+}
+
+
+/* 房产信息 */
+.house-info {
+    padding: 30rpx;
+    padding-bottom: 20rpx;
+    border-bottom: 1rpx solid #eee;
+    
+}
+
+/* 房产名称和图标的外层容器 */
+.house-name-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 30rpx 0 0;
+    margin-bottom: 20rpx;
+}
+
+.tot_name {
+    margin-top: -14rpx;
+
+}
+
+/* 房产名称 */
+.name {
+    font-size: 36rpx;
+    font-weight: 400;
+    color: #666666;
+    margin-top: -15rpx;
+}
+
+/* 图标容器 */
+.action-icons {
+    display: flex;
+    align-items: center;
+    gap: 20rpx;
+    margin-top: -9rpx;
+}
+
+/* 单个图标容器 */
+.icon-placeholder {
+    width: 40rpx;
+    height: 40rpx;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* 图标 */
+.icon-placeholder image {
+    width: 36rpx;
+    height: 36rpx;
+}
+
+.house-code {
+    font-size: 20rpx;
+    color: #666;
+    margin-top: -15rpx;
+    letter-spacing: 1rpx;
+}
+
+.code-label {
+    color: #999;
+    font-size: 20rpx;
+}
+
+.code-value {
+    color: #999;
+}
+
+
+
+
+
+
+
+/* 详细信息 */
+.detail-info {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 30rpx;
+}
+
+.info-item {
+    width: 50%;
+    margin-bottom: 30rpx;
+}
+
+.info-label {
+    font-size: 26rpx;
+    color: #AAAAAA;
+    display: block;
+    margin-bottom: 8rpx;
+}
+
+.info-value {
+    font-size: 26rpx;
+    color: #777777;
+    display: block;
+}
+
+
+/* 基础信息 */
+.base_details {
+    padding: 0 30rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.base_left {
+    flex-grow: 1;
+    display: block;
+}
+
+.zixun {
+    background-color: #d6363b;
+    border-radius: 20rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 4rpx;
+    padding: 15rpx;
+    margin-left: 30rpx;
+}
+
+.zixun .zixun_text1 {
+    color: #ffffff;
+    font-size: 36rpx;
+    font-weight: bold;
+    letter-spacing: 4rpx;
+}
+
+.zixun .zixun_text2 {
+    color: #ffffff;
+    font-size: 24rpx;
+}
+
+.base_label {
+    color: #AAAAAA;
+    font-size: 26rpx;
+}
+
+.base_value {
+    color: #777777;
+    font-size: 26rpx;
+}
+
+.base_left .t-row {
+    margin-bottom: 10rpx;
+}
+
+/* 地址信息 */
+.address {
+    padding: 0 30rpx;
+    display: flex;
+    align-items: center;
+}
+
+.address-info {
+    display: flex;
+    align-items: center;
+    /* padding: 0 30rpx 30rpx 30rpx; */
+    /* margin-top: -20rpx; */
+}
+
+.location-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.location-icon image {
+    width: 30rpx;
+    height: 30rpx;
+    margin-right: 20rpx;
+}
+
+.address-text {
+    font-size: 26rpx;
+    color: #777777;
+}
+
+/* 发布机构 */
+.jigou {
+    padding: 20rpx 30rpx;
+    margin-top: 30rpx;
+
+}
+
+.jigou_xinx {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jigou_box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jigou_box .jigou_img {
+    width: 70rpx;
+    height: 70rpx;
+}
+
+.jigou_box .jigou_img image {
+    width: 100%;
+    height: 100%;
+}
+
+.jigou_phone {
+    width: 60rpx;
+    height: 60rpx;
+    background-color: #D3ECFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.jigou_phone image {
+    width: 30rpx;
+    height: 30rpx;
+}
+
+.jigou_de {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 6rpx;
+    margin-left: 22rpx;
+}
+
+.jigou_name {
+    color: #666666;
+    font-size: 22rpx;
+}
+
+.pro_name {
+    color: #666666;
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.jigou_tit {
+    color: #777777;
+    font-weight: 700;
+    font-size: 28rpx;
+    letter-spacing: 1rpx;
+}
+
+/* 竞拍流程 */
+.liucheng {
+    padding: 20rpx 30rpx;
+    margin-top: 30rpx;
+}
+
+.liucheng_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.more_help {
+    color: #666666;
+    font-size: 22rpx;
+    letter-spacing: 1rpx;
+    font-weight: 400;
+}
+
+.liucheng_tag {
+    width: 41rpx;
+    height: 41rpx;
+    background-image: url('https://img.js.design/assets/img/67e147a627277df437ec443d.png#e6fb5514f7acc2959ff0ea3f8d5df40d');
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    line-height: 41rpx;
+    color: #888888;
+    font-size: 17.54rpx;
+    letter-spacing: 1.57rpx;
+
+}
+
+.liucheng_item {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+}
+
+.liucheng_item text {
+    color: #666666;
+    font-size: 22.32rpx;
+    letter-spacing: 1rpx;
+    width: 120rpx;
+}
+
+.jiantou image {
+    width: 35rpx;
+    height: 67rpx;
+}
+
+.liucheng_bom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: stretch;
+    align-items: center;
+    gap: 10rpx;
+}
+
+.unline {
+    padding: 0 150rpx;
+}
+
+.custom-divider {
+    --td-divider-content-font-size: 30rpx;
+    --td-divider-content-color: #666666;
+    --td-divider-color: #666666;
+}
+
+/* 菜单1 */
+/* 基础样式 */
+.mum_1 {
+    color: rgba(102, 102, 102, 1);
+    font-family: "思源黑体";
+    font-weight: 400;
+    font-size: 26rpx;
+    /* padding: 0 0 0 30rpx; */
+}
+
+.mun_row {
+    text-align: center;
+    padding: 15rpx 0;
+    position: relative;
+    /* 让下划线可以绝对定位 */
+}
+
+/* 选中状态 */
+.mun_row.active {
+    font-size: 30rpx;
+    color: rgba(102, 102, 102, 1);
+}
+
+/* 下划线样式 */
+.underline {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    /* 控制下划线宽度 */
+    height: 4rpx;
+    background-color: #007aff;
+    /* 蓝色下划线 */
+    border-radius: 2rpx;
+}
+
+
+
+
+/* 证书信息 */
+
+.zhengshu_item {
+    border: 1px solid #efefef;
+    border-radius: 8rpx;
+    box-shadow: 1rpx 1rpx 15rpx #ddd;
+    padding: 0 30rpx 30rpx 30rpx;
+    margin-top: 20rpx;
+}
+
+/* 拍品介绍 */
+.jieshao {
+    padding: 0 30rpx;
+}
+
+.container_price {
+    display: flex;
+    align-items: center;
+    gap: 80rpx;
+    margin-bottom: 20rpx;
+}
+
+.info-label {
+    color: #AAAAAA;
+    letter-spacing: 1rpx;
+}
+
+
+.info-item_price .value {
+    color: #F9A159;
+    font-size: 40rpx;
+    font-weight: 600;
+}
+
+.info-item_price .label {
+    font-size: 26rpx;
+    color: rgba(170, 170, 170, 1);
+}
+
+.info-value {
+    color: #777777;
+    letter-spacing: 1rpx;
+}
+
+.info-item_price {
+    margin-top: -10rpx;
+}
+
+/* 竞拍公告 */
+.gonggao {}
+
+.gonggao_tit {
+    color: #222222;
+    font-size: 37.2rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    font-family: "Source Han Serif", "Noto Serif CJK SC", "SimSun", "Songti SC", serif;
+}
+
+/* 竞拍历史 */
+.history {
+    padding: 0 30rpx;
+}
+
+.liupai_tag {
+    display: flex;
+    align-items: center;
+    background-color: #EC543E;
+    padding: 10rpx 20rpx 10rpx 15rpx;
+    width: 140rpx;
+    height: 35rpx;
+    border-radius: 10rpx 25rpx 25rpx 10rpx;
+}
+
+.liupai_tag view {
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    width: 20rpx;
+    height: 20rpx;
+    margin-right: 10rpx;
+}
+
+.liupai_tag text {
+    color: #FFFFFF;
+    font-size: 24.18rpx;
+    letter-spacing: 0rpx;
+    font-family: "Source Han Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.liupai_item {
+    height: 171.1rpx;
+    /* background-color: aqua; */
+    
+}
+.liupai_item .liupai_line {
+    width: 1rpx;
+    height: 86rpx;
+    background-color: #ED6551;
+    margin-right: 27rpx;
+    margin-left: 24rpx;
+}
+.liupai_xinx {
+    display: flex;
+    align-items: center;
+    margin-top: 13rpx;
+}
+.liupai_time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 100rpx;
+    color: #555555;
+    font-size: 24.18rpx;
+    letter-spacing: 0rpx;
+    gap: 11rpx;
+    font-size: 400;
+}
+.liupai_price .txt1 {
+    color: #777777;
+    font-size: 16.74rpx;
+    letter-spacing: 0rpx;
+    margin-right: 15rpx;
+}
+.liupai_price .txt2 {
+    color: #ED6551;
+    font-weight: 700;
+    font-size: 24.18rpx;
+}
+.liupai_price .txt3 {
+    color: #ED6551;
+    font-size: 16.74rpx;
+    letter-spacing: 0rpx;
+}
+/* 费用说明 */
+.fee {
+    background-color: #ffffff;
+    padding: 0 30rpx;
+}
+
+/* 底部 */
+.back_color {
+    background: linear-gradient(to right, #ffffff 0%, #e5f1ff 50%, #ffffff 100%);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 0;
+    letter-spacing: 1rpx;
+    /* position: fixed;
+    bottom: 0;
+    left: 0; */
+}
+
+.bom_details {
+    color: rgba(102, 102, 102, 1);
+    font-weight: 400;
+    font-style: "花园明朝体";
+    font-size: 40rpx;
+    display: flex;
+    /* 添加flex布局 */
+    align-items: center;
+    /* 垂直居中 */
+    flex-wrap: nowrap;
+    /* 防止换行 */
+}
+
+.bom_tit {
+    /* background-color: green; */
+    margin-right: 20rpx;
+    /* 添加右边距分隔元素 */
+}
+
+.bom_val {
+    color: rgba(153, 153, 153, 1);
+    font-weight: 400;
+    font-size: 20rpx;
+    line-height: 1;
+    /* 修改行高 */
+    /* background-color: hotpink; */
+    margin-right: 20rpx;
+    /* 添加右边距分隔元素 */
+    white-space: nowrap;
+    /* 防止文字换行 */
+}
+
+.bom_img {
+    width: 60rpx;
+    height: 60rpx;
+    /* background-color: indigo; */
+    display: flex;
+    /* 使用flex使图片居中 */
+    align-items: center;
+    justify-content: center;
+}
+
+.bom_img image {
+    width: 100%;
+    height: 100%;
+}

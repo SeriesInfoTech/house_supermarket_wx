@@ -10,6 +10,27 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/lease/lease",
+          "pathName": "pages/lease/lease",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/foreclosure/foreclosure",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "pages/twohand/twohand",
+          "pathName": "pages/twohand/twohand",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/house/house",
           "pathName": "pages/house/house",
           "query": "name=商品房",

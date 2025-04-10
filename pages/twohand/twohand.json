@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+
+  },
+    "navigationBarTitleText": "二手房",
+    "navigationBarBackgroundColor": "#1F6CED",
+    "navigationBarTextStyle": "white"
+}

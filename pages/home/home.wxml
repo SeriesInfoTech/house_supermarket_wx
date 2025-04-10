@@ -10,7 +10,7 @@
 </view>
 <view class="home-function">
 
-    <navigator class="home-function_item1" url='/pages/house/house' open-type="navigate">
+    <navigator class="home-function_item1">
         <text class="home-function_title">商品房</text>
         <text class="home-function_subtitle">热门品质新房</text>
         <view class="home-function_icon">

@@ -1,4 +1,5 @@
 /* 页面整体样式 */
+
 page {
 
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -9,13 +10,12 @@ page {
 
 /* 页面容器 */
 .page {
-    padding-bottom: 40rpx;
     box-sizing: border-box;
 }
 
 /* 渐变背景样式 */
 .gradient-section {
-    background: linear-gradient(to bottom, #dce7fc, #f1f5fe);
+    /* background: linear-gradient(to bottom, #dce7fc, #f1f5fe); */
     border-radius: 0 0 20rpx 20rpx;
     /* 可选：底部圆角 */
 }
@@ -28,24 +28,11 @@ page {
     width: 100%;
     height: 100%;
   }
-
-/* 产证核验标签 */
-.cert-tag {
-    padding: 30rpx;
-    padding-bottom: 0;
+.house_tag .margin-16 {
+    margin-bottom: 10rpx;
+    margin-left: 20rpx;
 }
 
-.tag-text {
-    display: inline-block;
-    padding: 8rpx 20rpx;
-    background-color: #e8faf7;
-    color: #4ebabd;
-    font-size: 24rpx;
-    border-radius: 6rpx;
-    border: 1rpx solid #4ebabd;
-    margin-right: 30rpx;
-
-}
 
 /* 房产信息 */
 .house-info {
@@ -73,6 +60,7 @@ page {
     font-weight: bold;
     color: #333;
     margin-top: -15rpx;
+    letter-spacing: 1rpx;
 }
 
 /* 图标容器 */
@@ -109,6 +97,7 @@ page {
     font-size: 20rpx;
     color: #666;
     margin-top: -15rpx;
+    letter-spacing: 1rpx;
 }
 
 .code-label {
@@ -124,7 +113,7 @@ page {
 /* 价格和标签 */
 
 
-.tags {
+/* .tags {
     display: flex;
     gap: 16rpx;
     margin-left: 30rpx;
@@ -138,13 +127,14 @@ page {
     font-size: 12rpx;
     color: #6a99f2;
     margin-top: -10rpx;
-}
+} */
 
 .container_price {
     padding: 10rpx 110rpx 10rpx 30rpx;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    letter-spacing: 1rpx;
 }
 
 .info-item_price {
@@ -164,27 +154,25 @@ page {
 
 /* 详细信息 */
 .detail-info {
-    display: flex;
-    flex-wrap: wrap;
+    letter-spacing: 1rpx;
     padding: 0 30rpx;
 }
 
-.info-item {
-    width: 50%;
-    margin-bottom: 30rpx;
-}
+
 
 .info-label {
     font-size: 26rpx;
-    color: #999;
+    color: #AAAAAA;
     display: block;
     margin-bottom: 8rpx;
+    letter-spacing: 1rpx;
 }
 
 .info-value {
     font-size: 26rpx;
-    color: #333;
+    color: #777777;
     display: block;
+    letter-spacing: 1rpx;
 }
 
 /* 地址信息 */
@@ -192,7 +180,7 @@ page {
     display: flex;
     align-items: center;
     padding: 0 30rpx 30rpx 30rpx;
-    margin-top: -20rpx;
+    margin-top: 20rpx;
 }
 
 .location-icon {
@@ -502,6 +490,9 @@ page {
     align-items: center;
     justify-content: center;
     padding: 20rpx 0;
+    /* position: fixed;
+    bottom: 0;
+    left: 0; */
 }
 
 .bom_details {
@@ -510,11 +501,9 @@ page {
     font-style: "花园明朝体";
     font-size: 40rpx;
     display: flex;
-    /* 添加flex布局 */
     align-items: center;
-    /* 垂直居中 */
     flex-wrap: nowrap;
-    /* 防止换行 */
+    letter-spacing: 1rpx;
 }
 
 .bom_tit {
