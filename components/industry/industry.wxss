@@ -38,6 +38,7 @@
 .detail-title {
   display: block;
   width: 100%;
+  height: 30rpx;
   font-size: 19rpx;
   font-weight: 400;
   letter-spacing: 2rpx;

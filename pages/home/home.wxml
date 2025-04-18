@@ -5,12 +5,15 @@
         <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="" />
     </view>
 
-    <text class="home-theme__title">Hi~欢迎使用新宜居</text>
-    <text class="home-theme__subtitle">尽情挑选喜欢的房源吧~</text>
+    <text class="home-theme__title">新宜居</text>
+    <!-- <text class="home-theme__subtitle">尽情挑选喜欢的房源吧~</text> -->
 </view>
 <view class="home-function">
 
-    <navigator class="home-function_item1">
+
+
+    <navigator class="home-function_item1" url='/pages/houseSelect/houseSelect' open-type="navigate">
+
         <text class="home-function_title">商品房</text>
         <text class="home-function_subtitle">热门品质新房</text>
         <view class="home-function_icon">
@@ -19,16 +22,16 @@
     </navigator>
 
     <view class="home-function_item2">
-        <view class="home-function_item2_box1">
+        <navigator class="home-function_item2_box1" url="/pages/secondHouse/secondHouse">
             <view class="home-function_icon1">
                 <image src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" mode="" />
             </view>
             <text class="home-function_title2">二手房</text>
             <text class="home-function_subtitle">高性价比二手好房</text>
 
-        </view>
+        </navigator>
         <view class="home-function_item2_box2">
-            <view class="home-function_icon2">
+            <view class="home-function_icon2" bindtap="gotoGuaranteeHouse">
                 <image src="/images/functions/fapaifen.png" mode="" />
             </view>
             <text class="home-function_title2">保障房</text>
@@ -39,21 +42,21 @@
     </view>
 
     <view class="home-function_item3">
-        <view class="home-function_item2_box3">
+        <navigator class="home-function_item2_box3" url="/pages/houseMarket/houseMarket">
             <view class="home-function_icon3">
                 <image src="https://img.js.design/assets/img/67de5f0300e033a5601019c3.png#49f07233d316792cec711a0ceaaf3e6e" mode="" />
             </view>
             <text class="home-function_title2">房源超市</text>
             <text class="home-function_subtitle">热门品质新房</text>
 
-        </view>
-        <view class="home-function_item2_box4">
+        </navigator>
+        <navigator class="home-function_item2_box4" url="/pages/houseRent/houseRent">
             <view class="home-function_icon4">
                 <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" mode="" />
             </view>
             <text class="home-function_title2">租赁</text>
             <text class="home-function_subtitle">超多房源随时租</text>
-        </view>
+        </navigator>
     </view>
 </view>
 <view class="home-function1">

@@ -1,2 +1,24 @@
 <!--pages/service/service.wxml-->
-<text>pages/service/service.wxml</text>
+<view class="container">
+  <!-- <view class="fixed-title"><text>服务</text></view> -->
+  <view class="main">
+    <scroll-view class="left-nav" scroll-y>
+      <view 
+        wx:for="{{navList}}"
+        wx:key="id"
+        class="nav-item {{activeIndex === item.id ? 'active' : ''}}"
+        data-index="{{item.id}}"
+        bindtap="handleNavClick"
+      >
+        {{item.name}}
+      </view>
+  </scroll-view>
+
+  <view class="right-content">
+    <marketInfo wx:if="{{activeIndex === 1}}"/>
+    <industryInfo wx:if="{{activeIndex === 2}}"/>
+    <housingSecurity wx:if="{{activeIndex === 3}}"/>
+    <otherInfo wx:if="{{activeIndex === 4}}"/>
+  </view>
+  </view>
+</view>

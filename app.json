@@ -4,9 +4,24 @@
     "pages/service/service",
     "pages/contact/contact",
     "pages/house/house",
+
     "pages/twohand/twohand",
     "pages/foreclosure/foreclosure",
-    "pages/lease/lease"
+    "pages/lease/lease",
+
+    "pages/houseSelect/houseSelect",
+    "pages/contractAsk/contractAsk",
+    "pages/houseTrue/houseTrue",
+    "pages/houseSold/houseSold",
+    "pages/houseNotSold/houseNotSold",
+    "pages/secondHouse/secondHouse",
+    "pages/houseMarket/houseMarket",
+    "pages/houseRent/houseRent",
+    "pages/houseLegal/houseLegal"
+
+    
+
+
   ],
   "usingComponents": {
     "van-tag": "@vant/weapp/tag/index",
@@ -30,10 +45,9 @@
         "t-button": "tdesign-miniprogram/button/button"
   },
   "window": {
-
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "",
-    "navigationBarBackgroundColor": "#ffffff"
+    "navigationBarBackgroundColor": "#F5F5F5"
   },
   "tabBar": {
     "list": [{
@@ -53,7 +67,6 @@
       "selectedIconPath": "/images/tabs/us-active.png"
     }]
   },
-  
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"

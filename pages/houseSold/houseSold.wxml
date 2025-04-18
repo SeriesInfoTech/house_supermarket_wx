@@ -1,0 +1,73 @@
+<!--pages/houseSold/houseSold.wxml-->
+<view class="container">
+  <view class="header"> 
+    <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode=""/>
+    <view class="search-bar">
+      <icon type="search" size="20"></icon>
+      <view></view>
+      <input placeholder="请输入要搜索的房屋或楼盘"></input>
+    </view>
+  </view>
+  
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <block wx:for="{{filterList}}" wx:key="id">
+      <view 
+        class="filter-item" 
+        bindtap="onFilterTap" 
+        data-id="{{item.id}}"
+      >
+        <text>{{item.title}}</text>
+        <text class="iconfont {{item.active ? 'icon-xiangshang1 active' : 'icon-xiangxia1'}}"></text>
+      </view>
+    </block>
+  </view>
+  <!-- 下拉列表 -->
+    <view class="main"  wx:if="{{isExpanded == true}}">
+      <scroll-view class="left-nav" scroll-y>
+        <view 
+          wx:for="{{navList}}"
+          wx:key="id"
+          class="nav-item {{activeIndex === item.id ? 'active' : ''}}"
+          data-index="{{item.id}}"
+          bindtap="handleNavClick"
+        >
+          {{item.name}}
+        </view>
+      </scroll-view>
+
+      <view class="right-content">
+        <houseArea wx:if="{{activeIndex === 1}}"/>
+        <houseSize wx:if="{{activeIndex === 2}}"/>
+        <housePrice wx:if="{{activeIndex === 3}}"/>
+        <houseForm wx:if="{{activeIndex === 4}}"/>
+        <houseDecoration wx:if="{{activeIndex === 5}}"/>
+      </view>
+    </view>
+
+
+
+  <!-- 房源列表 -->
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houses}}" wx:key="index">
+      <view class="house-img">
+        <image src="{{item.imgUrl}}" mode="aspectFill"></image>
+        <view class="house-status-tag {{item.status === '待售'? 'tag-green' : 'tag-orange'}}">
+          {{item.status}}
+        </view>
+      </view>
+      <view class="house-info">
+        <text class="house-name">{{item.name}}</text>
+        <view class="house-location">
+          <text>{{item.area}}</text> | <text>建面{{item.areaRange}}</text>
+        </view>
+        <text class="house-company">{{item.company}}</text>
+        <text class="house-price">备案均价：￥<text>{{item.price}}</text>元/m²</text>
+        <view class="house-tags">
+          <view class="tag {{item.type === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.type}}</view>
+          <view class="tag {{item.decoration === '精装'? 'tag-blue' : 'tag-purple'}}">{{item.decoration}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<!--pages/houseSelect/houseSelect.wxml-->
+<view class="container">
+  <view class="item">
+    <view 
+      wx:for="{{serviceList}}" 
+      wx:key="index" 
+      class="item-box"
+      bind:tap="navigateToPage"
+      data-path="{{item.path}}"
+      style="background: {{item.background}};"
+    >
+      <image 
+        class="image" 
+        src="{{item.imageUrl}}" 
+        mode="aspectFill"
+        style="{{item.specialStyle}}"
+      />
+      <text class="title">{{item.title}}</text>
+    </view>
+  </view>
+</view>

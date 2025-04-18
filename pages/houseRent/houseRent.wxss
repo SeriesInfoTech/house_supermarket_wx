@@ -1,0 +1,248 @@
+/* pages/houseRent/houseRent.wxss */
+.container {
+  padding: 10px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+.header image {
+  width: 60rpx;
+  height: 60rpx;
+}
+.search-bar {
+  width: 80%;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  background: rgba(250, 250, 250, 1);
+  opacity: 1;
+  padding-left: 20rpx;
+  border-radius: 40rpx;
+  margin-bottom: 18rpx;
+}
+.search-bar icon {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 1;
+  color: rgba(85, 85, 85, 1);
+}
+.search-bar input {
+  width: 480rpx;
+  height: 48rpx;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 23.17px;
+  color: rgba(119, 119, 119, 1);
+}
+.filter-item text {
+  opacity: 1;
+  font-size: 30rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(119, 119, 119, 1);
+}
+.iconfont {
+  font-size: 36rpx;
+  color: rgba(170, 170, 170, 0.8);
+}
+.icon-xiangshang1.active {
+  color: #1989fa;
+}
+/* .dropdown-list {
+  position: absolute;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.1);
+  z-index: 1000;
+} */
+
+/* .dropdown-item {
+  display: block;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #eee;
+} */
+.search-bar view {
+  width: 0;
+  height: 48rpx;
+  opacity: 1;
+  border-left: 1rpx solid rgba(85, 85, 85, 1);
+  margin: 20rpx;
+}
+.search-bar input {
+  flex: 1;
+  opacity: 1;
+  font-size: 30rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(119, 119, 119, 1);
+}
+.filter-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 50rpx;
+}
+.filter-item {
+  display: flex;
+  align-items: center;
+}
+.filter-item text {
+  margin-right: 5px;
+}
+.house-list {
+  display: flex;
+  flex-direction: column;
+}
+.house-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.house-img {
+  width: 320rpx;
+  height: 214rpx;
+  position: relative;
+  padding-left: 10rpx;
+}
+.house-img image {
+  width: 100%;
+  height: 100%;
+  border-radius:30rpx;
+}
+.house-status-tag {
+  position: absolute;
+  top: 8px;
+  left: 15px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: white;
+  font-size: 12px;
+}
+.tag-green {
+  background-color: green;
+}
+.tag-orange {
+  background-color: orange;
+}
+.house-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.house-name {
+  font-size: 30rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(85, 85, 85, 1);
+  margin-bottom: 5px;
+}
+.house-location {
+  font-size: 22rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(102, 102, 102, 1);
+  margin-bottom: 5px;
+}
+.house-company {
+  font-size: 16rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(102, 102, 102, 1);
+  margin-bottom: 5px;
+}
+.house-origin {
+  font-size: 20rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(102, 102, 102, 1);
+  margin-bottom: 5px;
+}
+.house-price {
+  font-size: 16rpx;
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  color: rgba(102, 102, 102, 1);
+  margin-bottom: 5px;
+}
+.house-price text {
+  font-size: 20rpx;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: rgba(250, 81, 81, 1);
+}
+.house-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tag {
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  opacity: 1;
+  font-size: 16rpx;
+  font-weight: 400;
+  letter-spacing: 0px;
+  color: rgba(255, 255, 255, 1);
+}
+.tag-yellow {
+  background-color: #f1c40f;
+}
+.tag-blue {
+  background-color: #3498db;
+}
+.tag-purple {
+  background-color: #9b59b6;
+}
+.tag-orange {
+  background-color: rgba(239, 109, 15, 1);
+}
+
+.main {
+  width: 100%;
+  max-height: 1100rpx;
+  display: flex;
+  margin-bottom: 50rpx;
+}
+
+.left-nav {
+  min-width: 150rpx;
+  max-width: 150rpx;
+  opacity: 1;
+  /* flex: 1; */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-right: 0.1rpx solid rgba(153, 153, 153, 1);
+}
+
+.nav-item {
+  width: 100%;
+  height: 50rpx;
+  padding: 12px 0;
+  text-align: center;
+  color: rgba(102, 102, 102, 1);
+  font-size: 14px;
+  line-height: 50rpx;
+  letter-spacing: 30rpx;
+}
+
+.nav-item.active {
+  color: rgba(40, 96, 190, 1);
+  border-left: 4rpx solid rgba(50, 120, 238, 1);
+}
+
+.right-content {
+  padding: 20rpx;
+  flex: 1;
+}

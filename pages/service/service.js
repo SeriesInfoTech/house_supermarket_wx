@@ -5,13 +5,27 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    activeIndex: 1,
+    navList: [
+      { id: 1, name: '市场信息' },
+      { id: 2, name: '行业信息' },
+      // { id: 3, name: '市场监管' },
+      // { id: 4, name: '行业监管' },
+      { id: 3, name: '保障房' },
+      { id: 4, name: '其他信息' }
+    ]
   },
-
+  handleNavClick(e) {
+    const index = Number(e.currentTarget.dataset.index)
+    this.setData({ activeIndex: index })
+  },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    this.setData({
+      activeIndex: Number(options.activeIndex) || 1 
+    })
 
   },
 
@@ -19,7 +33,13 @@ Page({
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+    wx.setNavigationBarTitle({
+      title: '服务',
+    })
+    wx.setNavigationBarColor({
+      frontColor:'#333',
+      "navigationBarBackgroundColor": "#fff"
+    })
   },
 
   /**

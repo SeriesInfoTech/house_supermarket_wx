@@ -1,2 +1,36 @@
 <!--pages/contact/contact.wxml-->
-<text>pages/contact/contact.wxml</text>
+<view class="home-theme">
+  <!-- 用户信息区域 -->
+  <view class="user-info">
+    <view class="avatar"></view>
+    <view class="user-name" style="color: rgba(85, 85, 85, 1);">用户93sajdg527cas</view>
+    <view class="user-signature" style="color:rgba(119, 119, 119, 1);font-size: 18rpx;margin-top: 20rpx;">今天是个好天气~</view>
+  </view>
+</view>
+
+<view style="display: flex;justify-content: center;">
+  <view class="function-buttons">
+    <block wx:for="{{itemList}}" wx:key="index">
+      <view class="function-item">
+        <view class="function-item_icon">
+          <image src="{{item.image}}" mode=""/>
+        </view>
+        <view class="function-item_title">{{item.name}}</view>
+      </view>
+    </block>
+    
+  </view>
+</view>
+
+<view class="setting-group" style="margin: auto">
+  <!-- 单元格列表区域 -->
+  <view wx:for="{{settingList}}" wx:key="index">  
+    <view class="setting-item">
+      <view style="display: flex;justify-content: flex-start;margin-left: 30rpx;">
+        <text class="iconfont {{item.icon}}"></text>
+        <text style="margin-left: 20rpx;color: #777777;">{{item.title}}</text>
+      </view>
+      <text class="iconfont icon-xiangyoujiantou"></text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "usingComponents": {
+    "houseArea":"/components/house_area/house_area",
+    "houseType":"/components/house_type/house_type",
+    "houseState":"/components/house_state/house_state",
+    "housePrice":"/components/house_price/house_price",
+    "houseSize":"/components/house_size/house_size",
+    "houseDecoration":"/components/house_decoration/house_decoration",
+    "houseForm":"/components/house_form/house_form",
+    "startPrice":"/components/start_price/start_price"
+  }
+}
