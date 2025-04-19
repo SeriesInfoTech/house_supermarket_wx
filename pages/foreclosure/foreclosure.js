@@ -1,4 +1,6 @@
 // pages/house/house.js
+import { request } from "../../request/index.js"
+import regeneratorRuntime from "../../lib/runtime/runtime"
 const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
 const swiperList = [
   `${imageCdn}/swiper1.png`,
@@ -150,6 +152,20 @@ onChange(e) {
       this.setData({
         currentImageIndex: index
       })
+  },
+//   分享
+  fenxiang(){
+
+  },
+//   收藏
+  shoucang(){
+
+  },
+//   地图
+  ditu(){
+    wx.navigateTo({
+      url: "",
+    })
   },
   /**
    * 生命周期函数--监听页面加载

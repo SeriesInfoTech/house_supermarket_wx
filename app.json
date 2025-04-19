@@ -17,7 +17,8 @@
     "pages/secondHouse/secondHouse",
     "pages/houseMarket/houseMarket",
     "pages/houseRent/houseRent",
-    "pages/houseLegal/houseLegal"
+    "pages/houseLegal/houseLegal",
+    "pages/maptest/maptest"
 
     
 
@@ -42,7 +43,8 @@
         "t-avatar": "tdesign-miniprogram/avatar/avatar",
         "t-avatar-group": "tdesign-miniprogram/avatar-group/avatar-group",
         "t-action-sheet": "tdesign-miniprogram/action-sheet/action-sheet",
-        "t-button": "tdesign-miniprogram/button/button"
+        "t-button": "tdesign-miniprogram/button/button",
+        "t-image-viewer": "tdesign-miniprogram/image-viewer/image-viewer"
   },
   "window": {
     "navigationBarTextStyle": "black",
@@ -69,7 +71,13 @@
   },
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "导航需要" 
+    }
+  }
+
 }
 
 

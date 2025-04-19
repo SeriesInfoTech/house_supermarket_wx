@@ -19,10 +19,10 @@
                     <t-tag class="margin-16" variant="light" theme="danger" style="border: 1rpx solid #FC5252; color: #FC5252; margin-left: 30rpx;margin-top: -8rpx;" size="small">二拍</t-tag>
                 </view>
                 <view class="action-icons">
-                    <view class="icon-placeholder">
+                    <view class="icon-placeholder" bind:tap="fenxiang">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
-                    <view class="icon-placeholder">
+                    <view class="icon-placeholder" bind:tap="shoucang"> 
                         <image src="/images/tag_image/点赞1.svg" mode="" />
                     </view>
                 </view>
@@ -52,12 +52,12 @@
         <!-- 地址 -->
         <view class="address">
             <text class="base_label" style="margin-right: 30rpx;">标的所在的</text>
-            <view class="address-info">
+            <navigator class="address-info" bind:tap="ditu" url="/pages/maptest" open-type="navigate">
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>
                 <text class="address-text">红旗区华兰大道999号</text>
-            </view>
+            </navigator>
         </view>
 
         <!-- 发布机构 -->

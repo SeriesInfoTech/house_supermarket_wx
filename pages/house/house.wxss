@@ -198,7 +198,7 @@ page {
 
 .address-text {
     font-size: 26rpx;
-    color: #333;
+    color: #777777;
 }
 
 /* 楼盘信息 */
@@ -309,7 +309,7 @@ page {
 .loupan_item {
     width: 262rpx;
     height: 175rpx;
-    border: 1.86rpx solid rgba(255, 157, 109, 1);
+    /* border: 1.86rpx solid rgba(255, 157, 109, 1); */
     border-radius: 30rpx;
     position: relative;
     
@@ -318,7 +318,7 @@ page {
     position: absolute;
     bottom: 0;
     left: 0;
-    background-color: rgba(255, 157, 109, 1);
+    /* background-color: rgba(255, 157, 109, 1); */
     width: 100%;
     height: 41rpx;
     border-radius: 0 0 30rpx 30rpx;
@@ -328,6 +328,7 @@ page {
     font-size: 26rpx;
     letter-spacing: 5rpx;
 }
+
 .loupan_item_name {
     position: absolute;
     top: 9rpx;
@@ -346,6 +347,7 @@ page {
     position: absolute;
     right: 22rpx;
     top: 13rpx;
+    
 }
 .jushi {
     color: rgba(102, 102, 102, 1);
@@ -364,20 +366,18 @@ page {
 }
 
 .loupan_xinx {
-    position: relative;
-    
+    display: flex;
 }
 .loupan_xinx .louceng {
-    position: absolute;
-    top: 22rpx;
-    left: 0;
+    width: 340rpx;
+    padding-top: 22rpx;
     color: rgba(85, 85, 85, 1);
     font-size: 26rpx;
     
 }
 .loupan_right {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap:wrap;
     gap: 26rpx
@@ -481,7 +481,56 @@ page {
     border-radius: 16rpx; 
     margin: 0 auto; 
   }
+  .big-img {
+      margin-top: 10rpx;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 640rpx;
+      height: 480rpx;
+  }
+  .big-img image {
+      width: 100%;
+      height: 100%;
+  }
+/* 样板房 */
+.yangban {
+    padding: 0rpx 30rpx;
+    
+}
+.yb_item {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #efefef;
+    border-radius: 16rpx;
+    box-shadow: 1rpx 1rpx 16rpx #ddd;
+    padding: 20rpx 30rpx 30rpx 30rpx;
+    margin-bottom: 30rpx;
+    
+}
+.yb-custom-swiper {
+    width: 100%;
+    height: 300rpx; 
+}
 
+.yb_img_item {
+    width: 60%;
+}
+.yb-swiper-image {
+    width: 80%; 
+    height: 384rpx; 
+    border-radius: 32rpx; 
+    margin: 0 auto; 
+}
+.yb_js {
+    margin-top: 20rpx;
+}
+.yb_js text {
+    color: #666666;
+    font-size: 28rpx;
+    text-align: center;
+    line-height: 40rpx;
+}
 /* 底部 */
 .back_color {
     background: linear-gradient(to right, #ffffff 0%, #e5f1ff 50%, #ffffff 100%);

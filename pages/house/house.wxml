@@ -1,7 +1,12 @@
 <!-- 筛选弹出框 -->
-<t-action-sheet id="t-action-sheet" usingCustomNavbar bind:selected="handleSelected"/>
+<t-action-sheet id="t-action-type" usingCustomNavbar bind:selected="handleType" />
+<t-action-sheet id="t-action-area" usingCustomNavbar bind:selected="handleArea" />
+<t-action-sheet id="t-action-unit" usingCustomNavbar bind:selected="handleUnit" />
+<t-action-sheet id="t-action-state" usingCustomNavbar bind:selected="handleState" />
+<t-action-sheet id="t-action-floor" usingCustomNavbar bind:selected="handleFloor" />
+
 <view class="page">
-    
+
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
         <!-- 轮播图占位 -->
@@ -63,9 +68,9 @@
         <!-- 详细信息 -->
         <view class="detail-info">
             <van-row wx:for="{{xiangxi}}" wx:key="index">
-            <van-col span="6" class="info-label">{{item.label}}</van-col>
-            <van-col span="14" offset="4" class="info-value">{{item.value}}</van-col>
-        </van-row>
+                <van-col span="6" class="info-label">{{item.label}}</van-col>
+                <van-col span="14" offset="4" class="info-value">{{item.value}}</van-col>
+            </van-row>
         </view>
 
         <!-- 地址信息 -->
@@ -106,17 +111,18 @@
     <block wx:if="{{currentIndex === 0}}">
         <view class="estate">
             <t-row>
-                <t-col span="2" t-class="dark" bind:tap="typeAction">类型</t-col>
-                <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark" bind:tap="areaAction">面积</t-col>
-                <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark" bind:tap="">单元</t-col>
-                <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark" bind:tap="">状态</t-col>
-                <t-col span="2" t-class="dark">></t-col>
-                <t-col span="2" t-class="dark" bind:tap="">楼层</t-col>
-                <t-col span="2" t-class="dark">></t-col>
+                <t-col span="2" t-class="dark" bind:tap="typeAction">{{filterConditions.type === ''? "类型" : filterConditions.type}}</t-col>
+                <t-col span="1" t-class="dark">></t-col>
+                <t-col span="5" t-class="dark" bind:tap="areaAction">{{filterConditions.area === ''? "面积" : filterConditions.area}}</t-col>
+                <t-col span="1" t-class="dark">></t-col>
+                <t-col span="4" t-class="dark" bind:tap="unitAction">{{filterConditions.unit === ''? "单元" : filterConditions.unit}}</t-col>
+                <t-col span="1" t-class="dark">></t-col>
+                <t-col span="4" t-class="dark" bind:tap="stateAction">{{filterConditions.state === ''? "状态" : filterConditions.state}}</t-col>
+                <t-col span="1" t-class="dark">></t-col>
+                <t-col span="4" t-class="dark" bind:tap="floorAction">{{filterConditions.floor === ''? "楼层" : filterConditions.floor}}</t-col>
+                <t-col span="1" t-class="dark">></t-col>
             </t-row>
+
             <view class="loupan_tags">
                 <view class="bac_red"></view>
                 <text>查封</text>
@@ -131,47 +137,25 @@
                 <view class="bac_juhuang"></view>
                 <text>在线抵押</text>
             </view>
+
             <t-tag class="margin-16" variant="light" shape="round" style="font-size: 24rpx; color: #aaaaaa; font-weight: 400; line-height: 35rpx; margin-top: 10rpx; margin-left: 65%;">查看当前楼栋信息</t-tag>
+
             <view class="loupan_box">
                 <view class="loupan_xinx">
                     <text class="louceng">30层</text>
                     <view class="loupan_right">
-                        <view class="loupan_item">
+                        <view style="border-style: solid; border-width: 2rpx; border-color: {{item.state === '查封' ? '#F25B55' : item.state=== '待售'? '#84CE77' : item.state=== '已售'? '#488FEA' : item.state=== '锁定'? '#C08FFE' : item.state=== '安居房'? '#FF9D6D' : item.state=== '在线抵押'? '#FF9D6D' : '' }};" class="loupan_item" wx:for="{{lp}}" wx:key="index">
                             <view class="loupan_item_name">
-                                <text>A单元 3401</text>
-                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                                <text>{{item.unit}}</text>
+                                <t-tag class="margin-16" style="background-color: {{item.state === '查封' ? '#F25B55' : item.state=== '待售'? '#84CE77' : item.state=== '已售'? '#488FEA' : item.state=== '锁定'? '#C08FFE' : item.state=== '安居房'? '#FF9D6D' : item.state=== '在线抵押'? '#FF9D6D' : '' }} ; border: none; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx; color: #FFFFFF; letter-spacing: 0rpx;">{{item.type}}</t-tag>
                             </view>
                             <text class="jushi">三居室</text>
                             <text class="mianji">121.34m²</text>
-                            <view class="loupan_type">安居房</view>
-                        </view>
-                        <view class="loupan_item">
-                            <view class="loupan_item_name">
-                                <text>A单元 3401</text>
-                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
+                            <view class="loupan_type {{item.state === '查封' ? 'bac_red' : ''}} {{item.state === '待售' ? 'bac_green' : ''}} {{item.state === '已售' ? 'bac_blue' : ''}} {{item.state === '锁定' ? 'bac_park' : ''}} {{item.state === '安居房' ? 'bac_yellow' : ''}} {{item.state === '在线抵押' ? 'bac_juhuang' : ''}}">
+                                {{item.state}}
                             </view>
-                            <text class="jushi">三居室</text>
-                            <text class="mianji">121.34m²</text>
-                            <view class="loupan_type">安居房</view>
                         </view>
-                        <view class="loupan_item">
-                            <view class="loupan_item_name">
-                                <text>A单元 3401</text>
-                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
-                            </view>
-                            <text class="jushi">三居室</text>
-                            <text class="mianji">121.34m²</text>
-                            <view class="loupan_type">安居房</view>
-                        </view>
-                        <view class="loupan_item">
-                            <view class="loupan_item_name">
-                                <text>A单元 3401</text>
-                                <t-tag class="margin-16" theme="warning" style="background-color: #eec341; border: #eec341; width: 46.5rpx; height: 20.5rpx; font-size: 14.88rpx; padding: 0 8rpx; text-align: center; line-height: 20.5rpx;">住宅</t-tag>
-                            </view>
-                            <text class="jushi">三居室</text>
-                            <text class="mianji">121.34m²</text>
-                            <view class="loupan_type">安居房</view>
-                        </view>
+
                     </view>
                 </view>
 
@@ -318,6 +302,7 @@
                     {{item.label}}
                 </t-tag>
             </block>
+
             <view class="card-theme">
                 <swiper class="custom-swiper" current="{{current}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="3" bindchange="onChange">
 
@@ -328,17 +313,47 @@
                             <text>2室1厅1厨1卫</text>
                         </swiper-item>
                     </block>
-
                 </swiper>
             </view>
-
             <view class="big-img">
-
+                <image src="{{swiperList[currentImageIndex]}}" mode="widthFix" />
             </view>
 
         </view>
     </block>
+    <!-- 样板房 -->
+    <block wx:if="{{currentIndex === 5}}">
+        <view class="yangban">
+            <block wx:for="{{yangban_tabs}}" wx:key="index">
+                <t-tag class="margin-16" variant="light" shape="round" style="{{yangbanTagIndex === index ? 'background-color: #eef3ff; color: #457be9;' : ''}}" bindtap="onTagClickyb" data-index="{{index}}">
+                    {{item.label}}
+                </t-tag>
+            </block>
 
+            <view class="yb_item">
+                <swiper class="yb-custom-swiper" yangbancurrent="{{yangbancurrent}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="1" bindchange="onChangeyb">
+
+                    <block wx:for="{{swiperList}}" wx:key="index">
+                        <swiper-item class="yb_img_item" bindtap="onImageClickyb" data-index="{{index}}">
+                            <image src="{{item.image}}" mode="aspectFill" class="yb-swiper-image" style="{{yangbancurrentImageIndex === index ? 'border: 8rpx solid #007bff;' : ''}}"></image>
+                        </swiper-item>
+
+                    </block>
+                </swiper>
+                <view class="yb_js">
+                    <text>现代简约风格样板房</text>
+                    <van-row>
+                        <van-col span="4" class="info-label">面积</van-col>
+                        <van-col span="10" offset="1" class="info-value">120.23m²</van-col>
+                    </van-row>
+                    <van-row>
+                        <van-col span="4" class="info-label">户型</van-col>
+                        <van-col span="10" offset="1" class="info-value">四室二厅二卫</van-col>
+                    </van-row>
+                </view>
+            </view>
+        </view>
+    </block>
 
     <!-- 底部二维码 -->
     <view class="back_color">

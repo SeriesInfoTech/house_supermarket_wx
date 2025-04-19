@@ -1,0 +1,10 @@
+<!-- pages/map/map.wxml -->
+<map 
+  id="myMap"
+  longitude="{{longitude}}"
+  latitude="{{latitude}}"
+  scale="16"
+  markers="{{markers}}"
+  bindtap="handleMapTap"
+  style="width: 100%; height: 80vh;"
+></map>

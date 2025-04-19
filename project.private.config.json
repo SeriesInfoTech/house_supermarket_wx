@@ -4,15 +4,15 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/lease/lease",
-          "pathName": "pages/lease/lease",
+          "name": "法拍房",
+          "pathName": "pages/houseLegal/houseLegal",
           "query": "",
           "launchMode": "default",
           "scene": null
         },
         {
-          "name": "pages/houseLegal/houseLegal",
-          "pathName": "pages/houseLegal/houseLegal",
+          "name": "pages/lease/lease",
+          "pathName": "pages/lease/lease",
           "query": "",
           "launchMode": "default",
           "scene": null
@@ -89,5 +89,8 @@
         }
       ]
     }
+  },
+  "setting": {
+    "urlCheck": false
   }
 }

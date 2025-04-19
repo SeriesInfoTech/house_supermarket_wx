@@ -47,7 +47,7 @@
 
   <!-- 房源列表 -->
   <view class="house-list">
-    <view class="house-item" wx:for="{{houses}}" wx:key="index">
+    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/foreclosure/foreclosure">
       <view class="house-img">
         <image src="{{item.imgUrl}}" mode="aspectFill"></image>
         <view class="house-status-tag {{item.status === '待拍'? 'tag-green' : 'tag-orange'}}">
@@ -67,6 +67,6 @@
           <view class="tag {{item.form === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.form}}</view>
         </view>
       </view>
-    </view>
+    </navigator>
   </view>
 </view>
