@@ -46,8 +46,8 @@ page {
     background-color: #e8faf7;
     color: #4ebabd;
     font-size: 24rpx;
-    border-radius: 9.3rpx;
-    border: 0.5rpx solid #4ebabd;
+    border-radius: 15rpx;
+    border: 0.19rpx solid #4ebabd;
     margin-right: 30rpx;
     letter-spacing: 1rpx;
 
@@ -56,7 +56,7 @@ page {
 .tag-text2 {
     background-color: #fcecec;
     color: #FC5252;
-    border: 0.5rpx solid;
+    border: 0.19rpx solid;
     margin-right: 0;
 }
 
@@ -473,15 +473,14 @@ page {
 }
 
 /* 竞拍公告 */
-.gonggao {}
-
-.gonggao_tit {
-    color: #222222;
-    font-size: 37.2rpx;
-    font-weight: 700;
-    letter-spacing: 1rpx;
-    font-family: "Source Han Serif", "Noto Serif CJK SC", "SimSun", "Songti SC", serif;
+.gonggao {
+    padding: 30rpx;
 }
+.gonggao image {
+    width: 100%;
+}
+
+
 
 /* 竞拍历史 */
 .history {

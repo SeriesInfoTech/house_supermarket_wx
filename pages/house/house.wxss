@@ -369,7 +369,7 @@ page {
     display: flex;
 }
 .loupan_xinx .louceng {
-    width: 340rpx;
+    width: 370rpx;
     padding-top: 22rpx;
     color: rgba(85, 85, 85, 1);
     font-size: 26rpx;

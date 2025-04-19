@@ -4,7 +4,7 @@
 <t-action-sheet id="t-action-unit" usingCustomNavbar bind:selected="handleUnit" />
 <t-action-sheet id="t-action-state" usingCustomNavbar bind:selected="handleState" />
 <t-action-sheet id="t-action-floor" usingCustomNavbar bind:selected="handleFloor" />
-
+<t-toast id="t-toast" />
 <view class="page">
 
     <!-- 渐变背景部分 -->
@@ -23,10 +23,10 @@
                 </view>
 
                 <view class="action-icons">
-                    <view class="icon-placeholder">
+                    <view class="icon-placeholder" bindtap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
-                    <view class="icon-placeholder">
+                    <view class="icon-placeholder" bind:tap="shoucang">
                         <image src="/images/tag_image/点赞1.svg" mode="" />
                     </view>
                 </view>
@@ -107,13 +107,12 @@
         </van-row>
     </view>
     <!-- 楼盘表 -->
-
     <block wx:if="{{currentIndex === 0}}">
         <view class="estate">
             <t-row>
                 <t-col span="2" t-class="dark" bind:tap="typeAction">{{filterConditions.type === ''? "类型" : filterConditions.type}}</t-col>
                 <t-col span="1" t-class="dark">></t-col>
-                <t-col span="5" t-class="dark" bind:tap="areaAction">{{filterConditions.area === ''? "面积" : filterConditions.area}}</t-col>
+                <t-col span="5" t-class="dark" bind:tap="areaAction">{{filterConditions.area === ''? "面积" : Area}}</t-col>
                 <t-col span="1" t-class="dark">></t-col>
                 <t-col span="4" t-class="dark" bind:tap="unitAction">{{filterConditions.unit === ''? "单元" : filterConditions.unit}}</t-col>
                 <t-col span="1" t-class="dark">></t-col>
@@ -138,7 +137,7 @@
                 <text>在线抵押</text>
             </view>
 
-            <t-tag class="margin-16" variant="light" shape="round" style="font-size: 24rpx; color: #aaaaaa; font-weight: 400; line-height: 35rpx; margin-top: 10rpx; margin-left: 65%;">查看当前楼栋信息</t-tag>
+            <t-tag class="margin-16" variant="light" shape="round" style="font-size: 24rpx; color: #AAAAAA; font-weight: 400; line-height: 35rpx; margin-top: 10rpx; margin-left: 65%; background-color: #EEEEEE;">查看当前楼栋信息</t-tag>
 
             <view class="loupan_box">
                 <view class="loupan_xinx">
@@ -214,7 +213,7 @@
     <block wx:if="{{currentIndex === 2}}">
         <view class="block">
             <t-steps layout="vertical" current="{{current}}" bind:change="onThirdChange">
-                <t-step-item wx:for="{{1}}" wx:key="index" title="{{_.getText(third, index)}}" content="现售备案2025-03-13">
+                <t-step-item wx:for="{{1}}" wx:key="index" title="预售许可" content="2025-03-13">
 
                     <view slot="extra">
                         <t-row wx:for="{{beian}}" wx:key="index">
@@ -229,7 +228,7 @@
                     </view>
 
                 </t-step-item>
-                <t-step-item wx:for="{{3}}" wx:key="index" title="{{_.getText(third, index)}}" content="预售许可">
+                <t-step-item wx:for="{{3}}" wx:key="index" title="现售备案" content="2025-03-31">
                     <view slot="extra">
 
                     </view>

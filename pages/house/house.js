@@ -1,4 +1,6 @@
 // pages/house/house.js
+
+import { Toast } from 'tdesign-miniprogram';
 const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
 const swiperList = [
     `${imageCdn}/swiper1.png`,
@@ -15,6 +17,8 @@ Page({
      * 页面的初始数据
      */
     data: {
+        // 商品是否被收藏
+        isCollect: false,
         //详细信息
         xiangxi: [
             { label: "单价", value: "12901/m²" },
@@ -111,17 +115,18 @@ Page({
             state: '',      // 状态
             floor: ''       // 楼层
         },
+        Area:'',
         // 虚拟楼盘信息
-        lp:[
-            {type: '住宅', area: '222', unit: 'A单元 3041', state: '查封'},
-            {type: '办公', area: '222', unit: 'A单元 3041', state: '待售'},
-            {type: '商品', area: '222', unit: 'A单元 3041', state: '已售'},
-            {type: '住宅', area: '222', unit: 'A单元 3041', state: '锁定'},
-            {type: '住宅', area: '222', unit: 'A单元 3041', state: '安居房'},
-            {type: '商品', area: '222', unit: 'A单元 3041', state: '在线抵押'},
-            {type: '住宅', area: '222', unit: 'A单元 3041', state: '查封'},
+        lp: [
+            { type: '住宅', area: '222', unit: 'A单元 3041', state: '查封' },
+            { type: '办公', area: '222', unit: 'A单元 3041', state: '待售' },
+            { type: '商品', area: '222', unit: 'A单元 3041', state: '已售' },
+            { type: '住宅', area: '222', unit: 'A单元 3041', state: '锁定' },
+            { type: '住宅', area: '222', unit: 'A单元 3041', state: '安居房' },
+            { type: '商品', area: '222', unit: 'A单元 3041', state: '在线抵押' },
+            { type: '住宅', area: '222', unit: 'A单元 3041', state: '查封' },
         ],
-        
+
         //   项目动态
         current: 3,
         beian: [
@@ -136,7 +141,7 @@ Page({
             { label: "售楼电话", value: "" }
         ],
         //   户型图
-        current: 0,
+        hxcurrent: 0,
 
         swiperList: [
             { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
@@ -175,6 +180,19 @@ Page({
         swiperList,
         navigation: { type: 'fraction' },
     },
+
+    // 分享
+    showText() {
+        Toast({
+            context: this,
+            selector: '#t-toast',
+            message: '请在右上角分享',
+        });
+    },
+    // 收藏
+    shoucang() {
+
+    },
     //   tab
     selectItem: function (e) {
         this.setData({
@@ -197,7 +215,7 @@ Page({
     onChange(e) {
         console.log('Current Swiper Index:', e.detail.current);
         this.setData({
-            current: e.detail.current
+            hxcurrent: e.detail.current
         });
     },
     onTagClick(e) {
@@ -332,17 +350,31 @@ Page({
             filterType: 'floor'
         });
     },
-    
+
     handleType(e) {
         this.setData({
             [`filterConditions.type`]: e.detail.selected.label
         })
-        
+
     },
     handleArea(e) {
         this.setData({
-            [`filterConditions.area`]: e.detail.selected.label
+            [`filterConditions.area`]: (() => {
+                const label = e.detail.selected.label;
+                if (label === '90m²以下') {
+                  return { min: 0, max: 90 };
+                } else if (label === '90-120m²') {
+                  return { min: 90, max: 120 };
+                } else if (label === '120-140m²') {
+                  return { min: 120, max: 140 };
+                } else if (label === '140m²以上') {
+                  return { min: 140, max: Infinity }
+                }
+                return null;
+              })(),
+              Area: e.detail.selected.label
         })
+        
     },
     handleUnit(e) {
         this.setData({
@@ -365,7 +397,7 @@ Page({
      * 生命周期函数--监听页面加载
      */
     onLoad(options) {
-       
+
     },
 
     /**

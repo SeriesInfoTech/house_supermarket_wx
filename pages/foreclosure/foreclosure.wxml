@@ -60,6 +60,7 @@
             </navigator>
         </view>
 
+
         <!-- 发布机构 -->
         <view class="jigou">
             <text class="jigou_tit">发布机构</text>
@@ -192,24 +193,8 @@
     <!-- 竞拍公告 -->
     <block wx:if="{{currentIndex === 1}}">
         <view class="gonggao">
-            <text class="gonggao_tit">司法拍卖公告</text>
-            <text class="gonggao_val">
-
-
-                新乡市红旗区人民法院将于2025年3月26日10时至2025年3月27日10时（延时除外）在中国拍卖行业协会司法拍卖平台（https://sf.caa123.org.cn/pages/court_detail.html?&courtId=6）进行公开拍卖活动，现公告如下：
-
-                一、本次拍卖标的物：周某扬，杨某云名下位于和恒·金色庄园第10幢幢2单元401室【不动产权证号：苏（2018）灌南县不动产权第0010486号】房屋，建筑面积112.91平方米，房屋用途为住宅。
-
-                起拍价：28万元，保证金：3万元，增价幅度：0.1万元。
-
-                特别提示：如本次拍卖标的物存在登记机关、管理部门或者其他单位按照不同规则对其命名的情形，本次拍卖以及后续变更登记、交付均以产权登记机关登记的名称或者产权证号为准。竞买人或者买受人应当提前确认本次拍卖标的物的实际坐落或位置。竞买人参与竞买的，视为对实际情况已经完全知晓，法律后果由竞买人或者买受人自行负担。请竞买人考虑相关风险，理性参拍。
-
-                本次拍卖采用设有保留价的增价拍卖方式，未达保留价不成交。
-
-                本次拍卖活动设有延时竞价，拍卖活动结束前每最后五分钟如有竞买人出价，系统将自动延时五分钟，竞买人可在延时期限内继续竞价。
-            </text>
+            <image src="https://pic.nximg.cn/file/20190721/12304177_013152779000_2.jpg" mode="widthFix"/>
         </view>
-
     </block>
     <!-- 竞拍须知 -->
     <block wx:if="{{currentIndex === 2}}">
@@ -227,8 +212,8 @@
                 <view class="liupai_xinx">
                     <view class="liupai_line"></view>
                     <view class="liupai_time">
-                        <text>2024-10-30   开始</text>
-                        <text>2024-10-31   结束</text>
+                        <text space='emsp'>2024-10-30 开始</text>
+                        <text space='emsp'>2024-10-31 结束</text>
                     </view>
                     <view class="liupai_price">
                         <view>

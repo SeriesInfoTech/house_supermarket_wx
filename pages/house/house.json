@@ -12,10 +12,12 @@
         "t-tag": "tdesign-miniprogram/tag/tag",
         "t-check-tag": "tdesign-miniprogram/check-tag/check-tag",
         "t-swiper": "tdesign-miniprogram/swiper/swiper",
-        "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav"
+        "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav",
+        "t-toast": "tdesign-miniprogram/toast/toast"
     },
     "navigationBarTitleText": "商品房",
     "navigationBarBackgroundColor": "#1F6CED",
-    "navigationBarTextStyle": "white"
+    "navigationBarTextStyle": "white",
+    "styleIsolation": "apply-shared"
     
 }

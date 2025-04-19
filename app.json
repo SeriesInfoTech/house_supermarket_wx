@@ -72,6 +72,9 @@
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents",
+  "shareAppMessage": {
+    "withShareTicket": true
+  },
   "permission": {
     "scope.userLocation": {
       "desc": "导航需要" 
