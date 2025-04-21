@@ -4,6 +4,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/maptest/maptest",
+          "pathName": "pages/maptest/maptest",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "法拍房",
           "pathName": "pages/houseLegal/houseLegal",
           "query": "",

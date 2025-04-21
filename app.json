@@ -77,7 +77,7 @@
   },
   "permission": {
     "scope.userLocation": {
-      "desc": "导航需要" 
+      "desc": "需要获取您的位置以显示地图" 
     }
   }
 

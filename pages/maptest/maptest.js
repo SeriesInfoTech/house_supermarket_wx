@@ -1,42 +1,74 @@
-// pages/map/map.js
 Page({
     data: {
-      longitude: 0,
-      latitude: 0,
-      markers: []
+        isAtMyLocation: false,  // 是否在当前位置
+        isAtDestination: false, // 是否在目的地
+        longitude: 0,  // 初始经度
+        latitude: 0,   // 初始纬度
+        markers: [
+            {
+                id: 1,
+                longitude: 116.404,  // 目标用户经度（示例坐标：天安门）
+                latitude: 39.915,    // 目标用户纬度
+                iconPath: "/images/marker.png",  // 标记图标路径
+                width: 30,
+                height: 30,
+                callout: {
+                    content: "目的地",
+                    color: "#ffffff",
+                    bgColor: "#1296db",
+                    padding: 5,
+                    borderRadius: 10,
+                    display: "ALWAYS"
+                }  // 常显标注
+            }
+        ]
     },
-  
+
     onLoad() {
-      this.getUserLocation();
+        // 初始化获取当前位置
+        this.getMyLocation();
     },
-  
-    // 获取用户当前位置
-    getUserLocation() {
-      wx.getLocation({
-        type: 'gcj02', // 坐标系类型
-        success: (res) => {
-          this.setData({
-            longitude: res.longitude,
-            latitude: res.latitude,
-            markers: [{
-              id: 1,
-              longitude: res.longitude,
-              latitude: res.latitude,
-              iconPath: '/images/location.png',
-              width: 30,
-              height: 30,
-              title: '我的位置'
-            }]
+
+    // 获取当前位置
+    getMyLocation() {
+        wx.getLocation({
+            type: 'gcj02',
+            success: (res) => {
+                this.setData({
+                    longitude: res.longitude,
+                    latitude: res.latitude,
+                    isAtMyLocation: true,
+                    isAtDestination: false
+                });
+            },
+            fail: (err) => {
+                console.error("定位失败：", err);
+                wx.showToast({ title: "获取位置失败", icon: "none" });
+            }
+        });
+    },
+
+    // 点击按钮返回当前位置
+    backToMyLocation() {
+        const mapCtx = wx.createMapContext('myMap');
+        mapCtx.moveToLocation();  // 调用地图API回到当前位置
+        this.setData({
+            isAtMyLocation: true,
+            isAtDestination: false,
+            scale: 16
           });
-        },
-        fail: (err) => {
-          wx.showToast({ title: '获取位置失败', icon: 'none' });
-        }
-      });
+        wx.showToast({ title: "已回到当前位置", icon: "none" });
     },
-  
-    // 地图点击事件
-    handleMapTap(e) {
-      console.log('点击坐标：', e.detail.latitude, e.detail.longitude);
-    }
-  });
+    // 定位到目的地
+    ToLocation() {
+        this.setData({
+            longitude: this.data.markers[0].longitude,
+            latitude: this.data.markers[0].latitude,
+            scale: 16,
+            isAtDestination: false,
+            isAtDestination: true
+        });
+        wx.showToast({ title: "已定位到目的地", icon: "none" });
+    },
+    
+});

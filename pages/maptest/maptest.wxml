@@ -1,10 +1,25 @@
-<!-- pages/map/map.wxml -->
-<map 
-  id="myMap"
-  longitude="{{longitude}}"
-  latitude="{{latitude}}"
-  scale="16"
-  markers="{{markers}}"
-  bindtap="handleMapTap"
-  style="width: 100%; height: 80vh;"
-></map>
+<view class="map-container">
+  <map
+    id="myMap"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="16"
+    markers="{{markers}}"
+    show-location
+    enable-scroll="{{true}}"
+    enable-zoom="{{true}}"
+    style="width: 100%; height: 80vh;"
+
+  >
+  </map>
+
+  <!-- 图标容器 -->
+  <view class="icon-container">
+  <text class="iconfont2 icon-dingwei1" 
+        style="color: {{isAtDestination ? '#1296db' : '#cccccc'}};" 
+        bindtap="ToLocation"></text>
+  <text class="iconfont2 icon-dingwei" 
+        style="color: {{isAtMyLocation ? '#1296db' : '#cccccc'}};" 
+        bindtap="backToMyLocation"></text>
+</view>
+</view>

@@ -52,7 +52,7 @@
         <!-- 地址 -->
         <view class="address">
             <text class="base_label" style="margin-right: 30rpx;">标的所在的</text>
-            <navigator class="address-info" bind:tap="ditu" url="/pages/maptest" open-type="navigate">
+            <navigator class="address-info" bind:tap="ditu" url="/pages/maptest/maptest" open-type="navigate">
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>
