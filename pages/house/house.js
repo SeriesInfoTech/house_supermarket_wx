@@ -1,5 +1,5 @@
 // pages/house/house.js
-
+import { request } from "../../request/index"
 import { Toast } from 'tdesign-miniprogram';
 const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
 const swiperList = [
@@ -18,7 +18,7 @@ Page({
      */
     data: {
         // 商品是否被收藏
-        isCollect: false,
+        isCollect: true,
         //详细信息
         xiangxi: [
             { label: "单价", value: "12901/m²" },
@@ -29,7 +29,6 @@ Page({
             { label: "层高", value: "2.8m" },
             { label: "层数", value: "12层" },
         ],
-
 
         // 楼盘
         loupan_details: [
@@ -126,7 +125,20 @@ Page({
             { type: '商品', area: '222', unit: 'A单元 3041', state: '在线抵押' },
             { type: '住宅', area: '222', unit: 'A单元 3041', state: '查封' },
         ],
-
+        // 销售企业信息
+        xiaoshou:[
+            { label: "房源许可证号", value: "" },
+            { label: "经纪机构名称", value: "" },
+            { label: "经纪机构地址", value: "" },
+            { label: "经纪机构联系电话", value: "" },
+        ],
+        XSdetails:{},
+        renyuan:[
+            { label: "姓名", value: "" },
+            { label: "工作证号", value: "" },
+            { label: "联系电话", value: "" },
+        ],
+        RYdetails:{},
         //   项目动态
         current: 3,
         beian: [
@@ -140,6 +152,48 @@ Page({
             { label: "售楼地址", value: "新乡市红旗区共妹子华南打到" },
             { label: "售楼电话", value: "" }
         ],
+        // 土地许可
+        tudi:[
+            { label: "批准机关", value: "" },
+            { label: "使用年限", value: "" },
+            { label: "土地用途", value: "" },
+            { label: "宗地面积", value: "" },
+        ],
+        TDdetails:{
+
+        },
+        // 用地许可
+        yongdi:[
+            { label: "许可证号", value: "" },
+            { label: "项目名称", value: "" },
+            { label: "单位名称", value: "" },
+            { label: "发证机关", value: "" },
+            { label: "发证日期", value: "" },
+        ],
+        YDdetails:{},
+        // 工程许可
+        gongcheng:[
+            { label: "许可证号", value: "" },
+            { label: "项目名称", value: "" },
+            { label: "发证机关", value: "" },
+            { label: "发证日期", value: "" },
+            { label: "用地位置", value: "" },
+        ],
+        GCdetails: {},
+        // 施工许可
+        shigong:[
+            { label: "许可证号", value: "" },
+            { label: "项目名称", value: "" },
+            { label: "开工日期", value: "" },
+            { label: "竣工日期", value: "" },
+            { label: "发证日期", value: "" },
+            { label: "建设规模", value: "" },
+            { label: "竣工单位", value: "" },
+            { label: "设计单位", value: "" },
+            { label: "监管单位", value: "" },
+            { label: "发证机关", value: "" },
+        ],
+        SGdetails: {},  //先放后端数据,再将对应数据写入value
         //   户型图
         hxcurrent: 0,
 

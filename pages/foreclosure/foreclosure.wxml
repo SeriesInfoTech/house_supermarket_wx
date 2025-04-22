@@ -1,3 +1,4 @@
+<t-toast id="t-toast" />
 <view class="page">
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
@@ -19,12 +20,10 @@
                     <t-tag class="margin-16" variant="light" theme="danger" style="border: 1rpx solid #FC5252; color: #FC5252; margin-left: 30rpx;margin-top: -8rpx;" size="small">二拍</t-tag>
                 </view>
                 <view class="action-icons">
-                    <view class="icon-placeholder" bind:tap="fenxiang">
+                    <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
-                    <view class="icon-placeholder" bind:tap="shoucang"> 
-                        <image src="/images/tag_image/点赞1.svg" mode="" />
-                    </view>
+                    <shoucang isCollect="{{isCollect}}" bind:tap="shoucang"></shoucang>
                 </view>
             </view>
             <!--  -->
@@ -52,7 +51,7 @@
         <!-- 地址 -->
         <view class="address">
             <text class="base_label" style="margin-right: 30rpx;">标的所在的</text>
-            <navigator class="address-info" bind:tap="ditu" url="/pages/maptest/maptest" open-type="navigate">
+            <navigator class="address-info" bind:tap="ditu" url="/pages/maptest/maptest?house_id={{house_id}}" open-type="navigate">
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>

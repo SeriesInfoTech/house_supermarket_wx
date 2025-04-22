@@ -13,7 +13,8 @@
         "t-check-tag": "tdesign-miniprogram/check-tag/check-tag",
         "t-swiper": "tdesign-miniprogram/swiper/swiper",
         "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav",
-        "t-toast": "tdesign-miniprogram/toast/toast"
+        "t-toast": "tdesign-miniprogram/toast/toast",
+        "shoucang": "/components/shoucang/shoucang"
     },
     "navigationBarTitleText": "商品房",
     "navigationBarBackgroundColor": "#1F6CED",

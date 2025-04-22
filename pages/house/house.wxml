@@ -13,7 +13,6 @@
         <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{swiperList}}">
         </t-swiper>
 
-
         <!-- 房产信息 -->
         <view class="house-info">
             <view class="house-name-container">
@@ -26,9 +25,8 @@
                     <view class="icon-placeholder" bindtap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
-                    <view class="icon-placeholder" bind:tap="shoucang">
-                        <image src="/images/tag_image/点赞1.svg" mode="" />
-                    </view>
+                    
+                    <shoucang isCollect="{{isCollect}}"></shoucang>
                 </view>
             </view>
 
@@ -74,12 +72,12 @@
         </view>
 
         <!-- 地址信息 -->
-        <view class="address-info">
+        <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
             <view class="location-icon">
                 <image src="/images/tag_image/地址.svg" mode="" />
             </view>
             <text class="address-text">红旗区华兰大道999号</text>
-        </view>
+        </navigator>
     </view>
     <!-- 楼盘信息 -->
 
@@ -168,40 +166,21 @@
             <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
                 销售企业信息
             </van-divider>
-            <van-row>
-                <van-col span="8" class="info-label">房源许可证号</van-col>
-                <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+            <van-row wx:for="{{xiaoshou}}" wx:key="label">
+                <van-col span="8" class="info-label">{{item.label}}</van-col>
+                <van-col span="8" offset="2" class="info-value">{{XSdetails[item.value] || "暂无"}}</van-col>
             </van-row>
-            <van-row>
-                <van-col span="8" class="info-label">经纪机构名称</van-col>
-                <van-col span="8" offset="2" class="info-value">0000000201265</van-col>
-            </van-row>
-            <van-row>
-                <van-col span="8" class="info-label">经纪机构地址</van-col>
-                <van-col span="8" offset="2" class="info-value">0000000201265</van-col>
-            </van-row>
-            <van-row>
-                <van-col span="8" class="info-label">经纪机构联系电话</van-col>
-                <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
-            </van-row>
-
+            
             <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
                 销售人员信息
             </van-divider>
             <view class="gongsi_people">
                 <view class="people_row">
-                    <van-row>
-                        <van-col span="8" class="info-label">姓名</van-col>
-                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
+                    <van-row wx:for="{{renyuan}}" wx:key="label">
+                        <van-col span="8" class="info-label">{{item.label}}</van-col>
+                        <van-col span="8" offset="2" class="info-value">{{RYdetails[item.value] || "暂无"}}</van-col>
                     </van-row>
-                    <van-row>
-                        <van-col span="8" class="info-label">工作证号</van-col>
-                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
-                    </van-row>
-                    <van-row>
-                        <van-col span="8" class="info-label">联系电话</van-col>
-                        <van-col span="8" offset="2" class="info-value">0000000201465</van-col>
-                    </van-row>
+                    
                 </view>
                 <view class="people_img">
 
@@ -242,54 +221,52 @@
     <!-- 证书信息 -->
     <block wx:if="{{currentIndex === 3}}">
         <view class="zhengshu_details">
+            <!-- 土地合同 -->
             <view class="zhengshu_top">
                 <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
                     土地合同信息
                 </van-divider>
-                <van-row>
-                    <van-col span="8" class="info-label">批准机关</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                <van-row wx:for="{{tudi}}" wx:key="label">
+                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                    <van-col span="{{item.label === '土地用途'? 15 : 8}}" offset="1" class="info-value">{{TDdetails[item.value] || "暂无"}}</van-col>
                 </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">使用年限</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">土地用途</van-col>
-                    <van-col span="15" offset="1" class="info-value">二类居住用地、城市道路用地、水域、公园绿地、教育设施用地</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">宗地面积</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
+            
+                
 
             </view>
+            <!-- 用地许可 -->
             <view class="zhengshu_item">
                 <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
                     建筑用地规范许可证
                 </van-divider>
-                <van-row>
-                    <van-col span="8" class="info-label">许可证号</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
+                <van-row wx:for="{{yongdi}}" wx:key="label">
+                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                    <van-col span="8" offset="1" class="info-value">{{YDdetails[item.value] || "暂无"}}</van-col>
                 </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">项目名称</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">单位名称</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">发证机关</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">发证日期</van-col>
-                    <van-col span="8" offset="1" class="info-value">0000000201465</van-col>
-                </van-row>
+                
             </view>
-
+            <!-- 工程许可 -->
+            <view class="zhengshu_item">
+                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                    建筑工程规范许可证
+                </van-divider>
+                <van-row wx:for="{{gongcheng}}" wx:key="lable">
+                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                    <van-col span="8" offset="1" class="info-value">{{GCdetails[item.value] || "暂无"}}</van-col>
+                </van-row>
+                
+            </view>
+            <!-- 施工许可 -->
+            <view class="zhengshu_item">
+                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                    建筑施工许可证
+                </van-divider>
+                <van-row wx:for="{{shigong}}" wx:key="label">
+                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                    <van-col span="8" offset="1" class="info-value">{{SGdetails[item.value] || "暂无"}}</van-col>
+                </van-row>
+                
+            </view>
         </view>
     </block>
     <!-- 户型图 -->

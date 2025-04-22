@@ -4,6 +4,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/foreclosure/foreclosure",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "house_id=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/maptest/maptest",
           "pathName": "pages/maptest/maptest",
           "query": "",
@@ -20,13 +27,6 @@
         {
           "name": "pages/lease/lease",
           "pathName": "pages/lease/lease",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/foreclosure/foreclosure",
-          "pathName": "pages/foreclosure/foreclosure",
           "query": "",
           "launchMode": "default",
           "scene": null

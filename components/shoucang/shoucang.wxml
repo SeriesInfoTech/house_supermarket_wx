@@ -1,0 +1,5 @@
+<!--components/shoucang/shoucang.wxml-->
+<view class="icon-placeholder">
+    <image src="/images/tag_image/点赞1.svg" mode="" wx:if="{{isCollect === false}}"/>
+    <image src="/images/tag_image/点赞-copy.svg" mode="" wx:if="{{isCollect === true}}"/>
+</view>
