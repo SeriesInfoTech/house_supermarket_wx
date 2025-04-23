@@ -42,6 +42,13 @@
     </view>
 
     <view class="home-function_item3">
+      <navigator class="home-function_item2_box4" url="/pages/houseRent/houseRent">
+            <view class="home-function_icon4">
+                <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" mode="" />
+            </view>
+            <text class="home-function_title2">租赁</text>
+            <text class="home-function_subtitle">超多房源随时租</text>
+        </navigator>
         <navigator class="home-function_item2_box3" url="/pages/houseMarket/houseMarket">
             <view class="home-function_icon3">
                 <image src="https://img.js.design/assets/img/67de5f0300e033a5601019c3.png#49f07233d316792cec711a0ceaaf3e6e" mode="" />
@@ -50,13 +57,7 @@
             <text class="home-function_subtitle">热门品质新房</text>
 
         </navigator>
-        <navigator class="home-function_item2_box4" url="/pages/houseRent/houseRent">
-            <view class="home-function_icon4">
-                <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" mode="" />
-            </view>
-            <text class="home-function_title2">租赁</text>
-            <text class="home-function_subtitle">超多房源随时租</text>
-        </navigator>
+        
     </view>
 </view>
 <view class="home-function1">
