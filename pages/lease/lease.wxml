@@ -1,4 +1,5 @@
 <!--pages/lease/lease.wxml-->
+<t-toast id="t-toast" />
 <view class="page">
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
@@ -19,12 +20,10 @@
                 </view>
 
                 <view class="action-icons">
-                    <view class="icon-placeholder">
+                    <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
-                    <view class="icon-placeholder">
-                        <image src="/images/tag_image/点赞1.svg" mode="" />
-                    </view>
+                    <shoucang isCollect="{{isCollect}}"></shoucang>
                 </view>
             </view>
 
@@ -67,12 +66,12 @@
         <!-- 地址 -->
         <view class="address">
             <text class="base_label" style="margin-right: 30rpx;">所在地址</text>
-            <view class="address-info">
+            <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>
                 <text class="address-text">红旗区华兰大道999号</text>
-            </view>
+            </navigator>
         </view>
 
     </view>

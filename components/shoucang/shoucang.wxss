@@ -1,0 +1,15 @@
+/* components/shoucang/shoucang.wxss */
+/* 单个图标容器 */
+.icon-placeholder {
+    width: 40rpx;
+    height: 40rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 图标 */
+.icon-placeholder image {
+    width: 36rpx;
+    height: 36rpx;
+}

@@ -1,5 +1,8 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+      "shoucang": "/components/shoucang/shoucang",
+      "t-toast": "tdesign-miniprogram/toast/toast"
+  },
   "navigationBarTitleText": "法拍房",
   "navigationBarTextStyle": "white",
   "navigationBarBackgroundColor": "#1F6CED"

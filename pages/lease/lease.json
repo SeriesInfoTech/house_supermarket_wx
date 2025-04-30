@@ -1,5 +1,8 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "shoucang": "/components/shoucang/shoucang",
+    "t-toast": "tdesign-miniprogram/toast/toast"
+  },
   "navigationBarTitleText": "租赁",
   "navigationBarBackgroundColor": "#1F6CED",
   "navigationBarTextStyle": "white"

@@ -1,6 +1,7 @@
 {
   "usingComponents": {
-
+    "shoucang": "/components/shoucang/shoucang",
+    "t-toast": "tdesign-miniprogram/toast/toast"
   },
     "navigationBarTitleText": "二手房",
     "navigationBarBackgroundColor": "#1F6CED",

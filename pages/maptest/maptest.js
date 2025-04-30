@@ -4,6 +4,7 @@ Page({
         isAtDestination: false, // 是否在目的地
         longitude: 0,  // 初始经度
         latitude: 0,   // 初始纬度
+        house_id:'',
         markers: [
             {
                 id: 1,
@@ -24,7 +25,8 @@ Page({
         ]
     },
 
-    onLoad() {
+    onLoad(options) {
+        this.house_id = options.house_id
         // 初始化获取当前位置
         this.getMyLocation();
     },
@@ -61,6 +63,7 @@ Page({
     },
     // 定位到目的地
     ToLocation() {
+        
         this.setData({
             longitude: this.data.markers[0].longitude,
             latitude: this.data.markers[0].latitude,

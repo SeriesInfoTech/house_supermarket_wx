@@ -1,4 +1,5 @@
 // pages/house/house.js
+import { Toast } from 'tdesign-miniprogram';
 const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
 const swiperList = [
   `${imageCdn}/swiper1.png`,
@@ -83,6 +84,14 @@ Page({
       })
       
   },
+  // 分享
+  showText() {
+    Toast({
+        context: this,
+        selector: '#t-toast',
+        message: '请在右上角分享',
+    });
+},
 
 
   /**
