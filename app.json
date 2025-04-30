@@ -4,11 +4,9 @@
     "pages/service/service",
     "pages/contact/contact",
     "pages/house/house",
-
     "pages/twohand/twohand",
     "pages/foreclosure/foreclosure",
     "pages/lease/lease",
-
     "pages/houseSelect/houseSelect",
     "pages/contractAsk/contractAsk",
     "pages/houseTrue/houseTrue",
@@ -19,32 +17,28 @@
     "pages/houseRent/houseRent",
     "pages/houseLegal/houseLegal",
     "pages/maptest/maptest"
-
-    
-
-
   ],
   "usingComponents": {
     "van-tag": "@vant/weapp/tag/index",
     "van-cell": "@vant/weapp/cell/index",
-        "van-cell-group": "@vant/weapp/cell-group/index",
-        "van-row": "@vant/weapp/row/index",
-        "van-col": "@vant/weapp/col/index",
-        "van-divider": "@vant/weapp/divider/index",
-        "t-steps": "tdesign-miniprogram/steps/steps",
-        "t-step-item": "tdesign-miniprogram/step-item/step-item",
-        "t-row": "tdesign-miniprogram/row/row",
-        "t-col": "tdesign-miniprogram/col/col",
-        "t-tag": "tdesign-miniprogram/tag/tag",
-        "t-check-tag": "tdesign-miniprogram/check-tag/check-tag",
-        "t-swiper": "tdesign-miniprogram/swiper/swiper",
-        "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav",
-        "t-divider": "tdesign-miniprogram/divider/divider",
-        "t-avatar": "tdesign-miniprogram/avatar/avatar",
-        "t-avatar-group": "tdesign-miniprogram/avatar-group/avatar-group",
-        "t-action-sheet": "tdesign-miniprogram/action-sheet/action-sheet",
-        "t-button": "tdesign-miniprogram/button/button",
-        "t-image-viewer": "tdesign-miniprogram/image-viewer/image-viewer"
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-row": "@vant/weapp/row/index",
+    "van-col": "@vant/weapp/col/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "t-steps": "tdesign-miniprogram/steps/steps",
+    "t-step-item": "tdesign-miniprogram/step-item/step-item",
+    "t-row": "tdesign-miniprogram/row/row",
+    "t-col": "tdesign-miniprogram/col/col",
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-check-tag": "tdesign-miniprogram/check-tag/check-tag",
+    "t-swiper": "tdesign-miniprogram/swiper/swiper",
+    "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav",
+    "t-divider": "tdesign-miniprogram/divider/divider",
+    "t-avatar": "tdesign-miniprogram/avatar/avatar",
+    "t-avatar-group": "tdesign-miniprogram/avatar-group/avatar-group",
+    "t-action-sheet": "tdesign-miniprogram/action-sheet/action-sheet",
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-image-viewer": "tdesign-miniprogram/image-viewer/image-viewer"
   },
   "window": {
     "navigationBarTextStyle": "black",
@@ -52,22 +46,26 @@
     "navigationBarBackgroundColor": "#F5F5F5"
   },
   "tabBar": {
-    "list": [{
-      "pagePath": "pages/home/home",
-      "iconPath": "/images/tabs/home.png",
-      "text": "首页",
-      "selectedIconPath": "/images/tabs/home-active.png"
-    },{
-      "pagePath": "pages/service/service",
-      "iconPath": "/images/tabs/service.png",
-      "text": "服务",
-      "selectedIconPath": "/images/tabs/service-active.png"
-    },{
-      "pagePath": "pages/contact/contact",
-      "iconPath": "/images/tabs/us.png",
-      "text": "我们",
-      "selectedIconPath": "/images/tabs/us-active.png"
-    }]
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "iconPath": "/images/tabs/home.png",
+        "text": "首页",
+        "selectedIconPath": "/images/tabs/home-active.png"
+      },
+      {
+        "pagePath": "pages/service/service",
+        "iconPath": "/images/tabs/service.png",
+        "text": "服务",
+        "selectedIconPath": "/images/tabs/service-active.png"
+      },
+      {
+        "pagePath": "pages/contact/contact",
+        "iconPath": "/images/tabs/us.png",
+        "text": "我们",
+        "selectedIconPath": "/images/tabs/us-active.png"
+      }
+    ]
   },
   "componentFramework": "glass-easel",
   "sitemapLocation": "sitemap.json",
@@ -77,10 +75,7 @@
   },
   "permission": {
     "scope.userLocation": {
-      "desc": "需要获取您的位置以显示地图" 
+      "desc": "需要获取您的位置以显示地图"
     }
   }
-
 }
-
-

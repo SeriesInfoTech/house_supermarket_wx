@@ -10,7 +10,7 @@ Page({
         imageUrl: "https://img.js.design/assets/img/67e6492beee5509f9b510658.png#5bf469f3b4fefc416e6ed88a1b733f84",
         title: "商品房待售",
         background:"linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(198, 228, 218, 0.51) 50%,rgba(122, 195, 176, 1) 100%);",
-        path:"/pages/houseSold/houseSold"
+        path:"/pages/houseNotSold/houseNotSold"
       },
       {
         imageUrl: "https://img.js.design/assets/img/67e6496deee5509f9b512086.png#5de6c4d0f1cccc2cfd6052322e5b2e2a",

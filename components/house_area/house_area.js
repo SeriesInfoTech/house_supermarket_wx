@@ -48,9 +48,14 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
+      const itemTitle = e.currentTarget.dataset.title
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId
+      })
+      this.triggerEvent('change',{
+        id:itemId,
+        title:itemTitle
       })
       wx.navigateTo({
         url:''
