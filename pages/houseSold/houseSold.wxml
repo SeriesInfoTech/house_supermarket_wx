@@ -5,7 +5,7 @@
     <view class="search-bar">
       <icon type="search" size="20"></icon>
       <view></view>
-      <input placeholder="请输入要搜索的房屋或楼盘"></input>
+      <input placeholder="请输入要搜索的房屋或楼盘" value="{{houseDate.projectName}}" bindconfirm="onProjectNameInput"></input>
     </view>
   </view>
   
@@ -37,11 +37,11 @@
       </scroll-view>
 
       <view class="right-content">
-        <houseArea wx:if="{{activeIndex === 1}}"/>
-        <houseSize wx:if="{{activeIndex === 2}}"/>
-        <housePrice wx:if="{{activeIndex === 3}}"/>
-        <houseForm wx:if="{{activeIndex === 4}}"/>
-        <houseDecoration wx:if="{{activeIndex === 5}}"/>
+        <houseArea bind:change='onAreaChange' wx:if="{{activeIndex === 1}}"/>
+        <houseSize bind:change='onAreaChange' wx:if="{{activeIndex === 2}}"/>
+        <housePrice bind:change='onAreaChange' wx:if="{{activeIndex === 3}}"/>
+        <houseForm bind:change='onAreaChange' wx:if="{{activeIndex === 4}}"/>
+        <houseDecoration bind:change='onAreaChange' wx:if="{{activeIndex === 5}}"/>
       </view>
     </view>
 
@@ -51,7 +51,7 @@
   <view class="house-list">
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/house/house">
       <view class="house-img">
-        <image src="{{item.imgUrl}}" mode="aspectFill"></image>
+        <image src="{{item.img}}" mode="aspectFill"></image>
         <view class="house-status-tag {{item.status === '待售'? 'tag-green' : 'tag-orange'}}">
           {{item.status}}
         </view>
@@ -64,7 +64,7 @@
         <text class="house-company">{{item.developer}}</text>
         <text class="house-price">备案均价：￥<text>{{item.referenceValue}}</text>元/m²</text>
         <view class="house-tags">
-          <view class="tag {{item.type === '高层住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.buildingType}}</view>
+          <view class="tag {{item.type === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.buildingType}}</view>
           <view class="tag {{item.decoration === '精装'? 'tag-blue' : 'tag-purple'}}">{{item.decorationStandard}}</view>
         </view>
       </view>

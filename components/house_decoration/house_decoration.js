@@ -12,19 +12,19 @@ Component({
    * 组件的初始数据
    */
   data: {
-    activeId: 1,
+    activeId: 0,
     itemList: [
       {
         id: 1,
-        title: '精装'
+        decoration: '精装'
       },
       {
         id: 2,
-        title: '简装'
+        decoration: '简装'
       },
       {
         id: 3,
-        title: '毛坯'
+        decoration: '毛坯'
       },
       
     ]
@@ -36,9 +36,14 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
+      const itemDecoration = e.currentTarget.dataset.decoration
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId
+      })
+      this.triggerEvent('change',{
+        id:itemId,
+        decorationStandard:itemDecoration
       })
       wx.navigateTo({
         url:''

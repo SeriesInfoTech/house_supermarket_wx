@@ -2,9 +2,9 @@
 <view class="content-title">户型</view>
 <view class="content-item">
   <block wx:for="{{itemList}}" wx:key="id">
-    <view class="content-item-box {{activeId === item.id ? 'active' : ''}}" bindtap='onItemTap' data-id="{{item.id}}">
+    <view class="content-item-box {{activeId === item.id ? 'active' : ''}}" bindtap='onItemTap' data-id="{{item.id}}" data-type="{{item.type}}">
       <view class="detail-title {{activeId === item.id ? 'active-text' : ''}}">
-        <text>{{item.title}}</text>
+        <text>{{item.type}}</text>
       </view>
     </view>
   </block>

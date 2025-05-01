@@ -12,23 +12,31 @@ Component({
    * 组件的初始数据
    */
   data: {
-    activeId: 1,
+    activeId: 0,
     itemList: [
       {
         id: 1,
-        title: '90㎡以下'
+        size: '90㎡以下',
+        minSpace:null,
+        maxSpace:90
       },
       {
         id: 2,
-        title: '90-120㎡'
+        size: '90-120㎡',
+        minSpace:90,
+        maxSpace:120
       },
       {
         id: 3,
-        title: '120-140㎡'
+        size: '120-140㎡',
+        minSpace:120,
+        maxSpace:140
       },
       {
         id: 4,
-        title: '140㎡以上'
+        size: '140㎡以上',
+        minSpace:140,
+        maxSpace:null
       },
       
     ]
@@ -40,9 +48,17 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
+      const minSpace = e.currentTarget.dataset.minspace
+      const maxSpace = e.currentTarget.dataset.maxspace
+      
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId
+      })
+      this.triggerEvent('change',{
+        id:itemId,
+        minSpace:minSpace,
+        maxSpace:maxSpace
       })
       wx.navigateTo({
         url:''

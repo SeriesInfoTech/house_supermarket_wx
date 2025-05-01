@@ -36,20 +36,20 @@ Page({
       orderBy:""
     },
     houses: [
-      {
-        id:"1",
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468",
-        status: "待售",
-        projectName: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        areaRange: "31.06-141.31m²",
-        developer: "河南新乡市xxxx有限公司",
-        recordedPrice:45000.00,
-        minSpace: 89.00,
-        maxSpace:120.00,
-        buildingType: "住宅",
-        decorationStandard: "精装"
-      },
+      // {
+      //   id:"1",
+      //   imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468",
+      //   status: "待售",
+      //   projectName: "新投·润华 | 森林云墅",
+      //   area: "红旗区",
+      //   areaRange: "31.06-141.31m²",
+      //   developer: "河南新乡市xxxx有限公司",
+      //   recordedPrice:45000.00,
+      //   minSpace: 89.00,
+      //   maxSpace:120.00,
+      //   buildingType: "住宅",
+      //   decorationStandard: "精装"
+      // },
      
     ]
   },
@@ -81,7 +81,10 @@ Page({
    async loadHouseData() {
     try {
       const res = await request('/poaponsale/searchProject/1/5', this.data.houseDate, 'GET');
-      console.log(res);
+      // console.log(res);
+      this.setData({
+        houses: res.data.list || []  
+      });
     } catch (error) {
       console.error('获取房源数据失败:', error)
       wx.showToast({
@@ -89,6 +92,35 @@ Page({
         icon: 'none'
       })
     } 
+  },
+  onAreaChange(e){
+    const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,decorationStandard} = e.detail
+    // console.log(e.detail);
+    this.setData({
+      'houseDate.area': area || this.data.houseDate.area,
+      'houseDate.minSpace': minSpace || this.data.houseDate.minSpace,
+      'houseDate.maxSpace': maxSpace || this.data.houseDate.maxSpace,
+      'houseDate.minMoney': minMoney || this.data.houseDate.minMoney,
+      'houseDate.maxMoney': maxMoney || this.data.houseDate.maxMoney,
+      'houseDate.buildingType': buildingType || this.data.houseDate.buildingType,
+      'houseDate.decorationStandard': decorationStandard || this.data.houseDate.decorationStandard,
+    },() =>{
+      // console.log(this.data.houseDate);
+      this.loadHouseData()
+    })
+    
+  },
+// 输入框变化时的处理函数
+  onProjectNameInput(e) {
+    this.setData({
+      "houseDate.projectName": e.detail.value 
+    });
+    console.log('当前projectName:', this.data.houseDate.projectName); 
+    // if (!this.data.houseDate.projectName.trim()) {
+    //   wx.showToast({ title: '请输入搜索内容', icon: 'none' });
+    //   return;
+    // }
+    this.loadHouseData()
   },
 
   // 状态转换

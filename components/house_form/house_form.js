@@ -12,19 +12,19 @@ Component({
    * 组件的初始数据
    */
   data: {
-    activeId: 1,
+    activeId: 0,
     itemList: [
       {
         id: 1,
-        title: '住宅'
+        form: '住宅'
       },
       {
         id: 2,
-        title: '办公'
+        form: '办公'
       },
       {
         id: 3,
-        title: '商业'
+        form: '商业'
       },
       
     ]
@@ -36,9 +36,14 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
+      const itemForm = e.currentTarget.dataset.form
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId
+      })
+      this.triggerEvent('change',{
+        id:itemId,
+        buildingType:itemForm
       })
       wx.navigateTo({
         url:''

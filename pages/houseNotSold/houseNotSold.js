@@ -6,7 +6,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    activeIndex: 1,
+    activeIndex: 0,
     activeFilter: null,
     selectedAreaTitle: '',
     filterList: [
@@ -82,7 +82,7 @@ Page({
    async loadHouseData() {
     try {
       const res = await request('/poappresale/searchProject/1/5', this.data.houseDate, 'GET');
-      console.log(res.data.list);
+      // console.log(res.data.list);
       this.setData({
         houses: res.data.list || []  
       });
@@ -96,13 +96,33 @@ Page({
   },
 
   onAreaChange(e){
-    const {title} = e.detail
+    const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,decorationStandard} = e.detail
+    // console.log(e.detail);
     this.setData({
-      'houseDate.area': title
+      'houseDate.area': area || this.data.houseDate.area,
+      'houseDate.minSpace': minSpace || this.data.houseDate.minSpace,
+      'houseDate.maxSpace': maxSpace || this.data.houseDate.maxSpace,
+      'houseDate.minMoney': minMoney || this.data.houseDate.minMoney,
+      'houseDate.maxMoney': maxMoney || this.data.houseDate.maxMoney,
+      'houseDate.buildingType': buildingType || this.data.houseDate.buildingType,
+      'houseDate.decorationStandard': decorationStandard || this.data.houseDate.decorationStandard,
     },() =>{
+      // console.log(this.data.houseDate);
       this.loadHouseData()
     })
     
+  },
+// 输入框变化时的处理函数
+  onProjectNameInput(e) {
+    this.setData({
+      "houseDate.projectName": e.detail.value 
+    });
+    console.log('当前projectName:', this.data.houseDate.projectName); 
+    // if (!this.data.houseDate.projectName.trim()) {
+    //   wx.showToast({ title: '请输入搜索内容', icon: 'none' });
+    //   return;
+    // }
+    this.loadHouseData()
   },
 
   // 状态转换

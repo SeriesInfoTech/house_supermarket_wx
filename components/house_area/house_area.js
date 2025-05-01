@@ -12,31 +12,31 @@ Component({
    * 组件的初始数据
    */
   data: {
-    activeId: 1,
+    activeId: 0,
     itemList: [
       {
         id: 1,
-        title: '红旗区'
+        area: '红旗区'
       },
       {
         id: 2,
-        title: '牧野区'
+        area: '牧野区'
       },
       {
         id: 3,
-        title: '卫滨区'
+        area: '卫滨区'
       },
       {
         id: 4,
-        title: '凤泉区'
+        area: '凤泉区'
       },
       {
         id: 5,
-        title: '经开区'
+        area: '经开区'
       },
       {
         id: 6,
-        title: '高新区'
+        area: '高新区'
       }
       
     ]
@@ -48,14 +48,14 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
-      const itemTitle = e.currentTarget.dataset.title
+      const itemArea = e.currentTarget.dataset.area
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId
       })
       this.triggerEvent('change',{
         id:itemId,
-        title:itemTitle
+        area:itemArea
       })
       wx.navigateTo({
         url:''

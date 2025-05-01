@@ -4,6 +4,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "待售商品房",
+          "pathName": "pages/houseNotSold/houseNotSold",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/foreclosure/foreclosure",
           "pathName": "pages/foreclosure/foreclosure",
           "query": "house_id=1",

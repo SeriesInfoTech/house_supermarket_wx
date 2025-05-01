@@ -16,19 +16,19 @@ Component({
     itemList: [
       {
         id: 1,
-        title: '一居室'
+        type: '一居室'
       },
       {
         id: 2,
-        title: '二居室'
+        type: '二居室'
       },
       {
         id: 3,
-        title: '三居室'
+        type: '三居室'
       },
       {
         id: 4,
-        title: '四居室'
+        type: '四居室'
       },
       {
         id: 5,
@@ -45,9 +45,14 @@ Component({
   methods: {
     onItemTap(e){
       const itemId = e.currentTarget.dataset.id
+      const itemType = e.currentTarget.dataset.type
       // console.log(itemId);
       this.setData({
         activeId: itemId === this.data.activeId ? null : itemId // 实现点击切换
+      })
+      this.triggerEvent('change',{
+        id:itemId,
+        type:itemType
       })
       wx.navigateTo({
         url:''
