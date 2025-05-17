@@ -30,15 +30,15 @@
             <text class="home-function_subtitle">高性价比二手好房</text>
 
         </navigator>
-        <view class="home-function_item2_box2">
-            <view class="home-function_icon2" bindtap="gotoGuaranteeHouse">
+        <navigator class="home-function_item2_box2" url="/pages/houseLegal/houseLegal">
+            <view class="home-function_icon2">
                 <text class="iconfont icon-maodunjiufen"></text>
                 <!-- <image src="/images/functions/fapaifen.png" mode="" /> -->
             </view>
             <text class="home-function_title2">保障房</text>
             <text class="home-function_subtitle">法拍低价好房</text>
 
-        </view>
+        </navigator>
 
     </view>
 

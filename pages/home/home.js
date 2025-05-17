@@ -7,11 +7,6 @@ Page({
   data: {
 
   },
-  gotoGuaranteeHouse(){
-    wx.reLaunch({
-      url: '/pages/service/service?activeIndex=3',
-    })
-  },
   /**
    * 生命周期函数--监听页面加载
    */
