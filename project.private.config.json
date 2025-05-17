@@ -4,15 +4,15 @@
     "miniprogram": {
       "list": [
         {
-          "name": "法拍房详情",
-          "pathName": "pages/foreclosure/foreclosure",
-          "query": "",
+          "name": "商品房详情",
+          "pathName": "pages/house/house",
+          "query": "house_id=1",
           "launchMode": "default",
           "scene": null
         },
         {
-          "name": "商品房详情",
-          "pathName": "pages/house/house",
+          "name": "法拍房详情",
+          "pathName": "pages/foreclosure/foreclosure",
           "query": "",
           "launchMode": "default",
           "scene": null

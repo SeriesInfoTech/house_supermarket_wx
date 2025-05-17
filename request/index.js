@@ -18,7 +18,7 @@ export const request = (params) => {
 
 
   
-  const baseUrl = "http://10.102.111.12:8000";
+  const baseUrl = "http://47.115.216.167:18080";
 // 温
 //   const baseUrl = "http://10.102.111.12:8000" 
 //   魏

@@ -40,6 +40,7 @@ Page({
             { label: '用地许可证：', value: 'landLicense' },
         ],
         FloorInfo:{},
+        showNoDataHint: false,
         // 假数据
         buildingData: {
             '1号楼': {
@@ -214,30 +215,36 @@ Page({
 
     async getBuildingsData() {
         try {
-            const res = await request({
-                url: `/res/areahouses/getHousesByPlotId/${this.data.LP_id}`,
-                method: 'GET'
-            })
-            
-            const buildingsData = res.data?.data?.map || {}
-
-            // 设置楼栋数据
-            this.setData({
-                CommercialFloorInfo: res.data.data,
-                buildings: buildingsData,
-                buildingsKeys: Object.keys(buildingsData),
-                FloorInfo: res.data.data.map || {}
-            })
-
+          const res = await request({
+            url: `/res/areahouses/getHousesByPlotId/${this.data.LP_id}`,
+            method: 'GET'
+          });
+          
+          const buildingsData = res.data?.data?.map || {};
+      
+          // 设置楼栋数据
+          this.setData({
+            CommercialFloorInfo: res.data.data,
+            buildings: buildingsData,
+            buildingsKeys: Object.keys(buildingsData),
+            FloorInfo: buildingsData,
+            showNoDataHint: Object.keys(buildingsData).length === 0 // 初始无数据提示
+          }, () => {
             if (this.data.buildingsKeys.length > 0) {
-                this.setData({ buildingIndex: 0 })
-                this.updateUnits(this.data.buildingsKeys[0])
+              this.setData({ buildingIndex: 0 }, () => {
+                this.updateUnits(this.data.buildingsKeys[0]);
+                // 不需要在这里调用filterFloorData，因为初始数据已经设置
+              });
             }
-
+          });
+      
         } catch (error) {
-            console.error('获取楼盘数据失败:', error)
+          console.error('获取楼盘数据失败:', error);
+          this.setData({
+            showNoDataHint: true
+          });
         }
-    },
+      },
 
     updateUnits(buildingName) {
         const buildings = this.data.buildings
@@ -283,44 +290,195 @@ Page({
     },
 
     handleBuildingChange(e) {
-        const index = e.detail.value
-        const buildingName = this.data.buildingsKeys[index]
-        this.setData({ buildingIndex: index })
-        this.updateUnits(buildingName)
-    },
-
-    handleUnitChange(e) {
-        const index = e.detail.value
-        const unitNum = this.data.units[index]
-        this.setData({ unitIndex: index })
-        this.updateFloors(this.data.buildingsKeys[this.data.buildingIndex], unitNum)
-    },
-
-    handleFloorChange(e) {
-        const index = e.detail.value
-        this.setData({ floorIndex: index })
-    },
-
-    handleAreaChange(e) {
-        const index = e.detail.value
-        this.setData({ areaIndex: index })
-    },
-
-    handleNatureChange(e) {
-        const index = e.detail.value
-        this.setData({ natureIndex: index })
-    },
-
-    handleExampleChange(e) {
-        const index = e.detail.value
-        this.setData({ exampleIndex: index })
-    },
-
-
+        const index = e.detail.value;
+        const buildingName = this.data.buildingsKeys[index];
+        this.setData({ 
+          buildingIndex: index,
+          unitIndex: 0,
+          floorIndex: 0
+        }, () => {
+          this.updateUnits(buildingName);
+          this.filterFloorData(); // 添加这行
+        });
+      },
+      
+      handleUnitChange(e) {
+        const index = e.detail.value;
+        this.setData({ 
+          unitIndex: index,
+          floorIndex: 0
+        }, () => {
+          const buildingName = this.data.buildingsKeys[this.data.buildingIndex];
+          const unitNum = index === 0 ? 'all' : this.data.units[index];
+          this.updateFloors(buildingName, unitNum);
+          this.filterFloorData(); // 添加这行
+        });
+      },
+      
+      handleFloorChange(e) {
+        const index = e.detail.value;
+        this.setData({ 
+          floorIndex: index 
+        }, () => {
+          this.filterFloorData(); // 添加这行
+        });
+      },
+      
+      handleAreaChange(e) {
+        const index = e.detail.value;
+        this.setData({ 
+          areaIndex: index 
+        }, () => {
+          this.filterFloorData(); // 添加这行
+        });
+      },
+      
+      handleNatureChange(e) {
+        const index = e.detail.value;
+        this.setData({ 
+          natureIndex: index 
+        }, () => {
+          this.filterFloorData(); // 添加这行
+        });
+      },
+      
+      handleExampleChange(e) {
+        const index = e.detail.value;
+        this.setData({ 
+          exampleIndex: index 
+        }, () => {
+          this.filterFloorData(); // 添加这行
+        });
+      },
 
     //======================列表=====================================
+        // 根据筛选条件过滤楼盘数据
+filterFloorData() {
+    const {
+      buildingIndex,
+      unitIndex,
+      floorIndex,
+      areaIndex,
+      natureIndex,
+      exampleIndex,
+      buildings,
+      buildingsKeys,
+      units,
+      floors,
+      areas,
+      natures,
+      examples
+    } = this.data;
+  
+    // 1. 获取筛选条件
+    const filter = {
+      building: buildingIndex === -1 ? '' : buildingsKeys[buildingIndex],
+      unitNum: unitIndex === 0 ? '' : units[unitIndex],
+      floorNum: floorIndex === 0 ? '' : floors[floorIndex],
+      areaRange: areaIndex === 0 ? '' : areas[areaIndex],
+      nature: natureIndex === 0 ? '' : natures[natureIndex],
+      example: exampleIndex === 0 ? '' : examples[exampleIndex]
+    };
+  
+    // 2. 过滤数据
+    let filteredData = {};
+    let hasData = false; // 标记是否有数据
+    
+    // 2.1 楼栋筛选
+    const targetBuildings = filter.building ? 
+      { [filter.building]: buildings[filter.building] } : 
+      buildings;
+  
+    // 2.2 遍历楼栋
+    Object.keys(targetBuildings).forEach(buildingName => {
+      const building = targetBuildings[buildingName];
+      let filteredUnits = {};
+      
+      // 2.3 单元筛选
+      const targetUnits = filter.unitNum ? 
+        (building[filter.unitNum] ? { [filter.unitNum]: building[filter.unitNum] } : {}) : 
+        building;
+      
+      // 2.4 遍历单元
+      Object.keys(targetUnits).forEach(unitNum => {
+        const unit = targetUnits[unitNum];
+        let filteredFloors = {};
         
-
+        // 2.5 楼层筛选
+        const targetFloors = filter.floorNum ? 
+          (unit[filter.floorNum] ? { [filter.floorNum]: unit[filter.floorNum] } : {}) : 
+          unit;
+        
+        // 2.6 遍历楼层
+        Object.keys(targetFloors).forEach(floorNum => {
+          const houses = this.filterHouses(targetFloors[floorNum], filter);
+          
+          if (houses.length > 0) {
+            filteredFloors[floorNum] = houses;
+            hasData = true; // 标记有数据
+          }
+        });
+        
+        if (Object.keys(filteredFloors).length > 0) {
+          filteredUnits[unitNum] = filteredFloors;
+        }
+      });
+      
+      if (Object.keys(filteredUnits).length > 0) {
+        filteredData[buildingName] = filteredUnits;
+      }
+    });
+  
+    // 3. 更新数据
+    this.setData({
+      FloorInfo: filteredData,
+      showNoDataHint: !hasData // 设置是否显示无数据提示
+    });
+  },
+  
+  // 辅助方法：过滤单个楼层的房屋
+  filterHouses(houses, filter) {
+    if (!houses) return [];
+    
+    return houses.filter(house => {
+      // 1. 性质筛选
+      if (filter.nature) {
+        const natureText = this.getNatureText(house.nature);
+        if (natureText !== filter.nature) return false;
+      }
+      
+      // 2. 面积筛选
+      if (filter.areaRange && house.totalArea) {
+        const area = parseFloat(house.totalArea);
+        switch (filter.areaRange) {
+          case '90m²以下': if (area >= 90) return false; break;
+          case '90-120m²': if (area < 90 || area >= 120) return false; break;
+          case '120-140m²': if (area < 120 || area >= 140) return false; break;
+          case '140m²以上': if (area < 140) return false; break;
+        }
+      }
+      
+      // 3. 类型筛选
+      if (filter.example) {
+        const exampleText = this.getExampleText(house.example);
+        if (exampleText !== filter.example) return false;
+      }
+      
+      return true;
+    });
+  },
+  
+  // 获取性质文本
+  getNatureText(nature) {
+    return nature === 0 ? '商品' : 
+           nature === 1 ? '出租' : 
+           nature === 2 ? '二手' : '其他';
+  },
+  
+  // 获取类型文本
+  getExampleText(example) {
+    return example === 1 ? '样板房' : '实体房';
+  },
 
 
     // ==================== 楼盘表相关方法--结束 ====================

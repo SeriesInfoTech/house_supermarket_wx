@@ -161,6 +161,8 @@
             </view>
             <!-- 列表 -->
             <!-- 楼盘表列表 -->
+            <view style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;" wx:if="{{showNoDataHint}}">没有找到符合条件的房源</view>
+
 <view class="floors-container">
   <!-- 遍历楼栋 -->
   <block wx:for="{{FloorInfo}}" wx:key="buildingName" wx:for-item="units" wx:for-index="buildingName">
@@ -205,6 +207,7 @@
     </view>
   </block>
 </view>
+
 
         </van-tab>
         <van-tab title="销售信息">
