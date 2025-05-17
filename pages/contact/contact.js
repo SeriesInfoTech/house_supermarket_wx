@@ -6,9 +6,9 @@ Page({
    */
   data: {
     itemList:[
-      {id:1,image:'/images/contact/收藏.png',name:'收藏'},
-      {id:2,image:'/images/contact/浏览量.png',name:'浏览'},
-      {id:3,image:'/images/contact/我的交易.png',name:'我的交易'}
+      {id:1,icon:'icon-shoucang',name:'收藏'},
+      {id:2,icon:'icon-icon-',name:'浏览'},
+      {id:3,icon:'icon-wodejiaoyi',name:'我的交易'}
     ],
     settingList:[
       { icon: 'icon-yijianfankui', title: '意见反馈' },

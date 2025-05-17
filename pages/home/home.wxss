@@ -151,6 +151,10 @@
   height: 60rpx;
   filter: drop-shadow(0 2rpx 4rpx rgba(0,0,0,0.1));
 }
+.iconfont {
+  font-size: 60rpx;
+  color: rgba(255, 255, 255, 1);
+}
 .home-function_title {
   font-size: 44rpx;
   color: rgba(102, 102, 102, 0.8);

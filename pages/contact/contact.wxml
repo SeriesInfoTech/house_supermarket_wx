@@ -13,7 +13,8 @@
     <block wx:for="{{itemList}}" wx:key="index">
       <view class="function-item">
         <view class="function-item_icon">
-          <image src="{{item.image}}" mode=""/>
+          <!-- <image src="{{item.image}}" mode=""/> -->
+          <text class="iconfont {{item.icon}}"></text>
         </view>
         <view class="function-item_title">{{item.name}}</view>
       </view>

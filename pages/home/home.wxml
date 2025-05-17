@@ -32,7 +32,8 @@
         </navigator>
         <view class="home-function_item2_box2">
             <view class="home-function_icon2" bindtap="gotoGuaranteeHouse">
-                <image src="/images/functions/fapaifen.png" mode="" />
+                <text class="iconfont icon-maodunjiufen"></text>
+                <!-- <image src="/images/functions/fapaifen.png" mode="" /> -->
             </view>
             <text class="home-function_title2">保障房</text>
             <text class="home-function_subtitle">法拍低价好房</text>
