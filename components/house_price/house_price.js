@@ -76,6 +76,39 @@ Component({
       },
       
     ],
+    itemList2: [
+      {
+        id: 1,
+        price: '50w以下',
+        minMoney:'null',
+        maxMoney:50,
+      },
+      {
+        id: 2,
+        price: '50w-100w',
+        minMoney:50,
+        maxMoney:100,
+      },
+      {
+        id: 3,
+        price: '100w-150w',
+        minMoney:100,
+        maxMoney:150,
+      },
+      {
+        id: 4,
+        price: '150w-200w',
+        minMoney:150,
+        maxMoney:200,
+      },
+      {
+        id: 5,
+        price: '200w以上',
+        minMoney:200,
+        maxMoney:'null',
+      },
+      
+    ],
    
   },
 

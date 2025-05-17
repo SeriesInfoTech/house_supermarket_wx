@@ -5,7 +5,7 @@
     <view class="search-bar">
       <icon type="search" size="20"></icon>
       <view></view>
-      <input placeholder="请输入要搜索的房屋或楼盘"></input>
+      <input placeholder="请输入要搜索的房屋或楼盘" value="{{houseDate.estateName}}" bindconfirm="onProjectNameInput"></input>
     </view>
   </view>
   <!-- 筛选栏 -->
@@ -36,10 +36,10 @@
       </scroll-view>
 
       <view class="right-content">
-        <houseArea wx:if="{{activeIndex === 1}}"/>
-        <houseSize wx:if="{{activeIndex === 2}}"/>
-        <startPrice wx:if="{{activeIndex === 3}}"/>
-        <houseForm wx:if="{{activeIndex === 4}}"/>
+        <houseArea bind:change='onAreaChange' wx:if="{{activeIndex === 1}}"/>
+        <houseSize bind:change='onAreaChange' wx:if="{{activeIndex === 2}}"/>
+        <housePrice bind:change='onAreaChange' select="法拍" wx:if="{{activeIndex === 3}}"/>
+        <houseForm bind:change='onAreaChange' wx:if="{{activeIndex === 4}}"/>
       </view>
     </view>
 
@@ -49,22 +49,22 @@
   <view class="house-list">
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/foreclosure/foreclosure?house_id={{item.id}}">
       <view class="house-img">
-        <image src="{{item.imgUrl}}" mode="aspectFill"></image>
-        <view class="house-status-tag {{item.status === '待拍'? 'tag-green' : 'tag-orange'}}">
-          {{item.status}}
+        <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
+        <view class="house-status-tag {{auctionTypeMap[item.auction_type] === '一拍'? 'tag-green' : 'tag-orange'}}">
+          {{auctionTypeMap[item.auction_type] ? auctionTypeMap[item.auction_type] : '未知'}}
         </view>
       </view>
       <view class="house-info">
-        <text class="house-name">{{item.name}}</text>
+        <text class="house-name">{{item.estateName}}</text>
         <view class="house-location">
-          <text>{{item.area}}</text> | <text>建面{{item.areaRange}}</text>
+          <text>{{item.address}}</text> | <text>建面{{item.area}}㎡</text>
         </view>
-        <text class="house-company">检验码:{{item.checkCode}}</text>
-        <text class="house-price">备案均价：￥<text>{{item.price}}</text>元/㎡</text>
-        <text class="house-origin">{{item.origin}}</text>
+        <!-- <text class="house-company">检验码:{{item.checkCode}}</text> -->
+        <text class="house-price">起拍价：￥<text>{{item.startPrice}}</text>万元</text>
+        <text class="house-origin">开拍时间：{{item.startTime}}</text>
         <view class="house-tags">
-          <view class="tag {{item.type === '三居室'? 'tag-blue' : 'tag-orange'}}">{{item.type}}</view>
-          <view class="tag {{item.form === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.form}}</view>
+          <view class="tag {{item.houseType === '一居室'? 'tag-blue' : 'tag-orange'}}">{{item.houseType}}</view>
+          <view class="tag {{typeMap[item.type] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{typeMap[item.type] ? typeMap[item.type] : '未知'}}</view>
         </view>
       </view>
     </navigator>

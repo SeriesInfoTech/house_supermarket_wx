@@ -1,12 +1,12 @@
 <!--components/house_price/house_price.wxml-->
 <view class="content-title">价格</view>
 <view class="content-item">
-  
-  <block wx:for="{{select === '租赁' ? itemList1 : itemList}}" wx:key="id">
+  <block wx:for="{{select === '租赁' ? itemList1 : select === '法拍' ? itemList2 : itemList}}"  wx:key="id">
     <view class="content-item-box {{activeId === item.id ? 'active' : ''}}" bindtap='onItemTap' data-id="{{item.id}}" data-minMoney="{{item.minMoney}}" data-maxMoney="{{item.maxMoney}}">
       <view class="detail-title {{activeId === item.id ? 'active-text' : ''}}">
         <text>{{item.price}}</text>
       </view>
     </view>
   </block>
+  
 </view>

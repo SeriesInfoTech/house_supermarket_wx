@@ -1,4 +1,5 @@
 // pages/houseLegal/houseLegal.js
+import request from '../../utils/request.js'
 Page({
 
   /**
@@ -21,41 +22,34 @@ Page({
       { id: 3, name: '起拍价' },
       { id: 4, name: '类型' }
     ],
+    houseDate:{
+      page:'1',
+      limit:'5',
+      area: "",
+      minSpace:'',
+      maxSpace:'',
+      minMoney:'',
+      maxMoney:'',
+      estate_name:'',
+      type:"",
+      roomNum:"",
+      source:"",
+      orderBy:"",
+      address:''
+    },
     houses: [
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "待拍",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        price: "5876",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      },
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "已拍",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        price: "5876",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      },
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "待拍",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        price: "5876",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      }
-    ]
+      
+    ],
+    typeMap: {
+      0: '住宅',
+      1: '办公',
+      2:'商业'
+    },
+    auctionTypeMap: {
+      1: '一拍',
+      2: '二拍',
+      3:'变卖'
+    },
   },
   handleNavClick(e) {
     const index = Number(e.currentTarget.dataset.index)
@@ -79,22 +73,66 @@ Page({
       isExpanded: newList.some(item => item.active) 
     });
   },
+  // 加载房源数据
+async loadHouseData() {
+  try {
+    const res = await request('/houseahinfo/page', this.data.houseDate, 'GET');
+    console.log(this.data.houseDate);
+    console.log(res.data.list);
+    this.setData({
+      houses: res.data.list || []  
+    });
+    console.log(this.data.houses);
+  } catch (error) {
+    console.error('获取房源数据失败:', error)
+    wx.showToast({
+      title: '数据加载失败',
+      icon: 'none'
+    })
+  } 
+},
+
+onAreaChange(e){
+  const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,type} = e.detail
+  console.log(e.detail);
+  // console.log(this.data.houseDate.buildingType);
+  this.setData({
+    'houseDate.address': area || '',
+    'houseDate.minSpace': minSpace || '',
+    'houseDate.maxSpace': maxSpace || '',
+    'houseDate.minMoney': minMoney || '',
+    'houseDate.maxMoney': maxMoney || '',
+    'houseDate.type': buildingType || '',
+    'houseDate.roomNum': type || '',
+  },() =>{
+    console.log(this.data.houseDate);
+    this.loadHouseData()
+  })
   
+},
+// 输入框变化时的处理函数
+onProjectNameInput(e) {
+  this.setData({
+    "houseDate.estate_name": e.detail.value 
+  });
+ 
+  this.loadHouseData()
+},
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    wx.setNavigationBarTitle({
-      title: '法拍房',
-    })
+    this.loadHouseData()
   },
 
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {
-
+    wx.setNavigationBarTitle({
+      title: '法拍房',
+    })
   },
 
   /**
