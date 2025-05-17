@@ -18,7 +18,11 @@ export const request = (params) => {
 
 
   
-  const baseUrl = "";
+  const baseUrl = "http://10.102.111.12:8000";
+// 温
+//   const baseUrl = "http://10.102.111.12:8000" 
+//   魏
+// const baseUrl = "http://10.102.95.145:8000" 
   return new Promise((resolve, reject) => {
     wx.request({
       ...params,

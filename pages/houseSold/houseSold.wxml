@@ -49,7 +49,7 @@
 
   <!-- 房源列表 -->
   <view class="house-list">
-    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/house/house">
+    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/house/house?house_id={{item.id}}">
       <view class="house-img">
         <image src="{{item.img}}" mode="aspectFill"></image>
         <view class="house-status-tag {{item.status === '待售'? 'tag-green' : 'tag-orange'}}">

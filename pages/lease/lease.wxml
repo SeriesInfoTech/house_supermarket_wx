@@ -4,7 +4,7 @@
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
         <!-- 轮播图占位 -->
-        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{swiperList}}">
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{leaseimages}}">
         </t-swiper>
 
 
@@ -13,10 +13,10 @@
         <view class="house-info">
             <view class="house-name-container">
                 <view class="house_tag">
-                    <text class="name">新投·润华森林云墅</text>
+                    <text class="name">{{leaseInfo.houseName || '暂无'}}</text>
                     <!-- 产证核验标签 -->
 
-                    <t-tag class="margin-16" theme="warning" style="background-color: #F14455;border: #F14455; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">经纪房源</t-tag>
+                    <t-tag class="margin-16" theme="warning" style="background-color: {{getSourceColor(leaseInfo.source)}};border: {{getSourceColor(leaseInfo.source)}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{getSource(leaseInfo.source)}}</t-tag>
                 </view>
 
                 <view class="action-icons">
@@ -29,7 +29,7 @@
 
             <view class="house-code">
                 <text class="code-label">房源核验统一编码：</text>
-                <text class="code-value">2024070202372</text>
+                <text class="code-value">数据缺失</text>
             </view>
         </view>
 
@@ -37,27 +37,86 @@
         <view class="container_price">
 
             <view class="info-item_price">
-                <view class="value">145.72m²</view>
+                <view class="value">{{leaseInfo.totalArea || '--'}}m²</view>
                 <view class="label">面积</view>
             </view>
 
             <view class="info-item_price">
-                <view class="value">三室两厅两卫</view>
+                <view class="value">{{leaseInfo.type || '暂无'}}</view>
                 <view class="label">户型</view>
             </view>
 
             <view class="info-item_price">
-                <view class="value">188万</view>
-                <view class="label">总价</view>
+                <view class="value">{{leaseInfo.price || '--'}}元/月</view>
+                <view class="label">价格</view>
             </view>
         </view>
 
         <!-- 详细信息 -->
         <view class="base_details">
             <view class="base_left">
-                <t-row wx:for="{{base_details}}" wx:key="{{item.index}}" class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">{{item.label}}</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">{{item.value}}</t-col>
+
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">朝向</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">{{leaseInfo.towards || '暂无'}}</t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">门牌号</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">数据缺失</t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">出租方式</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        {{getManner(leaseInfo.manner)}}
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">所在楼层</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        {{leaseInfo.floor || '--'}}层(共{{leaseInfo.totalFloor || '--'}}层)
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">所在小区</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        {{leaseInfo.floor || '暂无'}}
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">装修标准</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        数据缺失
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">电费</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        数据缺失
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">水费</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        数据缺失
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">发布时间</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        {{leaseInfo.time || '暂无'}}
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">权利人</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        数据缺失
+                    </t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">物业费</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">
+                        数据缺失
+                    </t-col>
                 </t-row>
             </view>
 
@@ -70,7 +129,7 @@
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>
-                <text class="address-text">红旗区华兰大道999号</text>
+                <text class="address-text">{{leaseInfo.address || '暂无'}}</text>
             </navigator>
         </view>
 
@@ -89,121 +148,97 @@
         </view>
     </view>
 
+    <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx">
+        <van-tab title="户型图" name="a">
+            <!-- <view class="huxing_details">
 
+                <block wx:for="{{huxing_tabs}}" wx:key="index">
+                    <t-tag class="margin-16" variant="light" shape="round" style="{{huxingTagIndex === index ? 'background-color: #eef3ff; color: #457be9;' : ''}}" bindtap="onTagClick" data-index="{{index}}">
+                        {{item.label}}
+                    </t-tag>
+                </block>
+                <view class="card-theme">
+                    <swiper class="custom-swiper" current="{{current}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="3" bindchange="onChange">
 
-    <!-- 菜单1 -->
-    <view class="mum_1">
-        <van-row>
-            <block wx:for="{{tabs}}" wx:key="index">
-                <van-col span="{{item.span}}" bindtap="selectItem" data-index="{{index}}">
-                    <view class="mun_row {{currentIndex === index ? 'active' : ''}}">
-                        {{item.name}}
+                        <block wx:for="{{swiperList}}" wx:key="index">
+                            <swiper-item class="huxing_item" bindtap="onImageClick" data-index="{{index}}">
+                                <image src="{{item.image}}" mode="aspectFill" class="swiper-image" style="{{currentImageIndex === index ? 'border: 8rpx solid #007bff;' : ''}}"></image>
+                                <text>二室一厅一厨一卫 77.94m²</text>
+                                <text>2室1厅1厨1卫</text>
+                            </swiper-item>
+                        </block>
 
-                        <view class="underline" wx:if="{{currentIndex === index}}"></view>
-                    </view>
-                </van-col>
-            </block>
-        </van-row>
-    </view>
-    
-    <!-- 成交历史 -->
-    <block wx:if="{{currentIndex === 1}}">
-        <view class="history">
-            <view class="liupai_item">
-                <view class="liupai_tag">
-                    <view></view>
-                    <text>一拍流拍</text>
+                    </swiper>
                 </view>
 
-                <view class="liupai_xinx">
-                    <view class="liupai_line"></view>
-                    <view class="liupai_time">
-                        <text>2024-10-30 开始</text>
-                        <text>2024-10-31 结束</text>
+                <view class="big-img">
+
+                </view>
+
+            </view> -->
+            <view class="huxingtu">
+                <text>户型图</text>
+                <t-divider />
+                <view class="huxingtu_img">
+                    <image src="{{leaseTypeImages[0]}}" mode="" bind:tap="onClick" />
+                    <text>{{TwoHandInfo.type || '户型暂无'}}{{TwoHandInfo.totalArea || '--'}}㎡</text>
+                </view>
+            </view>
+            <t-image-viewer
+  
+  deleteBtn="{{deleteBtn}}"
+  closeBtn="{{closeBtn}}"
+  showIndex="{{showIndex}}"
+  visible="{{visible}}"
+  images="{{leaseTypeImages}}"
+  bind:change="onChange"
+  bind:delete="onDelete"
+  bind:close="onClose"
+></t-image-viewer>
+        </van-tab>
+        <van-tab title="经纪公司信息" name="b">
+            <view class="firm">
+                <view class="firm_tag1">
+                    <image src="/images/tag_image/信用.svg" mode="" />
+                    <text>{{leaseInfo.agency.companyName || '未知'}}</text>
+                </view>
+                <view class="beian_name">
+                    <text class="zhongjian">机构地址：{{leaseInfo.agency.companyAddress || '未知'}}</text>
+                    <view>
+                        <text class="fangyuan">在售挂牌房源</text>
+                        <text class="fy_num">数据缺失</text>
+                        <text class="fangyuan">套</text>
                     </view>
-                    <view class="liupai_price">
-                        <view>
-                            <text class="txt1">价格</text>
-                            <text class="txt2">1550123</text>
-                            <text class="txt3">元/月</text>
+                </view>
+                <text class="zhongjian">备案编号：{{leaseInfo.agency.agencyNum || '未知'}}</text>
+                <text class="zhongjian">备案有效期：{{leaseInfo.agency.vaildDate || '未知'}}</text>
+                <view class="firm_tag2">
+                    <image src="/images/tag_image/电话.svg" mode="" />
+                    <text>{{leaseInfo.agency.companyPhone || '未知'}}</text>
+                </view>
+            </view>
+        </van-tab>
+        <van-tab title="经纪人信息" name="c">
+            <view class="personnel">
+                <view class="per_box">
+                    <t-avatar class="avatar-example" image="{{headImg}}" />
+                    <view class="personnel_right">
+                        <text class="personnel_gongsi">{{leaseInfo.agency.companyName || '未知'}}</text>
+                        <view class="name">
+                            <text>{{leaseInfo.broker.realName || '未知'}}</text>
+                            <t-tag class="margin-16" variant="light">经纪人</t-tag>
                         </view>
+                        <text class="personnel_zhengshu">备案号：{{leaseInfo.broker.agencyNum || '未知'}}</text>
                     </view>
                 </view>
-            </view>
-        </view>
-
-    </block>
-    <!-- 经纪公司消息 -->
-    <block wx:if="{{currentIndex === 2}}">
-        <view class="firm">
-            <view class="firm_tag1">
-                <image src="/images/tag_image/信用.svg" mode="" />
-                <text>新乡市xx不动产经济有限公司</text>
-            </view>
-            <view class="beian_name">
-                <text class="zhongjian">备案名：新乡市xx不动产经济有限公司</text>
-                <view>
-                    <text class="fangyuan">在售挂牌房源</text>
-                    <text class="fy_num">9</text>
-                    <text class="fangyuan">套</text>
+                <view class="personnel_dianhua">
+                    <image src="/images/tag_image/电话2.svg" mode="" />
                 </view>
             </view>
-            <text class="zhongjian">备案编号：3302810042x</text>
-            <text class="zhongjian">备案有效期：2025-06-25</text>
-            <view class="firm_tag2">
-                <image src="/images/tag_image/电话.svg" mode="" />
-                <text>18839280145</text>
-            </view>
-        </view>
-    </block>
-    <!-- 经纪人信息 -->
-    <block wx:if="{{currentIndex === 3}}">
-        <view class="personnel">
-            <view class="per_box">
-                <t-avatar class="avatar-example" image="{{image}}" />
-                <view class="personnel_right">
-                    <text class="personnel_gongsi">红旗区xx房源经济公司</text>
-                    <view class="name">
-                        <text>李旭吧</text>
-                        <t-tag class="margin-16" variant="light">经纪人</t-tag>
-                    </view>
-                    <text class="personnel_zhengshu">工作证号：0000000000000xxx</text>
-                </view>
-            </view>
-            <view class="personnel_dianhua">
-                <image src="/images/tag_image/电话2.svg" mode="" />
-            </view>
-        </view>
-    </block>
-    <!-- 户型图 -->
-    <block wx:if="{{currentIndex === 0}}">
-        <view class="huxing_details">
+        </van-tab>
+    </van-tabs>
 
-            <block wx:for="{{huxing_tabs}}" wx:key="index">
-                <t-tag class="margin-16" variant="light" shape="round" style="{{huxingTagIndex === index ? 'background-color: #eef3ff; color: #457be9;' : ''}}" bindtap="onTagClick" data-index="{{index}}">
-                    {{item.label}}
-                </t-tag>
-            </block>
-            <view class="card-theme">
-                <swiper class="custom-swiper" current="{{current}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="3" bindchange="onChange">
 
-                    <block wx:for="{{swiperList}}" wx:key="index">
-                        <swiper-item class="huxing_item" bindtap="onImageClick" data-index="{{index}}">
-                            <image src="{{item.image}}" mode="aspectFill" class="swiper-image" style="{{currentImageIndex === index ? 'border: 8rpx solid #007bff;' : ''}}"></image>
-                            <text>二室一厅一厨一卫 77.94m²</text>
-                            <text>2室1厅1厨1卫</text>
-                        </swiper-item>
-                    </block>
-
-                </swiper>
-            </view>
-
-            <view class="big-img">
-
-            </view>
-
-        </view>
-    </block>
 
 
     <!-- 底部二维码 -->

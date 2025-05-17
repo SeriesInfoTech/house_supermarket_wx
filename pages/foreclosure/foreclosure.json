@@ -1,7 +1,9 @@
 {
   "usingComponents": {
       "shoucang": "/components/shoucang/shoucang",
-      "t-toast": "tdesign-miniprogram/toast/toast"
+      "t-toast": "tdesign-miniprogram/toast/toast",
+      "van-tab": "@vant/weapp/tab/index",
+        "van-tabs": "@vant/weapp/tabs/index"
   },
   "navigationBarTitleText": "法拍房",
   "navigationBarTextStyle": "white",

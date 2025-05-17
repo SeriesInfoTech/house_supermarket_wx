@@ -2,23 +2,25 @@
 <view class="page">
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
-        <!-- 轮播图占位 -->
-        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{swiperList}}">
+        <!-- 轮播图 -->
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{houseImages}}">
         </t-swiper>
 
         <!-- 产证核验标签 -->
-        <view class="cert-tag">
+        <!-- <view class="cert-tag">
             <text class="tag-text">产证核验</text>
             <text class="tag-text tag-text2">低于评估架37%</text>
-        </view>
+        </view> -->
 
         <!-- 房产信息 -->
         <view class="house-info">
             <view class="house-name-container">
                 <view class="tot_name">
-                    <text class="name">所乡市四季花城小区B区1号楼1单元7层中户房产</text>
-                    <t-tag class="margin-16" variant="light" theme="danger" style="border: 1rpx solid #FC5252; color: #FC5252; margin-left: 30rpx;margin-top: -8rpx;" size="small">二拍</t-tag>
+                    <text class="name">{{ForensicInfo.title || '暂无'}}</text>
+                    <!-- <t-tag class="margin-16" variant="light" theme="danger" style=" color: #FC5252; margin-left: 30rpx;margin-top: -8rpx;" size="small">{{getAuctionType(ForensicInfo.auctionType)}}</t-tag> -->
+                    <van-tag plain type="{{getAuctionColor(ForensicInfo.auctionType)}}">{{getAuctionType(ForensicInfo.auctionType)}}</van-tag>
                 </view>
+
                 <view class="action-icons">
                     <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
@@ -29,22 +31,21 @@
             <!--  -->
             <view class="house-code">
                 <text class="code-label">房源核验统一编码：</text>
-                <text class="code-value">2024070202372</text>
+                <text class="code-value">数据缺失</text>
             </view>
         </view>
         <!-- 基础信息 -->
-
         <view class="base_details">
             <view class="base_left">
-                <t-row wx:for="{{base_details}}" wx:key="{{item.index}}" class="t-row">
+                <t-row wx:for="{{base_details}}" wx:key="item.label" class="t-row">
                     <t-col span="8" t-class="dark" class="base_label">{{item.label}}</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">{{item.value}}</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo[item.value] || "暂无"}}</t-col>
                 </t-row>
             </view>
             <view class="base_right">
                 <view class="zixun">
                     <text class="zixun_text1">竞拍咨询热线</text>
-                    <text class="zixun_text2">12345698741</text>
+                    <text class="zixun_text2">{{ForensicInfo.hotLine || "暂无"}}</text>
                 </view>
             </view>
         </view>
@@ -55,7 +56,7 @@
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
                 </view>
-                <text class="address-text">红旗区华兰大道999号</text>
+                <text class="address-text">数据缺失</text>
             </navigator>
         </view>
 
@@ -70,8 +71,13 @@
                         <image src="https://img.js.design/assets/img/67e0f49e9122ecca069f1be9.png#8440f1b74b298350bab647616c55fb88" mode="" />
                     </view>
                     <view class="jigou_de">
-                        <text class="jigou_name">新乡市红旗区人民法院</text>
-                        <text class="pro_name">庞先生</text>
+                        <text class="pro_name">{{ForensicInfo.houseAhInstitutionEntity.institutionName || "暂无或获取失败"}}
+                        {{ForensicInfo.houseAhInstitutionEntity.address || "暂无"}}
+                        </text>
+                        <text class="pro_name">{{ForensicInfo.houseAhInstitutionEntity.userName || "暂无或获取失败"}}
+                        {{ForensicInfo.houseAhInstitutionEntity.phone || '暂无'}}
+                        </text>
+                        
                     </view>
                 </view>
                 <view class="jigou_phone">
@@ -98,7 +104,6 @@
 
             </view>
         </view>
-
 
 
         <!-- 详细信息 -->
@@ -134,27 +139,13 @@
 
         </view> -->
 
-
-
     </view>
 
-    <!-- 菜单1 -->
-    <view class="mum_1">
-        <van-row>
-            <block wx:for="{{tabs}}" wx:key="index">
-                <van-col span="{{item.span}}" bindtap="selectItem" data-index="{{index}}">
-                    <view class="mun_row {{currentIndex === index ? 'active' : ''}}">
-                        {{item.name}}
+    
 
-                        <view class="underline" wx:if="{{currentIndex === index}}"></view>
-                    </view>
-                </van-col>
-            </block>
-        </van-row>
-    </view>
-    <!-- 拍品介绍 -->
-    <block wx:if="{{currentIndex === 0}}">
-        <view class="jieshao">
+    <van-tabs active="a" color="#3077EF">
+        <van-tab title="拍品介绍" name="a">
+        <!-- <view class="jieshao">
             <view class="unline">
                 <t-divider content="基础信息" class="custom-divider" />
             </view>
@@ -186,54 +177,31 @@
                 </t-row>
             </view>
 
-        </view>
-
-    </block>
-    <!-- 竞拍公告 -->
-    <block wx:if="{{currentIndex === 1}}">
+        </view> -->
         <view class="gonggao">
-            <image src="https://pic.nximg.cn/file/20190721/12304177_013152779000_2.jpg" mode="widthFix"/>
+            <!-- <image src="{{noticeUrl}}" mode="widthFix" /> -->
+            <text>{{ForensicInfo.introduction}}</text>
         </view>
-    </block>
-    <!-- 竞拍须知 -->
-    <block wx:if="{{currentIndex === 2}}">
-
-    </block>
-    <!-- 竞拍历史 -->
-    <block wx:if="{{currentIndex === 3}}">
-        <view class="history">
-            <view class="liupai_item">
-                <view class="liupai_tag">
-                    <view></view>
-                    <text>一拍流拍</text>
-                </view>
-
-                <view class="liupai_xinx">
-                    <view class="liupai_line"></view>
-                    <view class="liupai_time">
-                        <text space='emsp'>2024-10-30 开始</text>
-                        <text space='emsp'>2024-10-31 结束</text>
-                    </view>
-                    <view class="liupai_price">
-                        <view>
-                            <text class="txt1">起拍价</text>
-                            <text class="txt2">1550123</text>
-                            <text class="txt3">元</text>
-                        </view>
-                    </view>
-                </view>
-            </view>
+        </van-tab>
+        <van-tab title="竞拍公告" name="b">
+            <view class="gonggao">
+            <image src="{{noticeUrl}}" mode="widthFix" />
         </view>
-    </block>
-    <!-- 费用说明 -->
-    <block wx:if="{{currentIndex === 4}}">
-        <view class="fee">
-            <t-row wx:for="{{fee}}" wx:key="{{item.index}}">
+        </van-tab>
+        <van-tab title="竞拍须知" name="c">
+            <view class="gonggao">
+            <image src="{{noticeUrl}}" mode="widthFix" />
+        </view>
+        </van-tab>
+        <van-tab title="费用说明" name="d">
+            <view class="fee">
+            <t-row wx:for="{{fee}}" wx:key="label">
                 <t-col span="5" t-class="dark" class="info-label">{{item.label}}</t-col>
-                <t-col span="17" offset="2" t-class="light" class="info-value">{{item.value}}</t-col>
+                <t-col span="17" offset="2" t-class="light" class="info-value">{{ForensicInfo[item.value] || "暂无"}}</t-col>
             </t-row>
         </view>
-    </block>
+        </van-tab>
+    </van-tabs>
 
 
     <!-- 底部二维码 -->

@@ -2,14 +2,8 @@
 import { Toast } from 'tdesign-miniprogram';
 import { request } from "../../request/index.js"
 import regeneratorRuntime from "../../lib/runtime/runtime"
-const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
-const swiperList = [
-    `${imageCdn}/swiper1.png`,
-    `${imageCdn}/swiper2.png`,
-    `${imageCdn}/swiper1.png`,
-    `${imageCdn}/swiper2.png`,
-    `${imageCdn}/swiper1.png`,
-];
+
+
 
 Page({
 
@@ -23,23 +17,29 @@ Page({
         houseInfo: {},
         // 商品是否被收藏
         isCollect: true,
+        // 拍卖类型
+        auctionType: 0,
         // 基础信息
         base_details: [
-            { label: "起拍价", value: "8848" },
-            { label: "保证金", value: "8848" },
-            { label: "评估价", value: "8848" },
-            { label: "加价幅度", value: "8848" },
-            { label: "竞价周期", value: "8848" },
-            { label: "延时周期", value: "8848" },
-
+            { label: "起拍价", value: "startPrice" },
+            { label: "保证金", value: "earnestMoney" },
+            {label: '开始时间', value:'startTime'},
+            { label: "加价幅度", value: "priceIncrease" },
+            { label: "竞价周期", value: "biddingCycle" },
+            { label: "延时周期", value: "delayCycle" },
+        
         ],
+        JCdetails: {},
+        // 热线
+        hotLine: "",
+        // 发布机构
+        houseAhInstitutionEntity: {},
         currentIndex: 0,
         tabs: [
-            { name: "拍品介绍", span: 5 },
-            { name: "竞拍公告", span: 5 },
-            { name: "竞拍须知", span: 5 },
-            { name: "竞拍历史", span: 5 },
-            { name: "费用说明", span: 4 }
+            { name: "拍品介绍", span: 6 },
+            { name: "竞拍公告", span: 6 },
+            { name: "竞拍须知", span: 6 },
+            { name: "费用说明", span: 6 }
         ],
         //   竞拍流程
         jingpai: [
@@ -71,14 +71,15 @@ Page({
             { label: "租赁情况", value: "无" },
             { label: "租赁情况", value: "无" },
         ],
+        // 竞拍公告
+        noticeUrl: '',
         // 费用说明
         fee: [
-            { label: "税费标准", value: "（2024）桂010x执180x号" },
-            { label: "服务费标准", value: "桂（2020）南宁市不动产权第0128712号" },
-            { label: "其他费用", value: "锁定vs" },
+            { label: "税费标准", value: "taxStandard" },
+            { label: "服务费标准", value: "serverStandard" },
+            { label: "其他费用", value: "otherStandard" },
         ],
-
-
+        Fdetails: {},
 
         //   项目动态
         current: 3,
@@ -115,19 +116,67 @@ Page({
         huxingTagIndex: 0,
         currentImageIndex: -1,
         // 上方轮播图
-        current: 2,
+        current: 0,
         autoplay: true,
         duration: 500,
         interval: 5000,
         paginationPosition: 'bottom-right',
-        swiperList,
         navigation: { type: 'fraction' },
+
+
+        // 法拍房信息
+        ForensicInfo: {},
+        ForensicHouseInfo: {},
+        houseImages: []
     },
-    //   获取后端数据
-    async getforhouse() {
-        const res = request({ url: `/res/houseahinfo/${house_id}` })
-        this.houseInfo = res.data.data
+    // 获取法拍房基本信息
+    async getForensicInfo() {
+        try {
+            const res = await request({
+                url: `/res/houseahinfo/${this.house_id}`,
+                method: 'GET'
+            })
+            console.log(res);
+            this.setData({
+                ForensicInfo: res.data.data,
+                houseImages: res.data.data.houseImages || []
+            })
+        } catch (error) {
+            console.log(error);
+        }
     },
+    // 获取法拍房tab信息
+    async getForensicUnderInfo() {
+        try {
+            const res = await request({
+                url: `/res/houseahinfo/getHouse/${this.house_id}`,
+                method: 'GET'
+            })
+            this.setData({
+                getForensicUnderInfo: res.data.data
+            })
+        } catch (error) {
+            console.log(error);
+        }
+    },
+    getAuctionType(auctionType){
+        const types = {
+            1:'一拍',
+            2:'二拍',
+            3:'变卖'
+        }
+        return types[auctionType] || '未知'
+    },
+    getAuctionColor(auctionType){
+        const types = {
+            1:'success',
+            2:'primary',
+            3:'danger'
+        }
+        return types[auctionType] || 'warning'
+    },
+
+
     //   tab
     selectItem: function (e) {
         this.setData({
@@ -177,7 +226,7 @@ Page({
         this.setData({
             isCollect: isCollect ? false : true
         })
-    
+
     },
 
     /**
@@ -185,7 +234,8 @@ Page({
      */
     onLoad(options) {
         this.house_id = options.house_id || ""
-        this.getforhouse()
+        this.getForensicInfo()
+        this.getForensicUnderInfo()
     },
 
     /**

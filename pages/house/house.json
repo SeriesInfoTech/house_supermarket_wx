@@ -14,7 +14,9 @@
         "t-swiper": "tdesign-miniprogram/swiper/swiper",
         "t-swiper-nav": "tdesign-miniprogram/swiper-nav/swiper-nav",
         "t-toast": "tdesign-miniprogram/toast/toast",
-        "shoucang": "/components/shoucang/shoucang"
+        "shoucang": "/components/shoucang/shoucang",
+        "van-tab": "@vant/weapp/tab/index",
+        "van-tabs": "@vant/weapp/tabs/index"
     },
     "navigationBarTitleText": "商品房",
     "navigationBarBackgroundColor": "#1F6CED",

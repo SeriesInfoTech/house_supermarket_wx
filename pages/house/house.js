@@ -1,499 +1,733 @@
 // pages/house/house.js
-import { request } from "../../request/index"
+import { request } from "../../request/index";
 import { Toast } from 'tdesign-miniprogram';
-const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
-const swiperList = [
-    `${imageCdn}/swiper1.png`,
-    `${imageCdn}/swiper2.png`,
-    `${imageCdn}/swiper1.png`,
-    `${imageCdn}/swiper2.png`,
-    `${imageCdn}/swiper1.png`,
-];
-// 筛选
 import ActionSheet, { ActionSheetTheme } from 'tdesign-miniprogram/action-sheet/index';
-Page({
 
+Page({
     /**
      * 页面的初始数据
      */
     data: {
-        // 商品是否被收藏
+        // 基础信息
+        house_id: '',
         isCollect: true,
-        //详细信息
-        xiangxi: [
-            { label: "单价", value: "12901/m²" },
-            { label: "类型", value: "住宅" },
-            { label: "装修", value: "精装修" },
-            { label: "小区", value: "润华森林别墅" },
-            { label: "区域", value: "红旗区" },
-            { label: "层高", value: "2.8m" },
-            { label: "层数", value: "12层" },
-        ],
+        houseImages: [],
+        baseInfo: {},
 
-        // 楼盘
+
+
+        // 楼盘信息
+        LP_id: 0,
+
         loupan_details: [
-            {
-                label: "开发商",
-                value: "某某房地产开发公司"
+            { label: '楼盘名称:', value: 'name' },
+            { label: '建筑面积：', value: 'area' },
+            { label: '房屋性质：', value: 'nature' },
+            { label: '房屋类型：', value: 'type' },
+            { label: '房屋结构：', value: 'structure' },
+            { label: '建筑性质：', value: 'buildingNature' },
+            { label: '建筑结构：', value: 'buildingStructure' },
+            { label: '地上层数：', value: 'groundNum' },
+            { label: '地下层数：', value: 'undergroundNum' },
+            { label: '用地面积：', value: 'landArea' },
+            { label: '建设款：', value: 'constructionFund' },
+            { label: '报建时间', value: 'baojianTime' },
+            { label: '开工时间：', value: 'workTime' },
+            { label: '竣工时间：', value: 'completedTime' },
+            { label: '建筑工程：', value: 'project' },
+            { label: '规划许可证：', value: 'planningLicense' },
+            { label: '施工许可证：', value: 'constructionLicense' },
+            { label: '用地许可证：', value: 'landLicense' },
+        ],
+        FloorInfo:{},
+        // 假数据
+        buildingData: {
+            '1号楼': {
+              '1': {
+                '1': [
+                  {id: 101, num: '101', nature: 0, typeName: '三室一厅', totalArea: 89.5, totalFee: 120, example: 0, state: 1},
+                  {id: 102, num: '102', nature: 0, typeName: '两室一厅', totalArea: 75.3, totalFee: 98, example: 1, state: 0}
+                ],
+                '2': [
+                  {id: 201, num: '201', nature: 1, typeName: '四室两厅', totalArea: 125.8, totalFee: 168, example: 0, state: 0},
+                  {id: 202, num: '202', nature: 0, typeName: '三室两厅', totalArea: 98.6, totalFee: 132, example: 1, state: 0}
+                ]
+              },
+              '2': {
+                '1': [
+                  {id: 103, num: '103', nature: 2, typeName: '两室一厅', totalArea: 76.2, totalFee: 99, example: 0, state: 1},
+                  {id: 104, num: '104', nature: 0, typeName: '一室一厅', totalArea: 58.4, totalFee: 75, example: 1, state: 1}
+                ]
+              }
             },
-            {
-                label: "备案均价",
-                value: "30000元/㎡"
-            },
-            {
-                label: "层数",
-                value: "30层"
-            },
-            {
-                label: "项目位置",
-                value: "某市某区某路123号"
-            },
-            {
-                label: "发证日期",
-                value: "2025-01-01"
-            },
-            {
-                label: "发证机关",
-                value: "某市住房和城乡建设局"
-            },
-            {
-                label: "销售对象",
-                value: "个人"
-            },
-            {
-                label: "宗地代码",
-                value: "123456789"
-            },
-            {
-                label: "房地产证号",
-                value: "京房权证字第123456号"
-            },
-            {
-                label: "土地出让合同",
-                value: "合同编号：987654321"
-            },
-            {
-                label: "批准面积",
-                value: "10000㎡"
-            },
-            {
-                label: "批准预售面积",
-                value: "8000㎡"
-            },
-            {
-                label: "批准预售栋数",
-                value: "5栋"
-            },
-            {
-                label: "企业网站",
-                value: "http://www.example.com"
-            },
-            {
-                label: "开发企业资质证书号",
-                value: "资质证字第654321号"
-            },
-            {
-                label: "备注",
-                value: "无"
+            '2号楼': {
+              '1': {
+                '1': [
+                  {id: 201, num: '201', nature: 0, typeName: '三室两厅', totalArea: 108.5, totalFee: 145, example: 0, state: 1},
+                  {id: 202, num: '202', nature: 1, typeName: '两室两厅', totalArea: 88.3, totalFee: 118, example: 0, state: 1}
+                ]
+              }
             }
-        ],
-        currentIndex: 0,
-        tabs: [
-            { name: "楼盘表", span: 3 },
-            { name: "销售企业信息", span: 7 },
-            { name: "项目动态", span: 4 },
-            { name: "证书信息", span: 4 },
-            { name: "户型图", span: 3 },
-            { name: "样板房", span: 3 }
-        ],
-        // 筛选条件
-        filterConditions: {
-            type: '',       // 类型
-            area: '',       // 面积
-            unit: '',       // 单元
-            state: '',      // 状态
-            floor: ''       // 楼层
-        },
-        Area:'',
-        // 虚拟楼盘信息
-        lp: [
-            { type: '住宅', area: '222', unit: 'A单元 3041', state: '查封' },
-            { type: '办公', area: '222', unit: 'A单元 3041', state: '待售' },
-            { type: '商品', area: '222', unit: 'A单元 3041', state: '已售' },
-            { type: '住宅', area: '222', unit: 'A单元 3041', state: '锁定' },
-            { type: '住宅', area: '222', unit: 'A单元 3041', state: '安居房' },
-            { type: '商品', area: '222', unit: 'A单元 3041', state: '在线抵押' },
-            { type: '住宅', area: '222', unit: 'A单元 3041', state: '查封' },
-        ],
-        // 销售企业信息
-        xiaoshou:[
-            { label: "房源许可证号", value: "" },
-            { label: "经纪机构名称", value: "" },
-            { label: "经纪机构地址", value: "" },
-            { label: "经纪机构联系电话", value: "" },
-        ],
-        XSdetails:{},
-        renyuan:[
-            { label: "姓名", value: "" },
-            { label: "工作证号", value: "" },
-            { label: "联系电话", value: "" },
-        ],
-        RYdetails:{},
-        //   项目动态
-        current: 3,
-        beian: [
-            { label: "备案证号", value: "" },
-            { label: "备案日期", value: "" },
-            { label: "备案套数", value: "" },
-            { label: "备案栋数", value: "" },
-            { label: "住宅备案均价", value: "" },
-            { label: "销售状态", value: "" },
-            { label: "建筑面积", value: "" },
-            { label: "售楼地址", value: "新乡市红旗区共妹子华南打到" },
-            { label: "售楼电话", value: "" }
-        ],
-        // 土地许可
-        tudi:[
-            { label: "批准机关", value: "" },
-            { label: "使用年限", value: "" },
-            { label: "土地用途", value: "" },
-            { label: "宗地面积", value: "" },
-        ],
-        TDdetails:{
+          },
 
-        },
-        // 用地许可
-        yongdi:[
-            { label: "许可证号", value: "" },
-            { label: "项目名称", value: "" },
-            { label: "单位名称", value: "" },
-            { label: "发证机关", value: "" },
-            { label: "发证日期", value: "" },
+        // 销售信息
+        companyInfo: {},
+        brokerInfo: {},
+        xiaoshou: [
+            { label: '经纪机构：', value: 'companyName' },
+            { label: '房源许可证：', value: 'housePermit' },
+            { label: '联系方式：', value: 'companyPhone' },
+            { label: '地址：', value: 'companyAddress' },
+            { label: '备案有效期', value: 'vaildDate' }
         ],
-        YDdetails:{},
-        // 工程许可
-        gongcheng:[
-            { label: "许可证号", value: "" },
-            { label: "项目名称", value: "" },
-            { label: "发证机关", value: "" },
-            { label: "发证日期", value: "" },
-            { label: "用地位置", value: "" },
+        renyuan: [
+            { label: '姓名', value: 'realName' },
+            { label: '身份证号', value: 'idCard' },
+            { label: '联系方式', value: 'agencyPhone' },
+            { label: '备案号', value: 'agencyNum' },
+            { label: '状态', value: 'status' },
         ],
-        GCdetails: {},
-        // 施工许可
-        shigong:[
-            { label: "许可证号", value: "" },
-            { label: "项目名称", value: "" },
-            { label: "开工日期", value: "" },
-            { label: "竣工日期", value: "" },
-            { label: "发证日期", value: "" },
-            { label: "建设规模", value: "" },
-            { label: "竣工单位", value: "" },
-            { label: "设计单位", value: "" },
-            { label: "监管单位", value: "" },
-            { label: "发证机关", value: "" },
-        ],
-        SGdetails: {},  //先放后端数据,再将对应数据写入value
-        //   户型图
-        hxcurrent: 0,
 
-        swiperList: [
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' },
-            { image: 'https://pic.nximg.cn/file/20230602/34758415_015647985106_2.jpg' }
+        // 证书信息
+        certificateInfo: {},
+        tudi: [
+            { label: '批准机关', value: 'approvalAuthority' },
+            { label: '使用年限', value: 'usagePeriod' },
+            { label: '土地用途', value: 'landPurpose' },
+            { label: '宗地面积', value: 'parcelArea' },
         ],
-        huxing_tabs: [
-            { label: '全部(5)' },
-            { label: '二居(5)' },
-            { label: '三居(5)' }
-        ],
-        huxingTagIndex: 0,
-        currentImageIndex: -1,
 
-        // 样板房
-        yangbancurrent: 0,
-        yangban_tabs: [
-            { label: "全部(7)" },
-            { label: "现代简约风格样板房" },
-            { label: "现代简约风格样板房" },
+        // 户型图相关
+        huxingTabs: [
+            { label: "全部", name: "all", roomNum: 0 },
+            { label: "0室", name: "0", roomNum: 1 },
+            { label: "2室", name: "2", roomNum: 2 },
+            { label: "3室", name: "3", roomNum: 3 },
+            { label: "4室", name: "4", roomNum: 4 }
         ],
-        yangbanTagIndex: 0,
-        yangbancurrentImageIndex: -1,
-        // 上方轮播图
-        current: 2,
+        activeType: "all",
+        roomList_box: [],
+        proCurrentIndex: 0,
+        // 展示
+        hx_current: 0,
+        hx_autoplay: false,
+        hx_duration: 500,
+        hx_interval: 5000,
+        // 预览
+        h_visible: false,
+        h_showIndex: false,
+        h_closeBtn: false,
+        h_deleteBtn: false,
+        h_index:0,
+
+
+
+
+        // 样板房相关
+        yangbanList: [],
+        categoryList: [
+            { name: 'bedroom', field: 'bedroomImgUrl', label: '卧室' },
+            { name: 'toilet', field: 'toiletImgUrl', label: '卫生间' },
+            { name: 'livingroom', field: 'livingroomImgId', label: '客厅' },
+            { name: 'kitchen', field: 'kitchenImgId', label: '厨房' }
+        ],
+        currentYangbanIndex: 0,
+        currentCategory: 'bedroom',
+        currentYangbanImages: [],
+
+        // 图片预览
+        previewVisible: false,
+        previewImages: [],
+        previewIndex: 0,
+
+        // 轮播图
+        current: 0,
         autoplay: true,
         duration: 500,
         interval: 5000,
         paginationPosition: 'bottom-right',
-        swiperList,
         navigation: { type: 'fraction' },
+
+        // 楼盘表相关数据--开始
+        // 楼盘信息
+        CommercialFloorInfo: {},
+        // 当前筛选条件
+        filter: {
+            building: '',   // 楼栋名称
+            unitNum: '',    // 单元号
+            floorNum: '',   // 楼层
+            totalArea: '',  // 面积区间
+            nature: '',     // 性质
+            example: ''     // 类型
+        },
+
+        // 下拉框选项
+        buildings: {},          // 所有楼栋数据
+        buildingsKeys: [],      // 楼栋名称数组
+        buildingIndex: -1,      // 楼栋选中索引
+
+        units: ['全部'],        // 单元列表
+        unitIndex: 0,           // 单元选中索引
+
+        floors: ['全部'],       // 楼层列表
+        floorIndex: 0,          // 楼层选中索引
+
+        areas: ['全部', '90m²以下', '90-120m²', '120-140m²', '140m²以上'],
+        areaIndex: 0,
+
+        natures: ['全部', '商品', '出租', '二手'],
+        natureIndex: 0,
+
+        examples: ['全部', '样板房', '实体房'],
+        exampleIndex: 0,
+
+
+
+        // 楼盘表相关数据--结束
+
+
+    },
+    /**
+     * 获取楼盘ID
+     */
+    async LouPanid() {
+        try {
+            const res = await request({
+                url: `/res/poaponsale/getBuilding/${this.house_id}`,
+                method: 'GET'
+            });
+            this.setData({
+                LP_id: res.data.data
+            });
+        } catch (error) {
+            console.log(error);
+        }
     },
 
-    // 分享
-    showText() {
+
+    // ==================== 楼盘表相关方法--开始 ====================
+
+
+    /**
+     * 获取楼盘数据
+     */
+
+    async getBuildingsData() {
+        try {
+            const res = await request({
+                url: `/res/areahouses/getHousesByPlotId/${this.data.LP_id}`,
+                method: 'GET'
+            })
+            
+            const buildingsData = res.data?.data?.map || {}
+
+            // 设置楼栋数据
+            this.setData({
+                CommercialFloorInfo: res.data.data,
+                buildings: buildingsData,
+                buildingsKeys: Object.keys(buildingsData),
+                FloorInfo: res.data.data.map || {}
+            })
+
+            if (this.data.buildingsKeys.length > 0) {
+                this.setData({ buildingIndex: 0 })
+                this.updateUnits(this.data.buildingsKeys[0])
+            }
+
+        } catch (error) {
+            console.error('获取楼盘数据失败:', error)
+        }
+    },
+
+    updateUnits(buildingName) {
+        const buildings = this.data.buildings
+        const building = buildings[buildingName]
+
+        if (!building) {
+            this.setData({ units: ['全部'] })
+            return
+        }
+
+        const unitNumbers = Object.keys(building).map(Number).sort((a, b) => a - b)
+        this.setData({
+            units: ['全部', ...unitNumbers],
+            unitIndex: 0
+        })
+
+        this.updateFloors(buildingName, 'all')
+    },
+
+    updateFloors(buildingName, unitNum) {
+        const buildings = this.data.buildings
+        const building = buildings[buildingName]
+
+        let allFloors = []
+
+        if (unitNum === 'all') {
+            for (let unit in building) {
+                allFloors = [...allFloors, ...Object.keys(building[unit]).map(Number)]
+            }
+        } else {
+            const unit = building[unitNum]
+            if (unit) {
+                allFloors = Object.keys(unit).map(Number)
+            }
+        }
+
+        allFloors = Array.from(new Set(allFloors)).sort((a, b) => a - b)
+
+        this.setData({
+            floors: ['全部', ...allFloors],
+            floorIndex: 0
+        })
+    },
+
+    handleBuildingChange(e) {
+        const index = e.detail.value
+        const buildingName = this.data.buildingsKeys[index]
+        this.setData({ buildingIndex: index })
+        this.updateUnits(buildingName)
+    },
+
+    handleUnitChange(e) {
+        const index = e.detail.value
+        const unitNum = this.data.units[index]
+        this.setData({ unitIndex: index })
+        this.updateFloors(this.data.buildingsKeys[this.data.buildingIndex], unitNum)
+    },
+
+    handleFloorChange(e) {
+        const index = e.detail.value
+        this.setData({ floorIndex: index })
+    },
+
+    handleAreaChange(e) {
+        const index = e.detail.value
+        this.setData({ areaIndex: index })
+    },
+
+    handleNatureChange(e) {
+        const index = e.detail.value
+        this.setData({ natureIndex: index })
+    },
+
+    handleExampleChange(e) {
+        const index = e.detail.value
+        this.setData({ exampleIndex: index })
+    },
+
+
+
+    //======================列表=====================================
+        
+
+
+
+    // ==================== 楼盘表相关方法--结束 ====================
+
+    // ==================== 基础信息相关方法 ====================
+    /**
+     * 获取轮播图
+     */
+    async getImages() {
+        try {
+            const res = await request({
+                url: `/res/poaposs/getPoapOnsaleImgs`,
+                method: 'GET',
+                data: {
+                    projectId: this.house_id
+                }
+            });
+            this.setData({
+                houseImages: res.data.data.map(item => item.url)
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    /**
+     * 获取基本信息
+     */
+    async getBaseInfo() {
+        try {
+            const res = await request({
+                url: `/res/poaponsale/${this.house_id}`,
+                method: 'GET',
+            });
+            this.setData({
+                baseInfo: res.data.data
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    
+    // ==================== 销售信息相关方法 ====================
+    /**
+     * 获取销售公司信息
+     */
+    async getCompanyInfo() {
+        try {
+            const res = await request({
+                url: '/res/salesOrganization/getSalesOrganization',
+                method: 'GET',
+                data: {
+                    poapId: this.house_id
+                }
+            });
+            this.setData({
+                companyInfo: res.data.data[0]
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    /**
+     * 获取销售人员信息
+     */
+    async getBrokerInfo() {
+        try {
+            const res = await request({
+                url: '/res/salesOrganization/getSalesPerson',
+                method: 'GET',
+                data: {
+                    poapId: this.house_id
+                }
+            });
+            this.setData({
+                brokerInfo: res.data.data[0]
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    // ==================== 证书信息相关方法 ====================
+    /**
+     * 获取证书信息
+     */
+    async getCertificateInfo() {
+        try {
+            const res = await request({
+                url: '/res/certificate/getAllCertificate',
+                method: 'GET',
+                data: {
+                    poapId: this.house_id
+                }
+            });
+            this.setData({
+                certificateInfo: res.data.data.landContractInfoVOList[0]
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    // ==================== 户型图相关方法 ====================
+    /**
+     * 获取户型图信息
+     */
+    async getHouseTypeInfo(roomNum = 0) {
+        try {
+            const res = await request({
+                url: '/res/poaponsale/getTypes',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id,
+                    roomNum: roomNum
+                }
+            });
+            this.setData({
+                roomList_box: res.data.data[0] || [],
+                proCurrentIndex: 0,
+                h_index:0
+            });
+            // 计算缩略图容器的总宽度
+            this.calculateThumbnailWidth();
+        } catch (error) {
+            console.log(error);
+        }
+    },
+
+    /**
+     * 处理tab切换
+     */
+    handleTabClick(e) {
+        const { name, roomnum } = e.currentTarget.dataset;
+        this.setData({
+            activeType: name
+        });
+        this.getHouseTypeInfo(roomnum);
+    },
+    hx_onChange(e) {
+        const {
+            detail: { current, source },
+        } = e;
+        this.setData({
+            h_index: current
+        })
+    
+        console.log(current, source);
+    },
+
+    h_onClick() {
+        this.setData({
+
+            h_showIndex: true,
+            h_visible: true,
+        });
+    },
+    h_onChange(e) {
+        const { index } = e.detail;
+
+        console.log('change', index);
+    },
+    h_onDelete(e) {
+        const { index } = e.detail;
+
         Toast({
             context: this,
             selector: '#t-toast',
-            message: '请在右上角分享',
+            message: `删除第${index + 1}个`,
         });
     },
-    // 收藏
-    shoucang() {
 
-    },
-    //   tab
-    selectItem: function (e) {
+    h_onClose(e) {
+        const { trigger } = e.detail;
+        console.log(trigger);
         this.setData({
-            currentIndex: parseInt(e.currentTarget.dataset.index)
-        })
+            h_visible: false,
+        });
+    },
 
-    },
-    //   项目动态
-    // onFirstChange(e) {
-    //       this.setData({ first: e.detail.current });
-    //     },
-    //     onSecondChange(e) {
-    //       this.setData({ second: e.detail.current });
-    //     },
-    //     onThirdChange(e) {
-    //       this.setData({ third: e.detail.current });
-    //     },
 
-    // 户型图
-    onChange(e) {
-        console.log('Current Swiper Index:', e.detail.current);
-        this.setData({
-            hxcurrent: e.detail.current
+
+
+    // ==================== 样板房相关方法 ====================
+    /**
+     * 获取样板房信息
+     */
+    async getScreedInfo() {
+        wx.showLoading({
+            title: '加载中...',
         });
-    },
-    onTagClick(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            huxingTagIndex: index
-        });
-    },
-    onImageClick(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            currentImageIndex: index
-        })
-    },
-    //   样板房
-    onChangeyb(e) {
-        console.log('Current Swiper Index:', e.detail.current);
-        this.setData({
-            yangbancurrent: e.detail.current
-        });
-    },
-    onTagClickyb(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            yangbanTagIndex: index
-        });
-    },
-    onImageClickyb(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            yangbancurrentImageIndex: index
-        })
-    },
-    //   筛选类型
-    typeAction() {
-        ActionSheet.show({
-            theme: ActionSheetTheme.List,
-            selector: '#t-action-type',
-            context: this,
-            items: [
-                { label: '住宅' },
-                { label: '办公' },
-                { label: '商业' },
-            ]
-        });
-    },
-    // 筛选面积
-    areaAction() {
-        ActionSheet.show({
-            theme: ActionSheetTheme.List,
-            selector: '#t-action-area',
-            context: this,
-            items: [
-                {
-                    label: '90m²以下',
-                },
-                {
-                    label: '90-120m²',
-                },
-                {
-                    label: '120-140m²',
-                },
-                {
-                    label: '140m²以上'
+        try {
+            const res = await request({
+                url: '/res/modelHouse/getModelHouse',
+                method: 'GET',
+                data: {
+                    poapId: this.house_id
                 }
-            ],
-            filterType: 'area'
-        });
-    },
-    // 筛选单元
-    unitAction() {
-        ActionSheet.show({
-            theme: ActionSheetTheme.List,
-            selector: '#t-action-unit',
-            context: this,
-            items: [
-                {
-                    label: 'A单元',
-                },
-                {
-                    label: 'B单元',
-                },
-                {
-                    label: 'C单元',
-                },
+            });
 
-            ],
-            filterType: 'unit'
-        });
+            wx.hideLoading();
+
+            if (res.data.code === 0 && res.data.data) {
+                this.processYangbanData(res.data.data);
+            } else {
+                wx.showToast({
+                    title: '暂无样板房数据',
+                    icon: 'none'
+                });
+                this.setData({ yangbanList: [] });
+            }
+        } catch (error) {
+            wx.hideLoading();
+            console.error('获取样板房数据失败:', error);
+            wx.showToast({
+                title: '获取样板房数据失败',
+                icon: 'none'
+            });
+            this.setData({ yangbanList: [] });
+        }
     },
-    // 筛选状态
-    stateAction() {
-        ActionSheet.show({
-            theme: ActionSheetTheme.state,
-            selector: '#t-action-state',
-            context: this,
-            items: [
-                {
-                    label: '查封',
-                },
-                {
-                    label: '待售',
-                },
-                {
-                    label: '已售',
-                },
-                {
-                    label: '锁定'
-                },
-                {
-                    label: '安居房'
-                },
-                {
-                    label: '在线抵押'
+
+    /**
+     * 处理样板房数据
+     */
+    processYangbanData(data) {
+        if (!data || data.length === 0) {
+            this.setData({
+                yangbanList: [],
+                currentYangban: null,
+                currentYangbanImages: []
+            });
+            return;
+        }
+
+        // 处理数据，确保每个样板房都有必要的字段
+        const processedData = data.map(item => {
+            return {
+                ...item,
+                bedroomImgUrl: item.bedroomImgUrl || [],
+                toiletImgUrl: item.toiletImgUrl || [],
+                livingroomImgId: item.livingroomImgId || [],
+                kitchenImgId: item.kitchenImgId || [],
+                areaPlotHouseDTO: item.areaPlotHouseDTO || {
+                    num: '--',
+                    state: 3,
+                    unitHouse: '--',
+                    totalArea: '--',
+                    nature: 3,
+                    example: 3,
+                    unitAttic: '--',
+                    unitBasement: '--',
+                    totalFee: '--',
+                    decorated: '未知',
+                    materials: '未知',
+                    technology: '未知',
+                    detail: '未知'
                 }
+            };
+        });
 
-            ],
-            filterType: 'state'
+        // 设置默认显示的样板房和图片
+        const firstYangban = processedData[0];
+        let initialImages = [];
+        let initialCategory = 'bedroom';
+
+        // 查找第一个有图片的分类
+        for (const category of this.data.categoryList) {
+            if (firstYangban[category.field] && firstYangban[category.field].length > 0) {
+                initialImages = firstYangban[category.field];
+                initialCategory = category.name;
+                break;
+            }
+        }
+
+        this.setData({
+            yangbanList: processedData,
+            currentYangban: firstYangban,
+            currentYangbanImages: initialImages,
+            currentCategory: initialCategory,
+            currentYangbanIndex: 0
         });
     },
-    // 筛选楼层
-    floorAction() {
-        ActionSheet.show({
-            theme: ActionSheetTheme.List,
-            selector: '#t-action-floor',
-            context: this,
-            items: [
-                {
-                    label: '30层'
+
+    /**
+     * 切换样板房
+     */
+    switchYangban(e) {
+        const index = e.currentTarget.dataset.index;
+        const yangban = this.data.yangbanList[index];
+
+        if (!yangban) return;
+
+        // 保持当前分类，如果没有则使用第一个有图片的分类
+        let images = [];
+        let category = this.data.currentCategory;
+
+        // 检查当前分类是否有图片
+        const currentCategoryConfig = this.data.categoryList.find(item => item.name === category);
+        if (currentCategoryConfig && yangban[currentCategoryConfig.field]?.length > 0) {
+            images = yangban[currentCategoryConfig.field];
+        } else {
+            // 查找第一个有图片的分类
+            for (const cat of this.data.categoryList) {
+                if (yangban[cat.field]?.length > 0) {
+                    images = yangangban[cat.field];
+                    category = cat.name;
+                    break;
                 }
-            ],
-            filterType: 'floor'
+            }
+        }
+
+        this.setData({
+            currentYangbanIndex: index,
+            currentYangban: yangban,
+            currentYangbanImages: images || [],
+            currentCategory: category
         });
     },
 
-    handleType(e) {
-        this.setData({
-            [`filterConditions.type`]: e.detail.selected.label
-        })
+    /**
+     * 切换图片分类
+     */
+    switchCategory(e) {
+        const category = e.currentTarget.dataset.category;
+        const currentYangban = this.data.yangbanList[this.data.currentYangbanIndex];
 
-    },
-    handleArea(e) {
-        this.setData({
-            [`filterConditions.area`]: (() => {
-                const label = e.detail.selected.label;
-                if (label === '90m²以下') {
-                  return { min: 0, max: 90 };
-                } else if (label === '90-120m²') {
-                  return { min: 90, max: 120 };
-                } else if (label === '120-140m²') {
-                  return { min: 120, max: 140 };
-                } else if (label === '140m²以上') {
-                  return { min: 140, max: Infinity }
-                }
-                return null;
-              })(),
-              Area: e.detail.selected.label
-        })
-        
-    },
-    handleUnit(e) {
-        this.setData({
-            [`filterConditions.unit`]: e.detail.selected.label
-        })
-    },
-    handleState(e) {
-        this.setData({
-            [`filterConditions.state`]: e.detail.selected.label
-        })
-    },
-    handleFloor(e) {
-        this.setData({
-            [`filterConditions.floor`]: e.detail.selected.label
-        })
+        if (!currentYangban) return;
+
+        const field = this.data.categoryList.find(item => item.name === category)?.field;
+
+        if (field && currentYangban[field]?.length > 0) {
+            this.setData({
+                currentCategory: category,
+                currentYangbanImages: currentYangban[field]
+            });
+        } else {
+            wx.showToast({
+                title: '该分类暂无图片',
+                icon: 'none'
+            });
+        }
     },
 
+    /**
+     * 预览图片
+     */
+    previewYangbanImage(e) {
+        const index = e.currentTarget.dataset.index;
+        if (!this.data.currentYangbanImages || this.data.currentYangbanImages.length === 0) {
+            return;
+        }
 
+        // 确保图片URL是字符串数组
+        const previewImages = this.data.currentYangbanImages.map(img => {
+            return typeof img === 'string' ? img : img.url || '';
+        }).filter(img => img);
+
+        if (previewImages.length === 0) {
+            wx.showToast({
+                title: '暂无有效图片',
+                icon: 'none'
+            });
+            return;
+        }
+
+        this.setData({
+            previewVisible: true,
+            previewImages: previewImages,
+            previewIndex: Math.min(index, previewImages.length - 1) // 确保不越界
+        });
+    },
+    /**
+     * 关闭预览
+     */
+    onPreviewClose() {
+        console.log('关闭图片预览'); // 调试用
+        this.setData({
+            previewVisible: false,
+            previewImages: [],
+            previewIndex: 0
+        });
+    },
+    /**
+     * 样板房轮播变化
+     */
+    onYangbanSwiperChange(e) {
+        const index = e.detail.current;
+        this.switchYangban({ currentTarget: { dataset: { index } } });
+    },
+    // ==================== 页面生命周期 ====================
     /**
      * 生命周期函数--监听页面加载
      */
-    onLoad(options) {
-
-    },
-
-    /**
-     * 生命周期函数--监听页面初次渲染完成
-     */
-    onReady() {
-
-    },
-
-    /**
-     * 生命周期函数--监听页面显示
-     */
-    onShow() {
-
-    },
-
-    /**
-     * 生命周期函数--监听页面隐藏
-     */
-    onHide() {
-
-    },
-
-    /**
-     * 生命周期函数--监听页面卸载
-     */
-    onUnload() {
-
-    },
-
-    /**
-     * 页面相关事件处理函数--监听用户下拉动作
-     */
-    onPullDownRefresh() {
-
-    },
-
-    /**
-     * 页面上拉触底事件的处理函数
-     */
-    onReachBottom() {
-
+    async onLoad(options) {
+        this.house_id = options.house_id;
+        await this.LouPanid();
+        this.getImages();
+        this.getBaseInfo();
+        this.getBuildingsData();
+        this.getCompanyInfo();
+        this.getBrokerInfo();
+        this.getCertificateInfo();
+        this.getHouseTypeInfo();
+        this.getScreedInfo();
     },
 
     /**
@@ -502,4 +736,4 @@ Page({
     onShareAppMessage() {
 
     }
-})
+});

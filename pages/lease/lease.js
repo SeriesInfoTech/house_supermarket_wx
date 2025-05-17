@@ -1,13 +1,7 @@
 // pages/house/house.js
+import {request} from '../../request/index.js'
 import { Toast } from 'tdesign-miniprogram';
-const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
-const swiperList = [
-  `${imageCdn}/swiper1.png`,
-  `${imageCdn}/swiper2.png`,
-  `${imageCdn}/swiper1.png`,
-  `${imageCdn}/swiper2.png`,
-  `${imageCdn}/swiper1.png`,
-];
+
 
 Page({
 
@@ -23,20 +17,7 @@ Page({
         { name: "经纪公司信息", span: 7 },
         { name: "经纪人信息", span: 6 },
       ],
-    //   基础信息
-    base_details: [
-        { label: "朝向", value: "北" },
-        { label: "门牌号", value: "1111" },
-        { label: "出租方式", value: "整租" },
-        { label: "所在楼层", value: "12层(共31层)" },
-        { label: "所在小区", value: "xx小区" },
-        { label: "装修标准", value: "无" },
-        { label: "电费", value: "0.68元/度" },
-        { label: "水费", value: "3.77元/吨" },
-        { label: "发布时间", value: "2025-02-14" },
-        { label: "权利人", value: "新乡市红旗区房地产开发有限公司" },
-        { label: "物业费", value: "4.5元/月·平方米" },
-    ],
+    
     // 配套设施
     peitao:[
         {img: './image/床.svg', val: '床'},
@@ -65,18 +46,104 @@ Page({
     {img: './image/床头柜.svg', val: '床头柜'},
     {img: './image/书桌.svg', val: '书桌'}
     ],
-    // 头像
-    image: 'https://tdesign.gtimg.com/mobile/demos/avatar1.png',
+   
     
     // 上方轮播图
-    current: 2,
+    current: 0,
     autoplay: true,
     duration: 500,
     interval: 5000,
     paginationPosition: 'bottom-right',
-    swiperList,
+    
     navigation: { type: 'fraction' },
+
+    // 存储租赁信息
+    leaseInfo: {},
+    leaseimages: [],
+    headImg:'',
+    // 图片预览
+        visible: false,
+        showIndex: false,
+        closeBtn: false,
+        deleteBtn: false,
+        leaseTypeImages: [
+            'https://tdesign.gtimg.com/mobile/demos/swiper1.png',
+                'https://tdesign.gtimg.com/mobile/demos/swiper2.png',
+        ],
   },
+
+//   获取租赁信息
+async getLeaseInfo(){
+    try {
+        const res = await request({
+            url: `/res/houserhinfo/getPersonalById/${this.house_id}`,
+            method: 'GET'
+        })
+        this.setData({
+            leaseInfo: res.data.data,
+            leaseimages: res.data.data.previewImg || [],
+            leaseTypeImages: res.data.data.typeImg || [],
+            headImg: res.data.data.broker.photoUrl
+        })
+    } catch (error) {
+        console.log(error);
+    }
+},
+// 来源信息处理
+getSource(source){
+    const types = {
+        0:'个人房源',
+        1:'经纪房源',
+        2:'公司房源'
+    }
+    return types[source] || '未知房源'
+},
+getSourceColor(source){
+    const types = {
+        0:'#fcc629',
+        1:'#F14455',
+        2:'#43e677'
+    }
+    return types[source] || '#DDDDDD'
+},
+getManner(manner){
+    const type = {
+        0:'整租',
+        1:'合租'
+    }
+    return type[manner] || '未知'
+},
+// 图片预览
+onClick() {
+    this.setData({
+        
+        showIndex: true,
+        visible: true,
+    });
+},
+onChange(e) {
+    const { index } = e.detail;
+
+    console.log('change', index);
+},
+
+onDelete(e) {
+    const { index } = e.detail;
+
+    Toast({
+        context: this,
+        selector: '#t-toast',
+        message: `删除第${index + 1}个`,
+    });
+},
+
+onClose(e) {
+    const { trigger } = e.detail;
+    console.log(trigger);
+    this.setData({
+        visible: false,
+    });
+},
 //   tab
   selectItem: function(e) {
       this.setData({
@@ -98,7 +165,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.house_id = options.house_id || ""
+    this.getLeaseInfo()
   },
 
   /**

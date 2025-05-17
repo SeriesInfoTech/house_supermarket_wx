@@ -28,7 +28,6 @@
 .t-tag {
   display: inline-flex;
   align-items: center;
-  border: 2rpx solid transparent;
   box-sizing: border-box;
   border-radius: var(--td-tag-square-border-radius, 8rpx);
   font-size: var(--td-tag-medium-font-size, var(--td-font-size-s, 24rpx));

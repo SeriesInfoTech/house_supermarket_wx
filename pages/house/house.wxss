@@ -254,7 +254,7 @@ page {
   .light {
     background-clip: content-box;
     color: #fff;
-    font-size: 28rpx;
+    font-size: 24rpx;
     line-height: 40rpx;
     margin-bottom: 20rpx;
     text-align: center;
@@ -450,8 +450,8 @@ page {
     padding: 0 30rpx;
 }
 .margin-16 {
-    margin-right: 20rpx;
-    margin-bottom: 30rpx;
+    /* margin-right: 20rpx;
+    margin-bottom: 30rpx; */
 }
 .card-theme {
     width: 100%;
@@ -588,3 +588,413 @@ page {
     width: 100%;
     height: 100%;
 }
+
+/* 户型图修改 */
+/* 户型图样式 */
+.huxing_details {
+    padding: 20rpx;
+}
+
+/* 户型筛选标签 */
+.huxing-tabs {
+    display: flex;
+    margin-bottom: 20rpx;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.huxing-tab {
+    padding: 10rpx 20rpx;
+    margin-right: 20rpx;
+    font-size: 28rpx;
+    color: #666;
+    border-radius: 30rpx;
+    background-color: #f5f5f5;
+}
+
+.huxing-tab.active {
+    background-color: #eef3ff;
+    color: #457be9;
+}
+
+
+
+/* 样板房修改 */
+/* 样板房页面 - 独立样式 */
+.yangban-page {
+    padding: 20rpx;
+    background: #fff;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  
+  /* 标签栏样式 */
+  .yangban-tabs-scroll {
+    width: 100%;
+    white-space: nowrap;
+    margin-bottom: 20rpx;
+  }
+  
+  .yangban-tabs-container {
+    display: inline-block;
+  }
+  
+  .yangban-tab {
+    display: inline-block;
+    padding: 12rpx 30rpx;
+    margin-right: 20rpx;
+    font-size: 28rpx;
+    color: #666;
+    border-radius: 30rpx;
+    background: #f5f5f5;
+  }
+  
+  .yangban-tab.active {
+    background: #eef3ff;
+    color: #457be9;
+    font-weight: 500;
+  }
+  
+  /* 轮播图样式 */
+  .yangban-swiper {
+    width: 100%;
+    height: 500rpx;
+    border-radius: 16rpx;
+    overflow: hidden;
+    margin-bottom: 20rpx;
+  }
+  
+  .yangban-image {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 缩略图区域 */
+  .yangban-thumbnails {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30rpx;
+  }
+  
+  .thumbnail-category {
+    width: 160rpx;
+    height: 120rpx;
+    border-radius: 8rpx;
+    overflow: hidden;
+    position: relative;
+    border: 2rpx solid transparent;
+  }
+  
+  .thumbnail-category.active {
+    border-color: #457be9;
+  }
+  
+  .thumbnail-category image {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .thumbnail-category text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 22rpx;
+    text-align: center;
+    padding: 6rpx 0;
+  }
+  
+  /* 信息区域 */
+  .yangban-info {
+    padding: 20rpx;
+    background: #f9f9f9;
+    border-radius: 16rpx;
+  }
+  
+  .yangban-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    margin-bottom: 20rpx;
+    text-align: center;
+  }
+  
+  
+  
+  
+  
+  
+  /* 空状态 */
+  .yangban-empty {
+    text-align: center;
+    padding: 100rpx 0;
+    color: #999;
+    font-size: 28rpx;
+  }
+
+  /* 新楼盘表 */
+  /* 新楼盘表样式 */
+.filter-section {
+    padding: 20rpx 30rpx;
+    background-color: #f9fafc;
+    border-bottom: 1rpx solid #eee;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.filter-row {
+    
+    display: flex;
+    align-items: center;
+    margin-bottom: 20rpx;
+}
+
+.filter-label {
+    font-size: 26rpx;
+    color: #666;
+    margin-right: 10rpx;
+    white-space: nowrap;
+}
+
+.picker {
+    font-size: 26rpx;
+    color: #333;
+    background-color: #fff;
+    border: 1rpx solid #ddd;
+    border-radius: 8rpx;
+    padding: 10rpx 20rpx;
+    margin-right: 20rpx;
+    margin-bottom: 10rpx;
+    min-width: 150rpx;
+    text-align: center;
+}
+
+/* 楼栋表格容器 */
+.building-table {
+    padding: 20rpx;
+    overflow-x: auto;
+}
+
+/* 表格样式 */
+.floor-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20rpx;
+}
+
+.floor-table th {
+    background-color: #f5f7fa;
+    color: #666;
+    font-size: 24rpx;
+    font-weight: normal;
+    padding: 12rpx 8rpx;
+    text-align: center;
+    border: 1rpx solid #e6e6e6;
+}
+
+.floor-table td {
+    padding: 16rpx 8rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #333;
+    border: 1rpx solid #e6e6e6;
+}
+
+/* 房屋状态标签 */
+.house-status {
+    display: inline-block;
+    padding: 4rpx 12rpx;
+    border-radius: 4rpx;
+    font-size: 22rpx;
+}
+
+/* 不同状态的背景色 */
+.status-available {
+    background-color: #e6f7e6;
+    color: #67c23a;
+}
+
+.status-sold {
+    background-color: #fef0f0;
+    color: #f56c6c;
+}
+
+.status-reserved {
+    background-color: #fdf6ec;
+    color: #e6a23c;
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .filter-row {
+        justify-content: space-between;
+    }
+    
+    .picker {
+        margin-right: 0;
+        flex: 1;
+        min-width: auto;
+    }
+    
+    .floor-table {
+        font-size: 24rpx;
+    }
+    
+    .floor-table th, 
+    .floor-table td {
+        padding: 10rpx 4rpx;
+    }
+}
+
+/* 空状态提示 */
+.empty-table {
+    text-align: center;
+    padding: 60rpx 0;
+    color: #999;
+    font-size: 28rpx;
+}
+
+/* 表格交互效果 */
+.floor-table tr:active {
+    background-color: #f5f7fa;
+}
+
+.floor-table td:active {
+    background-color: #ebf2ff;
+}
+
+/* 楼盘表列表样式 */
+.floors-container {
+    padding: 20rpx;
+  }
+  
+  .building-container {
+    margin-bottom: 40rpx;
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+  }
+  
+  .unit-container {
+    margin-bottom: 30rpx;
+    border: 1rpx solid #eee;
+    border-radius: 12rpx;
+    overflow: hidden;
+  }
+  
+  .unit-title {
+    padding: 16rpx 20rpx;
+    background-color: #f5f7fa;
+    color: #333;
+    font-size: 28rpx;
+    font-weight: bold;
+    border-bottom: 1rpx solid #eee;
+  }
+  
+  .floors-wrapper {
+    padding: 0 20rpx;
+  }
+  
+  .floors_item {
+    margin-bottom: 20rpx;
+    border-bottom: 1rpx dashed #eee;
+    padding-bottom: 20rpx;
+  }
+  
+  .floors_num {
+    font-size: 26rpx;
+    color: #666;
+    margin-bottom: 16rpx;
+    padding-left: 10rpx;
+  }
+  
+  .floor_items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx;
+  }
+  
+  .floor_item {
+    width: 200rpx;
+    padding: 16rpx;
+    background-color: #fff;
+    border: 1rpx solid #eee;
+    border-radius: 12rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  }
+  
+  .house-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12rpx;
+  }
+  
+  .house-number {
+    font-size: 28rpx;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* .house-tag {
+    font-size: 20rpx;
+    padding: 4rpx 12rpx;
+    border-radius: 20rpx;
+    color: #fff;
+  } */
+  
+  .house-layout {
+    font-size: 24rpx;
+    color: #666;
+    margin-bottom: 12rpx;
+  }
+  
+  .house-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12rpx;
+  }
+  
+  .house-area {
+    font-size: 22rpx;
+    color: #999;
+  }
+  
+  .house-price {
+    font-size: 22rpx;
+    color: #f56c6c;
+  }
+  
+  .price-value {
+    font-weight: bold;
+  }
+  
+  .price-unit {
+    margin-left: 4rpx;
+  }
+  
+  .house-type {
+    font-size: 20rpx;
+    padding: 4rpx 8rpx;
+    border-radius: 4rpx;
+    text-align: center;
+    color: #fff;
+    background-color: #409eff;
+  }
+  
+  /* 不同房屋状态的背景色 */
+  .house-status-0 { background-color: #67c23a; } /* 可售 */
+  .house-status-1 { background-color: #f56c6c; } /* 已售 */
+  .house-status-2 { background-color: #e6a23c; } /* 预定 */
+  .house-status-3 { background-color: #909399; } /* 不可售 */
+  
+  /* 不同房屋类型的背景色 */
+  .house-type-0 { background-color: #409eff; } /* 住宅 */
+  .house-type-1 { background-color: #f56c6c; } /* 商业 */
+  .house-type-2 { background-color: #e6a23c; } /* 办公 */
+  .house-type-3 { background-color: #67c23a; } /* 车位 */
+
+

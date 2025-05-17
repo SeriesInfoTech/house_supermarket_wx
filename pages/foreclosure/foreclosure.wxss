@@ -290,10 +290,10 @@ page {
 
 .jigou_de {
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
     justify-content: space-around;
     align-items: stretch;
-    gap: 6rpx;
+    gap: 30rpx;
     margin-left: 22rpx;
 }
 
@@ -483,7 +483,7 @@ page {
 
 
 /* 竞拍历史 */
-.history {
+/* .history {
     padding: 0 30rpx;
 }
 
@@ -513,7 +513,7 @@ page {
 }
 .liupai_item {
     height: 171.1rpx;
-    /* background-color: aqua; */
+    
     
 }
 .liupai_item .liupai_line {
@@ -554,7 +554,7 @@ page {
     color: #ED6551;
     font-size: 16.74rpx;
     letter-spacing: 0rpx;
-}
+} */
 /* 费用说明 */
 .fee {
     background-color: #ffffff;

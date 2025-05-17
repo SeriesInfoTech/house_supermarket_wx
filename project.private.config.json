@@ -4,6 +4,20 @@
     "miniprogram": {
       "list": [
         {
+          "name": "法拍房详情",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "商品房详情",
+          "pathName": "pages/house/house",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "待售商品房",
           "pathName": "pages/houseNotSold/houseNotSold",
           "query": "",
@@ -11,9 +25,9 @@
           "scene": null
         },
         {
-          "name": "pages/foreclosure/foreclosure",
-          "pathName": "pages/foreclosure/foreclosure",
-          "query": "house_id=1",
+          "name": "法拍房列表",
+          "pathName": "pages/houseLegal/houseLegal",
+          "query": "",
           "launchMode": "default",
           "scene": null
         },
@@ -25,29 +39,8 @@
           "scene": null
         },
         {
-          "name": "法拍房",
-          "pathName": "pages/houseLegal/houseLegal",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/lease/lease",
-          "pathName": "pages/lease/lease",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
           "name": "pages/houseRent/houseRent",
           "pathName": "pages/houseRent/houseRent",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/twohand/twohand",
-          "pathName": "pages/twohand/twohand",
           "query": "",
           "launchMode": "default",
           "scene": null
@@ -76,13 +69,6 @@
         {
           "name": "pages/houseSold/houseSold",
           "pathName": "pages/houseSold/houseSold",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/house/house",
-          "pathName": "pages/house/house",
           "query": "",
           "launchMode": "default",
           "scene": null
