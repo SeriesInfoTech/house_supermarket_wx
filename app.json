@@ -41,9 +41,8 @@
     "t-image-viewer": "tdesign-miniprogram/image-viewer/image-viewer"
   },
   "window": {
-    "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "",
-    "navigationBarBackgroundColor": "#F5F5F5"
+    "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#1F6CED"
   },
   "tabBar": {
     "list": [
