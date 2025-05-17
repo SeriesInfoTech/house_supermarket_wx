@@ -5,7 +5,7 @@
     <view class="search-bar">
       <icon type="search" size="20"></icon>
       <view></view>
-      <input placeholder="请输入要搜索的房屋或楼盘"></input>
+      <input placeholder="请输入要搜索的房屋或楼盘" value="{{houseDate.plot}}" bindconfirm="onProjectNameInput"></input>
     </view>
   </view>
   <!-- 筛选栏 -->
@@ -36,11 +36,11 @@
       </scroll-view>
 
       <view class="right-content">
-        <houseArea wx:if="{{activeIndex === 1}}"/>
-        <houseType wx:if="{{activeIndex === 2}}"/>
-        <houseSize wx:if="{{activeIndex === 3}}"/>
-        <housePrice wx:if="{{activeIndex === 4}}"/>
-        <houseForm wx:if="{{activeIndex === 5}}"/>
+        <houseArea bind:change='onAreaChange' wx:if="{{activeIndex === 1}}"/>
+        <houseSize bind:change='onAreaChange' wx:if="{{activeIndex === 2}}"/>
+        <housePrice bind:change='onAreaChange' wx:if="{{activeIndex === 3}}"/>
+        <houseForm bind:change='onAreaChange' wx:if="{{activeIndex === 4}}"/>
+        <houseType bind:change='onAreaChange' wx:if="{{activeIndex === 5}}"/>
       </view>
     </view>
 
@@ -50,7 +50,7 @@
   <view class="house-list">
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/twohand/twohand">
       <view class="house-img">
-        <image src="{{item.imgUrl}}" mode="aspectFill"></image>
+        <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
         <view 
         style="background:{{statusConfig[item.status].bg}};color:{{statusConfig[item.status].color}};border-color:{{statusConfig[item.status].border}};"
           class="house-status-tag">
@@ -58,16 +58,16 @@
         </view>
       </view>
       <view class="house-info">
-        <text class="house-name">{{item.name}}</text>
+        <text class="house-name">{{item.plot}}</text>
         <view class="house-location">
-          <text>{{item.area}}</text> | <text>建面{{item.areaRange}}</text>
+          <text>{{item.type}}</text> | <text>建面{{item.totalArea}}㎡</text>
         </view>
-        <text class="house-company">检验码:{{item.checkCode}}</text>
-        <text class="house-price">总价：￥<text>{{item.sumPrice}}</text>元</text>
-        <text class="house-origin">{{item.origin}}</text>
+        <!-- <text class="house-company">检验码:{{item.checkCode}}</text> -->
+        <text class="house-price">总价：￥<text>{{item.totalPrice}}</text>元</text>
+        <text class="house-origin">房东：{{item.name}}</text>
         <view class="house-tags">
           <view class="tag {{item.type === '三居室'? 'tag-blue' : 'tag-orange'}}">{{item.type}}</view>
-          <view class="tag {{item.form === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.form}}</view>
+          <view class="tag {{purposeMap[item.purposes] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{purposeMap[item.purposes]}}</view>
         </view>
       </view>
     </navigator>

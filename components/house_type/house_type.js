@@ -12,28 +12,30 @@ Component({
    * 组件的初始数据
    */
   data: {
-    activeId: 1,
+    activeId: 0,
+    isTag:false,
     itemList: [
       {
         id: 1,
-        type: '一居室'
+        type: '一居室',
+        value:'1'
       },
       {
         id: 2,
-        type: '二居室'
+        type: '二居室',
+        value:'2'
       },
       {
         id: 3,
-        type: '三居室'
+        type: '三居室',
+        value:'3'
       },
       {
         id: 4,
-        type: '四居室'
+        type: '四居室及以上',
+        value:'4'
       },
-      {
-        id: 5,
-        title: '五居室及以上'
-      },
+      
       
       
     ]
@@ -47,13 +49,15 @@ Component({
       const itemId = e.currentTarget.dataset.id
       const itemType = e.currentTarget.dataset.type
       // console.log(itemId);
+      const isSameButton = itemId === this.data.activeId;
       this.setData({
-        activeId: itemId === this.data.activeId ? null : itemId // 实现点击切换
+        isTag:!isSameButton,
+        activeId: isSameButton ? null : itemId
       })
-      this.triggerEvent('change',{
-        id:itemId,
-        type:itemType
-      })
+      this.triggerEvent('change', {
+        id: itemId,
+        type: isSameButton ? '' : itemType 
+      });
       wx.navigateTo({
         url:''
       })

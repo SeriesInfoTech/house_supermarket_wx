@@ -9,7 +9,7 @@ function request(url, data = {}, method = 'GET') {
       data: data,
       method: method,
       header: {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json; charset=utf-8'
       },
       success: (res) => {
         wx.hideLoading();

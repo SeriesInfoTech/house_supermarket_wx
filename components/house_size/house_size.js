@@ -13,11 +13,12 @@ Component({
    */
   data: {
     activeId: 0,
+    isTag:false,
     itemList: [
       {
         id: 1,
         size: '90㎡以下',
-        minSpace:null,
+        minSpace:'null',
         maxSpace:90
       },
       {
@@ -36,7 +37,7 @@ Component({
         id: 4,
         size: '140㎡以上',
         minSpace:140,
-        maxSpace:null
+        maxSpace:'null'
       },
       
     ]
@@ -52,14 +53,16 @@ Component({
       const maxSpace = e.currentTarget.dataset.maxspace
       
       // console.log(itemId);
+      const isSameButton = itemId === this.data.activeId;
       this.setData({
-        activeId: itemId === this.data.activeId ? null : itemId
+        isTag:!isSameButton,
+        activeId: isSameButton ? null : itemId
       })
-      this.triggerEvent('change',{
-        id:itemId,
-        minSpace:minSpace,
-        maxSpace:maxSpace
-      })
+      this.triggerEvent('change', {
+        id: itemId,
+        minSpace: isSameButton ? '' : minSpace,
+        maxSpace: isSameButton ? '' : maxSpace,
+      });
       wx.navigateTo({
         url:''
       })

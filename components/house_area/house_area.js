@@ -13,6 +13,7 @@ Component({
    */
   data: {
     activeId: 0,
+    isTag:false,
     itemList: [
       {
         id: 1,
@@ -50,13 +51,15 @@ Component({
       const itemId = e.currentTarget.dataset.id
       const itemArea = e.currentTarget.dataset.area
       // console.log(itemId);
+      const isSameButton = itemId === this.data.activeId;
       this.setData({
-        activeId: itemId === this.data.activeId ? null : itemId
+        isTag:!isSameButton,
+        activeId: isSameButton ? null : itemId
       })
-      this.triggerEvent('change',{
-        id:itemId,
-        area:itemArea
-      })
+      this.triggerEvent('change', {
+        id: itemId,
+        area: isSameButton ? '' : itemArea 
+      });
       wx.navigateTo({
         url:''
       })

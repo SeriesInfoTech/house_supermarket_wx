@@ -99,13 +99,13 @@ Page({
     const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,decorationStandard} = e.detail
     // console.log(e.detail);
     this.setData({
-      'houseDate.area': area || this.data.houseDate.area,
-      'houseDate.minSpace': minSpace || this.data.houseDate.minSpace,
-      'houseDate.maxSpace': maxSpace || this.data.houseDate.maxSpace,
-      'houseDate.minMoney': minMoney || this.data.houseDate.minMoney,
-      'houseDate.maxMoney': maxMoney || this.data.houseDate.maxMoney,
-      'houseDate.buildingType': buildingType || this.data.houseDate.buildingType,
-      'houseDate.decorationStandard': decorationStandard || this.data.houseDate.decorationStandard,
+      'houseDate.area': area || '',
+      'houseDate.minSpace': minSpace || '',
+      'houseDate.maxSpace': maxSpace || '',
+      'houseDate.minMoney': minMoney || '',
+      'houseDate.maxMoney': maxMoney || '',
+      'houseDate.buildingType': buildingType || '',
+      'houseDate.decorationStandard': decorationStandard || '',
     },() =>{
       // console.log(this.data.houseDate);
       this.loadHouseData()

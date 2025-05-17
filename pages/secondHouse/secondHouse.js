@@ -1,4 +1,5 @@
 // pages/secondHouse/secondHouse.js
+import request from '../../utils/request.js'
 Page({
 
   /**
@@ -6,65 +7,53 @@ Page({
    */
   data: {
     statusConfig: {
-      '个人房源': { bg: '#e6f3ff', color: '#1890ff', border: '#91caff' },
-      '经纪房源': { bg: '#f9f0ff', color: '#722ed1', border: '#d3adf7' },
-      '企业房源': { bg: '#fff1f0', color: '#f5222d', border: '#ffa39e' },
+      '个人': { bg: '#e6f3ff', color: '#1890ff', border: '#91caff' },
+      '经纪': { bg: '#f9f0ff', color: '#722ed1', border: '#d3adf7' },
+      '公司': { bg: '#fff1f0', color: '#f5222d', border: '#ffa39e' },
       'default': { bg: '#f5f5f5', color: '#666', border: '#d9d9d9' }
     },
     activeIndex: 1,
     activeFilter: null,
     filterList: [
       { id: 1, title: '区域', iconClass: 'icon-xiangxia1' },
-      { id: 2, title: '户型', iconClass: 'icon-xiangxia1' },
-      { id: 3, title: '面积', iconClass: 'icon-xiangxia1' },
-      { id: 4, title: '价格', iconClass: 'icon-xiangxia1' },
-      { id: 5, title: '类型', iconClass: 'icon-xiangxia1' }
+      { id: 2, title: '面积', iconClass: 'icon-xiangxia1' },
+      { id: 3, title: '价格', iconClass: 'icon-xiangxia1' },
+      { id: 4, title: '类型', iconClass: 'icon-xiangxia1' },
+      { id: 5, title: '户型', iconClass: 'icon-xiangxia1' }
     ],
     
     navList: [
       { id: 1, name: '区域' },
-      { id: 2, name: '户型' },
-      { id: 3, name: '面积' },
-      { id: 4, name: '价格' },
-      { id: 5, name: '类型' },
+      { id: 2, name: '面积' },
+      { id: 3, name: '价格' },
+      { id: 4, name: '类型' },
+      { id: 5, name: '户型' },
     ],
+    houseDate:{
+      page:'1',
+      limit:'5',
+      plot: "",
+      area: "",
+      minSpace:'',
+      maxSpace:'',
+      minMoney:'',
+      maxMoney:'',
+      purposes:"",
+      roomNum:"",
+      source:"",
+      orderBy:""
+    },
     houses: [
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "企业房源",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        sumPrice: "180,000",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      },
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "个人房源",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        sumPrice: "180,000",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      },
-      {
-        imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468", 
-        status: "企业房源",
-        name: "新投·润华 | 森林云墅",
-        area: "红旗区",
-        checkCode: "xxxxxxxx000012",
-        sumPrice: "180,000",
-        origin:"房东：吴xx",
-        form: "办公",
-        type: "三居室"
-      }
-    ]
+      
+    ],
+    purposeMap: {
+      0: '住宅',
+      1: '办公',
+      2:'商业'
+    },
     
   },
+  
   handleNavClick(e) {
     const index = Number(e.currentTarget.dataset.index)
     this.setData({ activeIndex: index })
@@ -87,12 +76,60 @@ Page({
       isExpanded: newList.some(item => item.active) 
     });
   },
+// 加载房源数据
+async loadHouseData() {
+  try {
+    const res = await request('/houseshinfo/page', this.data.houseDate, 'GET');
+    console.log(this.data.houseDate);
+    console.log(res.data.list);
+    this.setData({
+      houses: res.data.list || []  
+    });
+    console.log(this.data.houses);
+  } catch (error) {
+    console.error('获取房源数据失败:', error)
+    wx.showToast({
+      title: '数据加载失败',
+      icon: 'none'
+    })
+  } 
+},
 
+onAreaChange(e){
+  const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,type} = e.detail
+  console.log(e.detail);
+  // console.log(this.data.houseDate.buildingType);
+  this.setData({
+    'houseDate.area': area || '',
+    'houseDate.minSpace': minSpace || '',
+    'houseDate.maxSpace': maxSpace || '',
+    'houseDate.minMoney': minMoney || '',
+    'houseDate.maxMoney': maxMoney || '',
+    'houseDate.purposes': buildingType || '',
+    'houseDate.roomNum': type || '',
+  },() =>{
+    console.log(this.data.houseDate);
+    this.loadHouseData()
+  })
+  
+},
+// 输入框变化时的处理函数
+onProjectNameInput(e) {
+  this.setData({
+    "houseDate.plot": e.detail.value 
+  });
+  // console.log('当前projectName:', this.data.houseDate.projectName); 
+  // if (!this.data.houseDate.projectName.trim()) {
+  //   wx.showToast({ title: '请输入搜索内容', icon: 'none' });
+  //   return;
+  // }
+  this.loadHouseData()
+},
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.loadHouseData()
   },
 
   /**
