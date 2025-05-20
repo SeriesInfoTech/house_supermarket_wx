@@ -81,31 +81,15 @@ async getLeaseInfo(){
         })
         this.setData({
             leaseInfo: res.data.data,
-            leaseimages: res.data.data.previewImg || [],
-            leaseTypeImages: res.data.data.typeImg || [],
-            headImg: res.data.data.broker.photoUrl
+            leaseimages: res.data.data?.previewImg || [],
+            leaseTypeImages: res.data.data?.typeImg || [],
+            headImg: res.data.data.broker?.photoUrl
         })
     } catch (error) {
         console.log(error);
     }
 },
-// 来源信息处理
-getSource(source){
-    const types = {
-        0:'个人房源',
-        1:'经纪房源',
-        2:'公司房源'
-    }
-    return types[source] || '未知房源'
-},
-getSourceColor(source){
-    const types = {
-        0:'#fcc629',
-        1:'#F14455',
-        2:'#43e677'
-    }
-    return types[source] || '#DDDDDD'
-},
+
 getManner(manner){
     const type = {
         0:'整租',

@@ -11,6 +11,41 @@
           "scene": null
         },
         {
+          "name": "租赁详情",
+          "pathName": "pages/lease/lease",
+          "query": "house_id=1920090211400863745",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "租赁列表",
+          "pathName": "pages/houseRent/houseRent",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "二手房详情",
+          "pathName": "pages/twohand/twohand",
+          "query": "house_id=1920838027941318658",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "法拍房详情",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "house_id=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "二手房列表",
+          "pathName": "pages/secondHouse/secondHouse",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "法拍房详情",
           "pathName": "pages/foreclosure/foreclosure",
           "query": "",
@@ -48,13 +83,6 @@
         {
           "name": "pages/houseMarket/houseMarket",
           "pathName": "pages/houseMarket/houseMarket",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "pages/secondHouse/secondHouse",
-          "pathName": "pages/secondHouse/secondHouse",
           "query": "",
           "launchMode": "default",
           "scene": null

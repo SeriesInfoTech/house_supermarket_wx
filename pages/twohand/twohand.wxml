@@ -12,10 +12,10 @@
         <view class="house-info">
             <view class="house-name-container">
                 <view class="house_tag">
-                    <text class="name">{{TwoHandInfo.name || "未获取到房屋名称"}}</text>
+                    <text class="name">{{TwoHandInfo.houseName || "未获取到房屋名称"}}</text>
                     <!-- 产证核验标签 -->
                     <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">数据缺失</t-tag>
-                    <t-tag class="margin-16" theme="warning" style="background-color: {{getSourceColor(source)}};border: {{getSourceColor(source)}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{getSource(TwoHandInfo.source)}}</t-tag>
+                    <t-tag class="margin-16" theme="warning" style="background-color: {{TwoHandInfo.source === 0? '#fcc629': TwoHandInfo.source === 1? '#F14455': TwoHandInfo.source === 2? '#43e677': '#DDDDDD'}};border: {{getSourceColor(source)}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{TwoHandInfo.source === 0? '个人房源': TwoHandInfo.source === 1? '经纪房源': TwoHandInfo.source === 2? '公司房源': '未知房源'}}</t-tag>
                 </view>
 
                 <view class="action-icons">
@@ -65,7 +65,7 @@
             </t-row>
             <t-row class="t-row">
                 <t-col span="4" t-class="dark" class="info-label">用途</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{getPurposes(purposes)}}</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.purposes === 0? '住宅': TwoHandInfo.purposes === 1? '办公': TwoHandInfo.purposes === 2? '商业': '未知'}}</t-col>
             </t-row>
             <t-row class="t-row">
                 <t-col span="4" t-class="dark" class="info-label">装修</t-col>

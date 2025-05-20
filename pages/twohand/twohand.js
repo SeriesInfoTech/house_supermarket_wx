@@ -1,6 +1,7 @@
 // pages/twohand/twohand.js
 import { Toast } from 'tdesign-miniprogram';
-import { request } from "../../request/index.js"
+import { request } from "../../request/index"
+import ActionSheet, { ActionSheetTheme } from 'tdesign-miniprogram/action-sheet/index';
 
 
 Page({
@@ -40,47 +41,26 @@ Page({
                 url: `/res/houseshinfo/getPersonalById/${this.house_id}`,
                 method: 'GET'
             })
-            console.log(res);
+            
+            
+            console.log(res.data.data.typeImg);
             this.setData({
                 TwoHandInfo: res.data.data,
-                TwoHandImage: res.data.data.previewImg || [],
-                headImg: res.data.data.broker.photoUrl,
-                houseTypeImages: res.data.data.typeImg || []
+                TwoHandImage: res.data.data?.previewImg || [],
+                headImg: res.data.data.broker?.photoUrl,
+                houseTypeImages: res.data.data?.typeImg || []
             })
+            
         } catch (error) {
             console.log(error);
         }
     },
-    // 来源信息处理
-    getSource(source){
-        const types = {
-            0:'个人房源',
-            1:'经纪房源',
-            2:'公司房源'
-        }
-        return types[source] || '未知房源'
-    },
-    getSourceColor(source){
-        const types = {
-            0:'#fcc629',
-            1:'#F14455',
-            2:'#43e677'
-        }
-        return types[source] || '#DDDDDD'
-    },
-    // 处理用途
-    getPurposes(purposes){
-        const types = {
-            0:'住宅',
-            1:'办公',
-            2:'商业'
-        }
-        return types[purposes] || '未知'
-    },
+    
+    
     // 图片预览
     onClick() {
         this.setData({
-            
+        
             showIndex: true,
             visible: true,
         });

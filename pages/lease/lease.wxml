@@ -16,7 +16,7 @@
                     <text class="name">{{leaseInfo.houseName || '暂无'}}</text>
                     <!-- 产证核验标签 -->
 
-                    <t-tag class="margin-16" theme="warning" style="background-color: {{getSourceColor(leaseInfo.source)}};border: {{getSourceColor(leaseInfo.source)}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{getSource(leaseInfo.source)}}</t-tag>
+                    <t-tag class="margin-16" theme="warning" style="background-color: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}};border: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{leaseInfo.source === 0? '个人房源' : leaseInfo.source === 1? '经纪房源' : leaseInfo.source === 2? '公司房源' : '未知房源'}}</t-tag>
                 </view>
 
                 <view class="action-icons">
@@ -67,7 +67,7 @@
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">出租方式</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{getManner(leaseInfo.manner)}}
+                        {{leaseInfo.manner === 0? '整租': leaseInfo.manner === 1? '合租': '未知'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
