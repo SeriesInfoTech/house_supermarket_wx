@@ -5,7 +5,7 @@ function request(url, data = {}, method = 'GET') {
       title: '加载中...'
     });
     wx.request({
-      url: 'http://10.102.111.12:8000/res' + url, 
+      url: 'http://47.115.216.167:18080/res' + url, 
       data: data,
       method: method,
       header: {
