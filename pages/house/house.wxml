@@ -18,7 +18,7 @@
             <view class="house-name-container">
                 <view class="house_tag">
                     <text class="name">{{baseInfo.projectName || '暂无'}}</text>
-                    <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">数据缺失</t-tag>
+                    <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 16rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
                 </view>
 
                 <view class="action-icons">
@@ -52,8 +52,8 @@
             </view>
 
             <view class="info-item_price">
-                <view class="value">数据缺失</view>
-                <view class="label">户型</view>
+                <view class="value">{{baseInfo.projectBrand || '未知'}}</view>
+                <view class="label">项目品牌</view>
             </view>
 
             <view class="info-item_price">
@@ -74,20 +74,28 @@
                 <van-col span="14" offset="4" class="info-value">{{baseInfo.decorationStandard || '未知'}}</van-col>
             </van-row>
             <van-row>
-                <van-col span="6" class="info-label">小区</van-col>
-                <van-col span="14" offset="4" class="info-value">数据缺失</van-col>
+                <van-col span="6" class="info-label">开发商</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.developer || '未知'}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">区域</van-col>
                 <van-col span="14" offset="4" class="info-value">{{baseInfo.area || '未知'}}</van-col>
             </van-row>
             <van-row>
-                <van-col span="6" class="info-label">层高</van-col>
-                <van-col span="14" offset="4" class="info-value">数据缺失</van-col>
+                <van-col span="6" class="info-label">已售房数</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.soldNum}}</van-col>
             </van-row>
             <van-row>
-                <van-col span="6" class="info-label">层数</van-col>
-                <van-col span="14" offset="4" class="info-value">数据缺失</van-col>
+                <van-col span="6" class="info-label">可售房数</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.availableNum}}</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="6" class="info-label">项目简介</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.projectIntro}}</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="6" class="info-label">咨询电话</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.contactInfo}}</van-col>
             </van-row>
         </view>
 
@@ -119,6 +127,7 @@
             </van-col>
         </van-row>
     </view>
+    
     <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
 
 

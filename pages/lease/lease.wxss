@@ -496,13 +496,13 @@ page {
 }
 
 .personnel_right .name .margin-16 {
-    width: 52rpx;
+    width: 62rpx;
     height: 22rpx;
     border-radius: 7.44rpx;
     background: #95C5FF;
     color: #FFFFFF;
     font-size: 13rpx;
-    padding: 0 3rpx;
+    padding: 0 10rpx;
     margin-left: 20rpx;
     margin-bottom: 0rpx;
 }
@@ -565,8 +565,8 @@ page {
 }
 
 .margin-16 {
-    margin-right: 20rpx;
-    margin-bottom: 30rpx;
+    margin-right: 0rpx;
+    margin-bottom: 0rpx;
 }
 
 .card-theme {

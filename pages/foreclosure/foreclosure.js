@@ -19,16 +19,7 @@ Page({
         isCollect: true,
         // 拍卖类型
         auctionType: 0,
-        // 基础信息
-        base_details: [
-            { label: "起拍价", value: "startPrice" },
-            { label: "保证金", value: "earnestMoney" },
-            {label: '开始时间', value:'startTime'},
-            { label: "加价幅度", value: "priceIncrease" },
-            { label: "竞价周期", value: "biddingCycle" },
-            { label: "延时周期", value: "delayCycle" },
-        
-        ],
+
         JCdetails: {},
         // 热线
         hotLine: "",
@@ -127,7 +118,32 @@ Page({
         // 法拍房信息
         ForensicInfo: {},
         ForensicHouseInfo: {},
-        houseImages: []
+        houseImages: [],
+        // 房屋信息字段配置
+        proInfo: [
+            { label: '建成年份', value: 'buildYear' },
+            { label: '产权年限', value: 'propertyYears' },
+            { label: '房屋类型', value: 'type' },
+            { label: '户型', value: 'houseType' },
+            { label: '面积', value: 'area' },
+            { label: '装修情况', value: 'decorationStatus' },
+            { label: '物业收费', value: 'propertyCharges' },
+            { label: '层数', value: 'floors' },
+            { label: '层高', value: 'floorHeight' },
+            { label: '电梯', value: 'hasElevator' },
+            { label: '停车位', value: 'hasParking' },
+        ],
+        // 房源信息字段配置
+        proInfo_house: [
+            { label: '法院执行裁定书号', value: 'propertyCode' },
+            { label: '房屋产权证号', value: 'cardNum' },
+            { label: '产权所有人', value: 'personName' },
+            { label: '租赁情况', value: 'leaseStatus' },
+            { label: '是否腾空', value: 'isEmptied' },
+        ],
+        // 公告和须知，公告是第一张图片，须知是第二张
+        ahImages:[]
+
     },
     // 获取法拍房基本信息
     async getForensicInfo() {
@@ -139,7 +155,8 @@ Page({
             console.log(res);
             this.setData({
                 ForensicInfo: res.data.data,
-                houseImages: res.data.data.houseImages || []
+                houseImages: res.data.data?.houseImages || [],
+                ahImages: res.data.data?.ahImages || []
             })
         } catch (error) {
             console.log(error);
@@ -153,28 +170,13 @@ Page({
                 method: 'GET'
             })
             this.setData({
-                getForensicUnderInfo: res.data.data
+                ForensicHouseInfo: res.data.data
             })
         } catch (error) {
             console.log(error);
         }
     },
-    getAuctionType(auctionType){
-        const types = {
-            1:'一拍',
-            2:'二拍',
-            3:'变卖'
-        }
-        return types[auctionType] || '未知'
-    },
-    getAuctionColor(auctionType){
-        const types = {
-            1:'success',
-            2:'primary',
-            3:'danger'
-        }
-        return types[auctionType] || 'warning'
-    },
+
 
 
     //   tab

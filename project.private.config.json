@@ -4,6 +4,20 @@
     "miniprogram": {
       "list": [
         {
+          "name": "法拍房详情",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "house_id=1917201402831671298",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "法拍房详情",
+          "pathName": "pages/foreclosure/foreclosure",
+          "query": "house_id=1917201402831671298",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "商品房详情",
           "pathName": "pages/house/house",
           "query": "house_id=1",
@@ -32,22 +46,8 @@
           "scene": null
         },
         {
-          "name": "法拍房详情",
-          "pathName": "pages/foreclosure/foreclosure",
-          "query": "house_id=1",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
           "name": "二手房列表",
           "pathName": "pages/secondHouse/secondHouse",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "法拍房详情",
-          "pathName": "pages/foreclosure/foreclosure",
           "query": "",
           "launchMode": "default",
           "scene": null
