@@ -15,8 +15,9 @@
                 <view class="house_tag">
                     <text class="name">{{leaseInfo.houseName || '暂无'}}</text>
                     <!-- 产证核验标签 -->
-
-                    <t-tag class="margin-16" theme="warning" style="background-color: {{getSourceColor(leaseInfo.source)}};border: {{getSourceColor(leaseInfo.source)}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{getSource(leaseInfo.source)}}</t-tag>
+                    <text style="color: #666;">({{leaseInfo.paymentMethod || '支付方式未知'}})</text>
+                    <t-tag class="margin-16" theme="warning" style="background-color: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}};border: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{leaseInfo.source === 0? '个人房源' : leaseInfo.source === 1? '经纪房源' : leaseInfo.source === 2? '公司房源' : '未知房源'}}</t-tag>
+                    
                 </view>
 
                 <view class="action-icons">
@@ -29,7 +30,7 @@
 
             <view class="house-code">
                 <text class="code-label">房源核验统一编码：</text>
-                <text class="code-value">数据缺失</text>
+                <text class="code-value">{{leaseInfo.verificationCode || '暂无'}}</text>
             </view>
         </view>
 
@@ -62,12 +63,12 @@
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">门牌号</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">数据缺失</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">{{leaseInfo.num || '暂无'}}</t-col>
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">出租方式</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{getManner(leaseInfo.manner)}}
+                        {{leaseInfo.manner === 0? '整租': leaseInfo.manner === 1? '合租': '未知'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
@@ -83,21 +84,21 @@
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">装修标准</t-col>
+                    <t-col span="4" t-class="dark" class="base_label">装修情况</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        数据缺失
+                        {{leaseInfo.decorated || '未知'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">电费</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        数据缺失
+                        {{leaseInfo.electricity || '--'}}元
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">水费</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        数据缺失
+                        {{leaseInfo.water || '--'}}元
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
@@ -109,13 +110,13 @@
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">权利人</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        数据缺失
+                        {{leaseInfo.rightsHolder || '未知'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">物业费</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        数据缺失
+                        {{leaseInfo.strataFees || '--'}}元
                     </t-col>
                 </t-row>
             </view>
@@ -140,12 +141,13 @@
     <view class="peitao">
         <text class="peitao_tit">配套设施</text>
         <t-divider class="peitao_line" />
-        <view class="icon_box">
-            <view class="icon_item" wx:for="{{peitao}}" wx:key="{{item.index}}">
+        <view class="icon_box" wx:if="{{houserhfacility && houserhfacility.length>0}}">
+            <view class="icon_item" wx:for="{{houserhfacility}}" wx:key="index">
                 <image src="{{item.img}}" mode="" />
-                <text>{{item.val}}</text>
+                <text>{{item.name}}</text>
             </view>
         </view>
+        <view wx:else style="text-align: center;height: 100rpx; line-height: 100rpx; font-weight: 700; color: #666;">未获取到相关数据</view>
     </view>
 
     <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx">
@@ -200,21 +202,22 @@
             <view class="firm">
                 <view class="firm_tag1">
                     <image src="/images/tag_image/信用.svg" mode="" />
-                    <text>{{leaseInfo.agency.companyName || '未知'}}</text>
+                    <text>{{agency.companyName || '未知'}}</text>
                 </view>
                 <view class="beian_name">
-                    <text class="zhongjian">机构地址：{{leaseInfo.agency.companyAddress || '未知'}}</text>
+                    <text class="zhongjian">机构地址：{{agency.companyAddress || '未知'}}</text>
                     <view>
                         <text class="fangyuan">在售挂牌房源</text>
                         <text class="fy_num">数据缺失</text>
                         <text class="fangyuan">套</text>
                     </view>
                 </view>
-                <text class="zhongjian">备案编号：{{leaseInfo.agency.agencyNum || '未知'}}</text>
-                <text class="zhongjian">备案有效期：{{leaseInfo.agency.vaildDate || '未知'}}</text>
+                <text class="zhongjian">备案编号：{{agency.agencyNum || '未知'}}</text>
+                <text class="zhongjian">备案有效期：{{agency.vaildDate || '未知'}}</text>
+                <text class="zhongjian">许可证号：{{agency.housePermit || '未知'}}</text>
                 <view class="firm_tag2">
                     <image src="/images/tag_image/电话.svg" mode="" />
-                    <text>{{leaseInfo.agency.companyPhone || '未知'}}</text>
+                    <text>{{agency.companyPhone || '未知'}}</text>
                 </view>
             </view>
         </van-tab>
@@ -223,12 +226,20 @@
                 <view class="per_box">
                     <t-avatar class="avatar-example" image="{{headImg}}" />
                     <view class="personnel_right">
-                        <text class="personnel_gongsi">{{leaseInfo.agency.companyName || '未知'}}</text>
+                        <text class="personnel_gongsi">{{agency.companyName || '未知'}}</text>
                         <view class="name">
-                            <text>{{leaseInfo.broker.realName || '未知'}}</text>
+                            <text>{{broker.realName || '未知'}}</text>
                             <t-tag class="margin-16" variant="light">经纪人</t-tag>
                         </view>
-                        <text class="personnel_zhengshu">备案号：{{leaseInfo.broker.agencyNum || '未知'}}</text>
+                        <text class="personnel_zhengshu">备案编号：{{broker.agencyNum || '未知'}}</text>
+                        <text class="personnel_zhengshu">身份证号：{{broker.idCard || '未知'}}</text>
+                        <text class="personnel_zhengshu">联系电话：{{broker.agencyPhone || '未知'}}</text>
+                        <view class="broker_state">
+                        <text class="personnel_zhengshu">状态：</text>
+                        <t-tag class="margin-16" variant="light" theme="{{broker.status === 0?'success': broker.status === 1?'warning':broker.status === 2?'danger':'default'}}" size="small">{{broker.status === 0?'正常': broker.status === 1?'注销':broker.status === 2?'冻结':'未知'}}</t-tag>
+                        </view>
+                        
+                        
                     </view>
                 </view>
                 <view class="personnel_dianhua">

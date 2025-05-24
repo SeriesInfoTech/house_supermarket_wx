@@ -48,7 +48,7 @@
 
   <!-- 房源列表 -->
   <view class="house-list">
-    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/lease/lease">
+    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/lease/lease?house_id={{item.id}}">
       <view class="house-img">
         <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
         <view 
