@@ -61,7 +61,7 @@
       {
         "pagePath": "pages/contact/contact",
         "iconPath": "/images/tabs/us.png",
-        "text": "我们",
+        "text": "我的",
         "selectedIconPath": "/images/tabs/us-active.png"
       }
     ]
