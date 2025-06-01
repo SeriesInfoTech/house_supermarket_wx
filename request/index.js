@@ -18,7 +18,11 @@ export const request = (params) => {
 
 
   
+<<<<<<< Updated upstream
   const baseUrl = "http://47.115.216.167:18080";
+=======
+  const baseUrl = "47.115.216.167:18080";
+>>>>>>> Stashed changes
 // 温
 //   const baseUrl = "http://10.102.111.12:8000" 
 //   魏
