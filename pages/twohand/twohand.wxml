@@ -18,12 +18,12 @@
                     <t-tag class="margin-16" theme="warning" style="background-color: {{TwoHandInfo.source === 0? '#fcc629': TwoHandInfo.source === 1? '#F14455': TwoHandInfo.source === 2? '#43e677': '#DDDDDD'}};letter-spacing: 1.5rpx; height: 25rpx; font-size: 16rpx; text-align: center; line-height: 25rpx;">{{TwoHandInfo.source === 0? '个人房源': TwoHandInfo.source === 1? '经纪房源': TwoHandInfo.source === 2? '公司房源': '未知房源'}}</t-tag>
                 </view>
 
-                <view class="action-icons">
+                <!-- <view class="action-icons">
                     <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
                     <shoucang isCollect="{{isCollect}}"></shoucang>
-                </view>
+                </view> -->
             </view>
 
             <view class="house-code">
@@ -56,63 +56,42 @@
         <view class="detail-info">
 
             <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">均价</t-col>
+                <t-col span="6" t-class="dark" class="info-label">均价</t-col>
                 <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.price || "--"}}元/m²</t-col>
             </t-row>
             <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">朝向</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.towards || "暂无"}}</t-col>
+                <t-col span="6" t-class="dark" class="info-label">物业费</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.strataFees || "--"}}元/m²</t-col>
+            </t-row>
+
+
+            <t-row class="t-row">
+                <t-col span="6" t-class="dark" class="info-label">层高</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.floor || "--"}}</t-col>
             </t-row>
             <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">用途</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.purposes === 0? '住宅': TwoHandInfo.purposes === 1? '办公': TwoHandInfo.purposes === 2? '商业': '未知'}}</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">装修</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.decorated || '暂无'}}</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">层高</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.floor || "--"}}m</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">层数</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">
-                {{TwoHandInfo.totalFloor || '未知'}}
-                </t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">小区</t-col>
+                <t-col span="6" t-class="dark" class="info-label">小区</t-col>
                 <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.plot || '暂无'}}</t-col>
             </t-row>
             <!-- <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">套内面积</t-col>
+                <t-col span="6" t-class="dark" class="info-label">套内面积</t-col>
                 <t-col span="10" offset="2" t-class="light" class="info-value">数据缺失</t-col>
             </t-row> -->
+
+
             <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">建造日期</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.constructionTime || '暂无'}}</t-col>
+                <t-col span="6" t-class="dark" class="info-label">房屋类型</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.housingCategory || '暂无'}}</t-col>
             </t-row>
+
+
+
+
             <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">挂牌日期</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.time || '暂无'}}</t-col>
+                <t-col span="6" t-class="dark" class="info-label">产证核验</t-col>
+                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.propertyCertCheck || '暂无'}}</t-col>
             </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">建筑年代</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.constructionTime || '暂无'}}</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">建筑类别</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.buildingType || '暂无'}}</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">建筑性质</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.buildingNature || '暂无'}}</t-col>
-            </t-row>
-            <t-row class="t-row">
-                <t-col span="4" t-class="dark" class="info-label">建筑结构</t-col>
-                <t-col span="10" offset="2" t-class="light" class="info-value">{{TwoHandInfo.buildingStructure || '暂无'}}</t-col>
-            </t-row>
+
         </view>
 
         <!-- 地址信息 -->
@@ -129,99 +108,216 @@
     <view class="guapai_xinx">
         <text>挂牌信息</text>
         <t-divider />
-        
+
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">装修程度</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">装修程度</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.decorated || "暂无"}}</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">房屋结构</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">房屋结构</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.structure || "暂无"}}</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">挂牌价</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">挂牌价</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.price || '--'}}万</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">挂牌日期</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">挂牌日期</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.time || '未知'}}</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">房屋朝向</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">房屋朝向</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.towards || '未知'}}</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">户型</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">户型</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.type || '未知'}}</t-col>
         </t-row>
         <t-row>
-            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">面积</t-col>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">面积</t-col>
             <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.totalArea || '--'}}m²</t-col>
         </t-row>
 
-        
+
     </view>
-    <!-- 公司信息 -->
-    <view class="firm">
-        <view class="firm_tag1">
-            <image src="/images/tag_image/信用.svg" mode="" />
-            <text>{{TwoHandInfo.agency.companyName || "暂无" }}</text>
-        </view>
-        <text class="zhongjian">备案编号：{{TwoHandInfo.agency.agencyNum || "暂无"}}</text>
-        <text class="zhongjian">房源许可证：{{TwoHandInfo.agency.housePermit || "暂无"}}</text>
-        <text class="zhongjian">备案有效期：{{TwoHandInfo.agency.vaildDate || "暂无"}}</text>
-        <text class="zhongjian">地址：{{TwoHandInfo.agency.companyAddress || "暂无"}}</text>
-        <view class="firm_tag2">
-            <image src="/images/tag_image/电话.svg" mode="" />
-            <text>{{TwoHandInfo.agency.companyPhone || "暂无"}}</text>
-        </view>
+    
+    <!-- 基本信息 -->
+    <view class="guapai_xinx">
+        <text>基础信息</text>
+        <t-divider />
+
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">小区名称</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.dplot || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">所在区域</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.address || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">建筑年代</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.constructionTime || '未知'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">建筑类别</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.buildingType || '未知'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">总层数</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.totalFloor || '未知'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">主体建筑性质</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.buildingNature || '未知'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">主体建筑结构</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.buildingStructure || '未知'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">小学</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.school || '暂无'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">中学</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.middleSchool || '-暂无'}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">土地使用年限</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.landUsYears || '--'}}年</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">用途</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.purposes===0? '住宅': TwoHandInfo.purposes===1? '办公': TwoHandInfo.purposes===2? '商业':'暂无'}}</t-col>
+        </t-row>
+
     </view>
 
-    <!-- 人员信息 -->
-    <view class="personnel">
-        <view class="per_box">
-            <t-avatar class="avatar-example" image="{{headImg}}" />
-            <view class="personnel_right">
-                <text class="personnel_gongsi">{{TwoHandInfo.agency.companyName || "暂无" }}</text>
-                <view class="name">
-                    <text>{{TwoHandInfo.broker.realName || "暂无"}}</text>
-                    <t-tag class="margin-16" variant="light" style="letter-spacing: 1rpx;">经济人</t-tag>
-                </view>
-                <text class="personnel_zhengshu">备案证号：{{TwoHandInfo.broker.agencyNum || "暂无" }}</text>
-                <text class="personnel_zhengshu">身份证号：{{TwoHandInfo.broker.idCard || "暂无" }}</text>
-                <text class="personnel_zhengshu">联系电话：{{TwoHandInfo.broker.agencyPhone || "暂无" }}</text>
-                <view class="broker_status">
-                        <text class="personnel_zhengshu">状态：</text>
-                        <t-tag class="margin-16" variant="light" theme="{{TwoHandInfo.broker.status === 0?'success': TwoHandInfo.broker.status === 1?'warning':TwoHandInfo.broker.status === 2?'danger':'default'}}" size="small">{{TwoHandInfo.broker.status === 0?'正常': TwoHandInfo.broker.status === 1?'注销':TwoHandInfo.broker.status === 2?'冻结':'未知'}}</t-tag>
-                        </view>
+    <block wx:if="{{TwoHandInfo.source === 1}}">
+
+        <!-- 公司信息 -->
+        <view class="firm">
+            <view class="firm_tag1">
+                <image src="/images/tag_image/信用.svg" mode="" />
+                <text>{{TwoHandInfo.agency.companyName || "暂无" }}</text>
+            </view>
+            <text class="zhongjian">备案编号：{{TwoHandInfo.agency.agencyNum || "暂无"}}</text>
+            <text class="zhongjian">房源许可证：{{TwoHandInfo.agency.housePermit || "暂无"}}</text>
+            <text class="zhongjian">备案有效期：{{TwoHandInfo.agency.vaildDate || "暂无"}}</text>
+            <text class="zhongjian">地址：{{TwoHandInfo.agency.companyAddress || "暂无"}}</text>
+            <view class="firm_tag2">
+                <image src="/images/tag_image/电话.svg" mode="" />
+                <text>{{TwoHandInfo.agency.companyPhone || "暂无"}}</text>
             </view>
         </view>
-        <view class="personnel_dianhua">
-            <image src="/images/tag_image/电话2.svg" mode="" />
+        <!-- 人员信息 -->
+        <view class="personnel">
+            <view class="per_box">
+                <t-avatar class="avatar-example" image="{{headImg}}" />
+                <view class="personnel_right">
+                    <text class="personnel_gongsi">{{TwoHandInfo.agency.companyName || "暂无" }}</text>
+                    <view class="name">
+                        <text>{{TwoHandInfo.broker.realName || "暂无"}}</text>
+                        <t-tag class="margin-16" variant="light" style="letter-spacing: 1rpx;">经济人</t-tag>
+                    </view>
+                    <text class="personnel_zhengshu">备案证号：{{TwoHandInfo.broker.agencyNum || "暂无" }}</text>
+                    <text class="personnel_zhengshu">身份证号：{{TwoHandInfo.broker.idCard || "暂无" }}</text>
+                    <text class="personnel_zhengshu">联系电话：{{TwoHandInfo.broker.agencyPhone || "暂无" }}</text>
+                    <view class="broker_status">
+                        <text class="personnel_zhengshu">状态：</text>
+                        <t-tag class="margin-16" variant="light" theme="{{TwoHandInfo.broker.status === 0?'success': TwoHandInfo.broker.status === 1?'warning':TwoHandInfo.broker.status === 2?'danger':'default'}}" size="small">{{TwoHandInfo.broker.status === 0?'正常': TwoHandInfo.broker.status === 1?'注销':TwoHandInfo.broker.status === 2?'冻结':'未知'}}</t-tag>
+                    </view>
+                </view>
+            </view>
+            <view class="personnel_dianhua">
+                <image src="/images/tag_image/电话2.svg" mode="" />
+            </view>
         </view>
+    </block>
+
+
+    <!-- 个人房源信息 -->
+    <view class="guapai_xinx" wx:if="{{TwoHandInfo.source === 0}}">
+        <text>个人房源信息</text>
+        <t-divider />
+
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">房主姓名</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.name || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">联系电话</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.phone || "暂无"}}</t-col>
+        </t-row>
     </view>
+    <!-- 公司房源信息 -->
+    <view class="guapai_xinx" wx:if="{{TwoHandInfo.source === 2}}">
+        <text>公司房源信息</text>
+        <t-divider />
+
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">负责人姓名</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.name || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">联系电话</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.phone || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">公司编号</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.companyNumber || "暂无"}}</t-col>
+        </t-row>
+        <t-row>
+            <t-col span="6" t-class="dark" class="info-label" style="color: #888888;">公司地址</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{TwoHandInfo.companyAddress || "暂无"}}</t-col>
+        </t-row>
+    </view>
+
     <!-- 户型图 -->
     <view class="huxingtu">
         <text>户型图</text>
         <t-divider />
-        <view class="huxingtu_img">
-            <image src="{{houseTypeImages[0]}}" mode="" bind:tap="onClick" />
-            <text>{{TwoHandInfo.type || '户型暂无'}}{{TwoHandInfo.totalArea || '--'}}㎡</text>
+        <view class="house_type">
+                <text>{{roomtype || '户型暂无'}}</text>
+                <text>{{houseTypeInfo.houseArea || '面积暂无'}}</text>
+                <text>{{houseTypeInfo.towards || '朝向暂无'}}</text>
+            </view>
+            <view class="huxingtu_img">
+            <t-swiper 
+                current="{{current}}" 
+                autoplay="{{autoplay}}" 
+                duration="{{duration}}" 
+                interval="{{interval}}"
+                list="{{houseTypeImages}}"
+                bindchange="onChange"
+                bind:tap="onClick"
+                style="width: 100%; height: 100%;"
+                wx:if="{{houseTypeImages && houseTypeImages.length>0}}"
+            >
+                <image 
+                    slot="swiper-item" 
+                    src="{{item}}" 
+                    mode="" 
+                    style="width: 100%; height: 100%;"
+                />
+            </t-swiper>
+            <van-empty image="search" description="暂无户型图" wx:else/>
+            
+            
         </view>
+        
     </view>
-
-    
-<t-image-viewer
- 
-  deleteBtn="{{deleteBtn}}"
-  closeBtn="{{closeBtn}}"
-  showIndex="{{showIndex}}"
-  visible="{{visible}}"
-  images="{{houseTypeImages}}"
-  bind:change="onChange"
-  bind:delete="onDelete"
-  bind:close="onClose"
-></t-image-viewer>
+    <t-image-viewer 
+        deleteBtn="{{deleteBtn}}" 
+        closeBtn="{{closeBtn}}" 
+        showIndex="{{showIndex}}" 
+        visible="{{visible}}" 
+        images="{{houseTypeImages}}" 
+        index="{{currentPreviewIndex || 0}}"
+        bind:change="onChange" 
+        bind:delete="onDelete" 
+        bind:close="onClose"
+    ></t-image-viewer>
 
     <!-- 底部二维码 -->
     <view class="back_color">

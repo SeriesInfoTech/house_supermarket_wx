@@ -24,20 +24,22 @@ Page({
             { label: '建筑面积：', value: 'area' },
             { label: '房屋性质：', value: 'nature' },
             { label: '房屋类型：', value: 'type' },
-            { label: '房屋结构：', value: 'structure' },
-            { label: '建筑性质：', value: 'buildingNature' },
-            { label: '建筑结构：', value: 'buildingStructure' },
-            { label: '地上层数：', value: 'groundNum' },
-            { label: '地下层数：', value: 'undergroundNum' },
-            { label: '用地面积：', value: 'landArea' },
-            { label: '建设款：', value: 'constructionFund' },
-            { label: '报建时间', value: 'baojianTime' },
-            { label: '开工时间：', value: 'workTime' },
+            { label: '装修情况：', value: 'decoration' },
+            { label: '容积率：', value: 'areaRate' },
+            { label: '绿地率：', value: 'greenRate' },
+            { label: '占地面积：', value: 'floorArea' },
+            { label: '总建面积：', value: 'totalArea' },
+            { label: '总户数：', value: 'totalHouse' },
+            { label: '机动车数：', value: 'totalCar' },
+            { label: '物业费：', value: 'propertyFee' },
+            { label: '物业公司：', value: 'propertyCompany' },
+            { label: '项目公司：', value: 'projectCompany' },
             { label: '竣工时间：', value: 'completedTime' },
-            { label: '建筑工程：', value: 'project' },
-            { label: '规划许可证：', value: 'planningLicense' },
-            { label: '施工许可证：', value: 'constructionLicense' },
-            { label: '用地许可证：', value: 'landLicense' },
+            { label: '交付时间：', value: 'deliveryTime' },
+            { label: '小学：', value: 'school' },
+            { label: '中学：', value: 'middleSchool' },
+            { label: '周边配套：', value: 'srInfo' },
+            { label: '楼盘简介：', value: 'introduction' }
         ],
         FloorInfo: {},
         showNoDataHint: false,
@@ -75,10 +77,11 @@ Page({
         companyInfo: {},
         brokerInfo: {},
         xiaoshou: [
-            { label: '经纪机构：', value: 'companyName' },
+            { label: '机构全名：', value: 'companyName' },
             { label: '房源许可证：', value: 'housePermit' },
+            { label: '备案编号：', value: 'agencyNum' },
             { label: '联系方式：', value: 'companyPhone' },
-            { label: '地址：', value: 'companyAddress' },
+            { label: '机构地址：', value: 'companyAddress' },
             { label: '备案有效期', value: 'vaildDate' }
         ],
         renyuan: [
@@ -88,6 +91,24 @@ Page({
             { label: '备案号', value: 'agencyNum' },
             { label: '状态', value: 'status' },
         ],
+        // 项目信息--开始
+        proInfo_box: {},
+        proInfo: [
+            { label: '项目名称：', value: 'projectName' },
+            { label: '获批日期：', value: 'approvalDate' },
+            { label: '开发商：', value: 'developer' },
+            { label: '发证机关：', value: 'issuingAuthority' },
+            { label: '销售对象：', value: 'salesAudience' },
+            { label: '宗地代码：', value: 'landCode' },
+            { label: '房产证号：', value: 'propertyCertificate' },
+            { label: '土地让出合同：', value: 'landContractNo' },
+            { label: '开发企业资质证书：', value: 'qualificationNum' },
+            { label: '批准预售栋数：', value: 'buildingCount' },
+            { label: '建筑面积：', value: 'buildingArea' },
+            { label: '备案均价：', value: 'avgPrice' },
+            { label: '备注：', value: 'recordFiling' }
+        ],
+        // 项目信息--结束
 
         // 证书信息相关数据
         // 土地合同信息
@@ -146,10 +167,11 @@ Page({
         constructionPermitDisplayList: [],
         showConster: false,
 
-        // 户型图相关
+        // 户型图相关数据
         huxingTabs: [
-            { label: "全部", name: "all", roomNum: 0 },
-            { label: "0室", name: "0", roomNum: 1 },
+            { label: "全部", name: "all", roomNum: null },
+            { label: "0室", name: "0", roomNum: 0 },
+            { label: "1室", name: "1", roomNum: 1 },
             { label: "2室", name: "2", roomNum: 2 },
             { label: "3室", name: "3", roomNum: 3 },
             { label: "4室", name: "4", roomNum: 4 }
@@ -157,6 +179,11 @@ Page({
         activeType: "all",
         roomList_box: [],
         proCurrentIndex: 0,
+        roomListFull: [],          // 完整户型信息列表
+    currentHouseType: "",      // 当前户型（如"3室1厅"）
+    currentHouseArea: "",      // 当前面积
+    currentHouseTowards: "",    // 当前朝向
+        
         // 展示
         hx_current: 0,
         hx_autoplay: false,
@@ -612,7 +639,21 @@ Page({
             console.log(error);
         }
     },
+    // ====================项目信息相关方法======================
+    async getProInfo() {
+        try {
+            const res = await request({
+                url: `/res/poaponsaledetail/getByProjectId/${this.house_id}`,
+                method: "GET"
+            })
+            this.setData({
+                proInfo_box: res.data.data
+            })
 
+        } catch (error) {
+            console.log(error);
+        }
+    },
     // ==================== 证书信息相关方法 ====================
     // 切换土地合同证书
     handleCerInfoChange(e) {
@@ -788,23 +829,38 @@ Page({
     /**
      * 获取户型图信息
      */
-    async getHouseTypeInfo(roomNum = 0) {
+    async getHouseTypeInfo(roomNum = null) {
         try {
+            const data = { plotId: this.house_id};
+            if (roomNum !== null) data.roomNum = roomNum;
+    
             const res = await request({
-                url: '/res/poaponsale/getTypes',
+                url: '/res/areaplottype/getTypesByPlotId',
                 method: 'GET',
-                data: {
-                    projectId: this.house_id,
-                    roomNum: roomNum
+                data: data
+            });
+    
+            const roomList = res.data.data || [];
+            const processedList = roomList.map(item => ({
+                imageUrl: item.urls[0]?.url,  // 图片 URL
+                roomType: `${item.roomNum || '-'}室${item.hallNum || '-'}厅${item.kitchenNum || '-'}厨${item.bathroomNum || '-'}卫`,  
+                area: item.houseArea,         
+                towards: item.towards         
+            }));
+    
+            this.setData({
+                roomList_box: processedList.map(item => item.imageUrl),
+                roomListFull: processedList
+            }, () => {
+                // 首次加载后，默认显示第一条数据
+                if (processedList.length > 0) {
+                    this.setData({
+                        currentHouseType: processedList[0].roomType,
+                        currentHouseArea: processedList[0].area,
+                        currentHouseTowards: processedList[0].towards
+                    });
                 }
             });
-            this.setData({
-                roomList_box: res.data.data[0] || [],
-                proCurrentIndex: 0,
-                h_index: 0
-            });
-            // 计算缩略图容器的总宽度
-            this.calculateThumbnailWidth();
         } catch (error) {
             console.log(error);
         }
@@ -815,20 +871,32 @@ Page({
      */
     handleTabClick(e) {
         const { name, roomnum } = e.currentTarget.dataset;
+        const roomNumMap = {
+            'all': null,  // 显示全部
+            '0': 0,
+            '1': 1,
+            '2': 2,
+            '3': 3,
+            '4': 4
+        };
         this.setData({
             activeType: name
         });
-        this.getHouseTypeInfo(roomnum);
+        this.getHouseTypeInfo(roomNumMap[name]);
     },
     hx_onChange(e) {
-        const {
-            detail: { current, source },
-        } = e;
-        this.setData({
-            h_index: current
-        })
-
-        console.log(current, source);
+        const { current } = e.detail;
+        const { roomListFull } = this.data;
+    
+        if (roomListFull && roomListFull[current]) {
+            const currentHouse = roomListFull[current];
+            this.setData({
+                h_index: current,
+                currentHouseType: currentHouse.roomType || "暂无",
+                currentHouseArea: currentHouse.area || "暂无",
+                currentHouseTowards: currentHouse.towards || "暂无"
+            });
+        }
     },
 
     h_onClick() {
@@ -1116,6 +1184,7 @@ Page({
         this.getCertificateInfo();
         this.getHouseTypeInfo();
         this.getScreedInfo();
+        this.getProInfo();
     },
 
     /**

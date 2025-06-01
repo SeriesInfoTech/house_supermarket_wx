@@ -3,7 +3,8 @@
       "shoucang": "/components/shoucang/shoucang",
       "t-toast": "tdesign-miniprogram/toast/toast",
       "van-tab": "@vant/weapp/tab/index",
-        "van-tabs": "@vant/weapp/tabs/index"
+        "van-tabs": "@vant/weapp/tabs/index",
+        "van-empty": "@vant/weapp/empty/index"
   },
   "navigationBarTitleText": "法拍房",
   "navigationBarTextStyle": "white",

@@ -9,14 +9,9 @@ Page({
      * 页面的初始数据
      */
     data: {
-
+    
         currentIndex: 0,
-        tabs: [
-            { name: "户型图", span: 4 },
-            { name: "成交历史", span: 5 },
-            { name: "经纪公司信息", span: 7 },
-            { name: "经纪人信息", span: 6 },
-        ],
+       
 
         // 配套设施
         peitao: [
@@ -68,7 +63,28 @@ Page({
         showIndex: false,
         closeBtn: false,
         deleteBtn: false,
-        leaseTypeImages: [],
+        // 户型信息
+        houseTypeInfo: {},
+        houseTypeImages: [],
+        roomtype: '',
+        
+        // 挂牌信息
+        guapaiData:[
+            {  label: '房屋类型', value:'buildingType' },
+            {  label: '房屋朝向', value:'towards' },
+            {  label: '装修程度', value:'decorated' },
+            {  label: '房屋性质', value:'purposes' },  //
+            {  label: '主体建筑性质', value:'buildingNature' },
+            {  label: '主体建筑结构', value:'buildingStructure' },
+            {  label: '户型', value:'type' },
+            {  label: '房屋结构', value:'structure' },
+            {  label: '面积', value:'totalArea' }, //
+            {  label: '物业费用', value:'strataFees' }, //
+            {  label: '电费', value:'electricity' }, //
+            {  label: '水费', value:'water' }, //
+            {  label: '权利人', value:'rightsHolder' },
+            
+        ]
     },
 
     //   设施图片
@@ -86,7 +102,6 @@ Page({
                 agency: res.data.data?.agency,
                 broker: res.data.data?.broker,
                 leaseimages: res.data.data?.previewImg || [],
-                leaseTypeImages: res.data.data?.typeImg || [],
                 headImg: res.data.data.broker?.photoUrl,
                 houserhfacility: res.data.data?.facilityImg || []
             })
@@ -94,7 +109,7 @@ Page({
             console.log(error);
         }
     },
-    
+   
 
     getManner(manner) {
         const type = {
@@ -103,18 +118,57 @@ Page({
         }
         return type[manner] || '未知'
     },
+
+    // 获取户型图
+    async getImage() {
+        try {
+            const res = await request({
+                url: `/res/areaplottype/getTypeByRentHouseId/${this.house_id}`,
+                method: 'GET'
+            })
+            console.log('户型图接口返回数据:', res.data);
+
+            const dataList = res.data.data;
+            // 处理图片URL，确保包含完整路径
+            const imageList = dataList.urls?.map(item =>
+                item.url.startsWith('http') ?
+                    item.url :
+                    `http://47.115.216.167:18080${item.url}`
+            );
+
+            console.log('处理后的图片URL列表:', imageList);
+
+            const roomtype = `${dataList.roomNum || '-'}室${dataList.hallNum || '-'}厅${dataList.kitchenNum || '-'}厨${dataList.bathroomNum || '-'}卫`;
+            this.setData({
+                houseTypeImages: imageList || [],
+                houseTypeInfo: dataList,
+                roomtype
+            }, () => {
+                console.log('户型图数据设置完成:', this.data.houseTypeImages);
+            });
+        } catch (error) {
+            console.error('获取户型图失败:', error);
+        }
+    },
+
+
     // 图片预览
     onClick() {
-        this.setData({
-
-            showIndex: true,
-            visible: true,
-        });
+        if (this.data.houseTypeImages.length > 0) {
+            this.setData({
+                showIndex: true,
+                visible: true,
+                currentPreviewIndex: this.data.current
+            });
+        }
     },
     onChange(e) {
         const { index } = e.detail;
-
-        console.log('change', index);
+        this.setData({
+            current: index,
+            currentPreviewIndex: index
+        });
+        console.log('轮播图切换:', index);
     },
 
     onDelete(e) {
@@ -157,6 +211,7 @@ Page({
     onLoad(options) {
         this.house_id = options.house_id || ""
         this.getLeaseInfo()
+        this.getImage()
         
     },
 

@@ -21,22 +21,26 @@
                     <t-tag class="margin-16" variant="light" theme="{{ForensicInfo.auctionStatus === 1? 'succcess': ForensicInfo.auctionStatus === 2? 'primary': ForensicInfo.auctionStatus === 3? 'danger': ForensicInfo.auctionStatus === 4? 'warning': 'info'}}" style=" margin-left: 30rpx;margin-top: -8rpx;" size="small">{{ForensicInfo.auctionStatus === 1? '未开始': ForensicInfo.auctionStatus === 2? '进行中': ForensicInfo.auctionStatus === 3? '已结束': ForensicInfo.auctionStatus === 4? '已中止': '竞拍状态未知'}}</t-tag>
                 </view>
 
-                <view class="action-icons">
+                <!-- <view class="action-icons">
                     <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
                     <shoucang isCollect="{{isCollect}}" bind:tap="shoucang"></shoucang>
-                </view>
+                </view> -->
             </view>
             <!--  -->
             <view class="house-code">
                 <text class="code-label">房源核验统一编码：</text>
-                <text class="code-value">数据缺失</text>
+                <text class="code-value">{{ForensicHouseInfo.verificationNum || '暂无'}}</text>
             </view>
         </view>
         <!-- 基础信息 -->
         <view class="base_details">
             <view class="base_left">
+                <t-row class="t-row">
+                    <t-col span="8" t-class="dark" class="base_label">案件编号</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.caseNum || '暂无'}}</t-col>
+                </t-row>
                 <t-row class="t-row">
                     <t-col span="8" t-class="dark" class="base_label">起拍价</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.startPrice || '--'}}元</t-col>
@@ -45,10 +49,7 @@
                     <t-col span="8" t-class="dark" class="base_label">保证金</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.earnestMoney || '--'}}元</t-col>
                 </t-row>
-                <t-row class="t-row">
-                    <t-col span="8" t-class="dark" class="base_label">开始时间</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.startTime || '未知'}}</t-col>
-                </t-row>
+                
                 <t-row class="t-row">
                     <t-col span="8" t-class="dark" class="base_label">加价幅度</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.priceIncrease || '未知'}}</t-col>
@@ -60,6 +61,14 @@
                 <t-row class="t-row">
                     <t-col span="8" t-class="dark" class="base_label">延时周期</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">{{ForensicInfo.delayCycle || '未知'}}</t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="7" t-class="dark" class="base_label">开始时间</t-col>
+                    <t-col span="16" offset="1" t-class="light" class="base_value">{{ForensicInfo.startTime || '未知'}}</t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="7" t-class="dark" class="base_label">结束时间</t-col>
+                    <t-col span="16" offset="1" t-class="light" class="base_value">{{ForensicInfo.endTime || '未知'}}</t-col>
                 </t-row>
             </view>
 
@@ -110,8 +119,8 @@
         <view class="loupan_details">
             <text class="loupan_tit">房屋信息</text>
             <van-row wx:for="{{proInfo}}" wx:key="label">
-                <van-col span="6" class="info-label">{{item.label}}</van-col>
-                <van-col span="14" offset="4" class="info-value">
+                <van-col span="9" class="info-label">{{item.label}}</van-col>
+                <van-col span="11" offset="4" class="info-value">
                     <block wx:if="{{item.label === '面积'}}">
                         {{ForensicHouseInfo[item.value] || '--'}}m²
                     </block>
@@ -245,17 +254,20 @@
         </view> -->
             <view class="gonggao">
                 <!-- <image src="{{noticeUrl}}" mode="widthFix" /> -->
-                <text>{{ForensicInfo.introduction}}</text>
+                <text wx:if="{{ForensicInfo.introduction && ForensicInfo.introduction.length>0}}">{{ForensicInfo.introduction}}</text>
+                <van-empty image="search" description="拍品介绍暂无" wx:else/>
             </view>
         </van-tab>
         <van-tab title="竞拍公告" name="b">
             <view class="gonggao">
-                <image src="{{ahImages[0]}}" mode="widthFix" />
+                <image src="{{ahImages[0]}}" mode="widthFix" wx:if="{{ahImages[0] && ahImages[0].length>0}}"/>
+                <van-empty image="search" description="竞拍公告暂无" wx:else/>
             </view>
         </van-tab>
         <van-tab title="竞拍须知" name="c">
             <view class="gonggao">
-                <image src="{{ahImages[1]}}" mode="widthFix" />
+                <image src="{{ahImages[1]}}" mode="widthFix" wx:if="{{ahImages[1] && ahImages[1].length>0}}"/>
+                <van-empty image="search" description="竞拍须知暂无" wx:else/>
             </view>
         </van-tab>
         <van-tab title="费用说明" name="d">
@@ -265,6 +277,27 @@
                     <t-col span="17" offset="2" t-class="light" class="info-value">{{ForensicInfo[item.value] || "暂无"}}</t-col>
                 </t-row>
             </view>
+        </van-tab>
+        <van-tab title="户型图" name="e">
+            <view class="huxingtu">
+                <text>户型图</text>
+                <t-divider />
+                <view class="house_type">
+                    <text>{{roomtype || '户型暂无'}}</text>
+                    <text>{{houseTypeInfo.houseArea || '面积暂无'}}</text>
+                    <text>{{houseTypeInfo.towards || '朝向暂无'}}</text>
+                </view>
+                <view class="huxingtu_img">
+                    <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{houseTypeImages}}" bindchange="onChange" bind:tap="onClick" style="width: 100%; height: 100%;" wx:if="{{houseTypeImages && houseTypeImages.length>0}}">
+                        <image slot="swiper-item" src="{{item}}" mode="" style="width: 100%; height: 100%;" />
+                    </t-swiper>
+                    <van-empty image="search" description="暂无户型图" wx:else />
+
+
+                </view>
+
+            </view>
+            <t-image-viewer deleteBtn="{{deleteBtn}}" closeBtn="{{closeBtn}}" showIndex="{{showIndex}}" visible="{{visible}}" images="{{houseTypeImages}}" index="{{currentPreviewIndex || 0}}" bind:change="onChange" bind:delete="onDelete" bind:close="onClose"></t-image-viewer>
         </van-tab>
     </van-tabs>
 

@@ -17,58 +17,94 @@ Page({
         interval: 5000,
         paginationPosition: 'bottom-right',
         navigation: { type: 'fraction' },
-        
-        
-    
+
+
+
         // 存储二手房信息
         TwoHandInfo: {},
-        TwoHandImage:[],
+        TwoHandImage: [],
         headImg: '',
         // 图片预览
         visible: false,
         showIndex: false,
         closeBtn: false,
         deleteBtn: false,
-        houseTypeImages: [
-            'https://tdesign.gtimg.com/mobile/demos/swiper1.png',
-                'https://tdesign.gtimg.com/mobile/demos/swiper2.png',
-        ],
+        // 户型信息
+        houseTypeInfo: {},
+        houseTypeImages: [],
+        roomtype: ''
     },
     // 获取二手房信息
-    async getTwoInfo(){
+    async getTwoInfo() {
         try {
             const res = await request({
                 url: `/res/houseshinfo/getPersonalById/${this.house_id}`,
                 method: 'GET'
             })
-            
-            
+
+
             console.log(res.data.data.typeImg);
             this.setData({
                 TwoHandInfo: res.data.data,
                 TwoHandImage: res.data.data?.previewImg || [],
                 headImg: res.data.data.broker?.photoUrl,
-                houseTypeImages: res.data.data?.typeImg || []
+
             })
-            
+
         } catch (error) {
             console.log(error);
         }
     },
-    
-    
+    // 获取户型图
+    async getImage() {
+        try {
+            const res = await request({
+                url: `/res/areaplottype/getTypeBySecondHouseId/${this.house_id}`,
+                method: 'GET'
+            })
+            console.log('户型图接口返回数据:', res.data);
+
+            const dataList = res.data.data;
+            // 处理图片URL，确保包含完整路径
+            const imageList = dataList.urls?.map(item =>
+                item.url.startsWith('http') ?
+                    item.url :
+                    `http://47.115.216.167:18080${item.url}`
+            );
+
+            console.log('处理后的图片URL列表:', imageList);
+
+            const roomtype = `${dataList.roomNum || '-'}室${dataList.hallNum || '-'}厅${dataList.kitchenNum || '-'}厨${dataList.bathroomNum || '-'}卫`;
+            this.setData({
+                houseTypeImages: imageList || [],
+                houseTypeInfo: dataList,
+                roomtype
+            }, () => {
+                console.log('户型图数据设置完成:', this.data.houseTypeImages);
+            });
+        } catch (error) {
+            console.error('获取户型图失败:', error);
+        }
+    },
+
+
     // 图片预览
     onClick() {
-        this.setData({
-        
-            showIndex: true,
-            visible: true,
-        });
+        if (this.data.houseTypeImages.length > 0) {
+            this.setData({
+                showIndex: true,
+                visible: true,
+                currentPreviewIndex: this.data.current
+            });
+        }
     },
     onChange(e) {
         const { index } = e.detail;
-
-        console.log('change', index);
+        this.setData({
+            current: index,
+            currentPreviewIndex: index
+        });
+        console.log('轮播图切换:', index);
     },
 
     onDelete(e) {
@@ -88,7 +124,7 @@ Page({
             visible: false,
         });
     },
-    
+
     // 分享
     showText() {
         Toast({
@@ -103,6 +139,7 @@ Page({
     onLoad(options) {
         this.house_id = options.house_id || ""
         this.getTwoInfo()
+        this.getImage()
     },
 
     /**

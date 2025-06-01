@@ -21,13 +21,13 @@
                     <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 16rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
                 </view>
 
-                <view class="action-icons">
+                <!-- <view class="action-icons">
                     <view class="icon-placeholder" bindtap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
 
                     <shoucang isCollect="{{isCollect}}"></shoucang>
-                </view>
+                </view> -->
             </view>
 
             <view class="house-code">
@@ -66,6 +66,10 @@
         <!-- 详细信息 -->
         <view class="detail-info">
             <van-row>
+                <van-col span="6" class="info-label">总价区间</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.minMoney || '--'}}-{{baseInfo.maxMoney}}万元</van-col>
+            </van-row>
+            <van-row>
                 <van-col span="6" class="info-label">类型</van-col>
                 <van-col span="14" offset="4" class="info-value">{{baseInfo.buildingType || '未知'}}</van-col>
             </van-row>
@@ -94,8 +98,16 @@
                 <van-col span="14" offset="4" class="info-value">{{baseInfo.projectIntro}}</van-col>
             </van-row>
             <van-row>
+                <van-col span="6" class="info-label">区县ID</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.districtId}}</van-col>
+            </van-row>
+            <van-row>
                 <van-col span="6" class="info-label">咨询电话</van-col>
                 <van-col span="14" offset="4" class="info-value">{{baseInfo.contactInfo}}</van-col>
+            </van-row>
+            <van-row>
+                <van-col span="6" class="info-label">标签</van-col>
+                <van-col span="14" offset="4" class="info-value">{{baseInfo.label || '暂无'}}</van-col>
             </van-row>
         </view>
 
@@ -127,7 +139,7 @@
             </van-col>
         </van-row>
     </view>
-    
+
     <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
 
 
@@ -219,14 +231,37 @@
 
 
         </van-tab>
+        <van-tab title="项目信息">
+            <view class="loupan_details">
+                <text class="loupan_tit">基本信息</text>
+                <van-row wx:for="{{proInfo}}" wx:key="label">
+                    <van-col span="9" class="info-label">{{item.label}}</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        <block wx:if="{{item.label === '销售对象：'}}">
+                            {{proInfo_box[item.value]===1? '个人': proInfo_box[item.value]===2? '企业': '未知'}}
+                        </block>
+                        <block wx:elif="{{item.label === '建筑面积：'}}">
+                            {{proInfo_box[item.value] || '--'}}㎡
+                        </block>
+                        <block wx:elif="{{item.label === '备案均价：'}}">
+                            {{proInfo_box[item.value] || '--'}}元/㎡
+                        </block>
+                        
+                        <block wx:else>
+                            {{proInfo_box[item.value] || '暂无'}}
+                        </block>
+                    </van-col>
+                </van-row>
+            </view>
+        </van-tab>
         <van-tab title="销售信息">
             <view class="gongsi">
                 <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
                     销售企业信息
                 </van-divider>
                 <van-row wx:for="{{xiaoshou}}" wx:key="label">
-                    <van-col span="8" class="info-label">{{item.label}}</van-col>
-                    <van-col span="8" offset="2" class="info-value">{{companyInfo[item.value] || "暂无"}}</van-col>
+                    <van-col span="9" class="info-label">{{item.label}}</van-col>
+                    <van-col span="14" offset="1" class="info-value">{{companyInfo[item.value] || "暂无"}}</van-col>
                 </van-row>
 
                 <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
@@ -235,8 +270,8 @@
                 <view class="gongsi_people">
                     <view class="people_row">
                         <van-row wx:for="{{renyuan}}" wx:key="label">
-                            <van-col span="8" class="info-label">{{item.label}}</van-col>
-                            <van-col span="8" offset="2" class="info-value">
+                            <van-col span="9" class="info-label">{{item.label}}</van-col>
+                            <van-col span="14" offset="1" class="info-value">
                                 <block wx:if="{{item.label === '状态'}}">
                                     <t-tag class="margin-16" variant="light-outline" theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}" size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] === 1? '注销': brokerInfo[item.value] === 2? '冻结': '未知'}}</t-tag>
                                 </block>
@@ -248,7 +283,7 @@
 
                     </view>
                     <view class="people_img">
-
+                        <image src="{{brokerInfo.photoUrl}}" style="height: 100%;"/>
                     </view>
                 </view>
             </view>
@@ -314,7 +349,7 @@
                     <view class="divider"></view>
                     <view class="cer_box">
                         <block wx:for="{{landUserPermitDisplayList}}" wx:key="label">
-            
+
                             <van-row>
                                 <van-col span="6" class="info-label">{{item.label}}</van-col>
                                 <van-col span="14" offset="4" class="info-value">{{item.value || '暂无'}}</van-col>
@@ -372,8 +407,16 @@
                         </view>
                     </block>
                 </view>
-
-                <t-swiper class="scale-card-theme" current="{{hx_current}}" autoplay="{{hx_autoplay}}" duration="{{hx_duration}}" interval="{{hx_interval}}" bindchange="hx_onChange" navigation="{{ { type: 'dots' } }}" list="{{roomList_box}}" image-props="{{ { shape: 'round' } }}" previousMargin="34px" nextMargin="34px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" bind:tap="h_onClick" />
+                <block wx:if="{{roomList_box && roomList_box.length>0}}">
+                    <t-swiper class="scale-card-theme" current="{{hx_current}}" autoplay="{{hx_autoplay}}" duration="{{hx_duration}}" interval="{{hx_interval}}" bindchange="hx_onChange" navigation="{{ { type: 'dots' } }}" list="{{roomList_box}}" image-props="{{ { shape: 'round' } }}" previousMargin="34px" nextMargin="34px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" bind:tap="h_onClick" />
+                <view class="house_type">
+                    <text>户型：{{currentHouseType || '暂无'}}</text><text>面积：{{currentHouseArea || '--'}}</text><text>朝向：{{currentHouseTowards || '暂无'}}</text>
+                </view>
+                </block>
+                <block wx:else>
+                    <view style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;">没有找到符合条件的户型</view>
+                </block>
+                
 
                 <t-image-viewer deleteBtn="{{h_deleteBtn}}" closeBtn="{{h_closeBtn}}" showIndex="{{h_showIndex}}" visible="{{h_visible}}" images="{{roomList_box}}" bind:change="h_onChange" bind:delete="h_onDelete" bind:close="h_onClose"></t-image-viewer>
 

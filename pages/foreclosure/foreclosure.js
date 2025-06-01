@@ -121,28 +121,36 @@ Page({
         houseImages: [],
         // 房屋信息字段配置
         proInfo: [
-            { label: '建成年份', value: 'buildYear' },
-            { label: '产权年限', value: 'propertyYears' },
-            { label: '房屋类型', value: 'type' },
-            { label: '户型', value: 'houseType' },
-            { label: '面积', value: 'area' },
-            { label: '装修情况', value: 'decorationStatus' },
-            { label: '物业收费', value: 'propertyCharges' },
-            { label: '层数', value: 'floors' },
-            { label: '层高', value: 'floorHeight' },
-            { label: '电梯', value: 'hasElevator' },
-            { label: '停车位', value: 'hasParking' },
+            { label: '建成年份：', value: 'buildYear' },
+            { label: '产权年限：', value: 'propertyYears' },
+            { label: '房屋类型：', value: 'type' },
+            { label: '户型：', value: 'houseType' },
+            { label: '面积：', value: 'area' },
+            { label: '装修：', value: 'decorationStatus' },
+            { label: '物业收费：', value: 'propertyCharges' },
+            { label: '层数：', value: 'floors' },
+            { label: '层高：', value: 'floorHeight' },
+            { label: '电梯：', value: 'hasElevator' },
+            { label: '停车位：', value: 'hasParking' },
+            { label: '车位地址：', value: 'parkAddress' },
+            { label: '车位费：', value: 'parkFees' },
         ],
         // 房源信息字段配置
         proInfo_house: [
-            { label: '法院执行裁定书号', value: 'propertyCode' },
-            { label: '房屋产权证号', value: 'cardNum' },
-            { label: '产权所有人', value: 'personName' },
-            { label: '租赁情况', value: 'leaseStatus' },
-            { label: '是否腾空', value: 'isEmptied' },
+            { label: '房源核验唯一编号：', value: 'verificationNum' },
+            { label: '法院执行裁定书号：', value: 'propertyCode' },
+            { label: '房屋产权证号：', value: 'cardNum' },
+            { label: '产权所有人：', value: 'personName' },
+            { label: '租赁情况：', value: 'leaseStatus' },
+            { label: '是否腾空：', value: 'isEmptied' },
+            { label: '价格：', value: 'money' },
+            { label: '区域：', value: 'address' },
+            { label: '项目名称：', value: 'projectName' },
+            { label: '楼盘名称：', value: 'estateName' },
+            { label: '房源描述：', value: 'description' }
         ],
         // 公告和须知，公告是第一张图片，须知是第二张
-        ahImages:[]
+        ahImages: []
 
     },
     // 获取法拍房基本信息
@@ -152,12 +160,14 @@ Page({
                 url: `/res/houseahinfo/${this.house_id}`,
                 method: 'GET'
             })
-            console.log(res);
+           
             this.setData({
                 ForensicInfo: res.data.data,
                 houseImages: res.data.data?.houseImages || [],
                 ahImages: res.data.data?.ahImages || []
             })
+
+           
         } catch (error) {
             console.log(error);
         }
@@ -177,6 +187,76 @@ Page({
         }
     },
 
+    // 获取户型图
+    async getImage() {
+        try {
+            const res = await request({
+                url: `/res/areaplottype/getTypeByAhId/${this.house_id}`,
+                method: 'GET'
+            })
+            console.log('户型图接口返回数据:', res.data);
+
+            const dataList = res.data.data;
+            // 处理图片URL，确保包含完整路径
+            const imageList = dataList.urls?.map(item =>
+                item.url.startsWith('http') ?
+                    item.url :
+                    `http://47.115.216.167:18080${item.url}`
+            );
+
+            console.log('处理后的图片URL列表:', imageList);
+
+            const roomtype = `${dataList.roomNum || '-'}室${dataList.hallNum || '-'}厅${dataList.kitchenNum || '-'}厨${dataList.bathroomNum || '-'}卫`;
+            this.setData({
+                houseTypeImages: imageList || [],
+                houseTypeInfo: dataList,
+                roomtype
+            }, () => {
+                console.log('户型图数据设置完成:', this.data.houseTypeImages);
+            });
+        } catch (error) {
+            console.error('获取户型图失败:', error);
+        }
+    },
+
+
+    // 图片预览
+    onClick() {
+        if (this.data.houseTypeImages.length > 0) {
+            this.setData({
+                showIndex: true,
+                visible: true,
+                currentPreviewIndex: this.data.current
+            });
+        }
+    },
+    onChange(e) {
+        const { index } = e.detail;
+        this.setData({
+            current: index,
+            currentPreviewIndex: index
+        });
+        console.log('轮播图切换:', index);
+    },
+
+    onDelete(e) {
+        const { index } = e.detail;
+
+        Toast({
+            context: this,
+            selector: '#t-toast',
+            message: `删除第${index + 1}个`,
+        });
+    },
+
+    onClose(e) {
+        const { trigger } = e.detail;
+        console.log(trigger);
+        this.setData({
+            visible: false,
+        });
+    },
+
 
 
     //   tab
@@ -185,36 +265,7 @@ Page({
             currentIndex: parseInt(e.currentTarget.dataset.index)
         })
     },
-    //   项目动态
-    // onFirstChange(e) {
-    //       this.setData({ first: e.detail.current });
-    //     },
-    //     onSecondChange(e) {
-    //       this.setData({ second: e.detail.current });
-    //     },
-    //     onThirdChange(e) {
-    //       this.setData({ third: e.detail.current });
-    //     },
 
-    // 户型图
-    onChange(e) {
-        console.log('Current Swiper Index:', e.detail.current);
-        this.setData({
-            current: e.detail.current
-        });
-    },
-    onTagClick(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            huxingTagIndex: index
-        });
-    },
-    onImageClick(e) {
-        const index = e.currentTarget.dataset.index;
-        this.setData({
-            currentImageIndex: index
-        })
-    },
     // 分享
     showText() {
         Toast({
@@ -238,6 +289,7 @@ Page({
         this.house_id = options.house_id || ""
         this.getForensicInfo()
         this.getForensicUnderInfo()
+        this.getImage()
     },
 
     /**

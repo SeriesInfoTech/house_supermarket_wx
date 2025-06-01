@@ -17,15 +17,15 @@
                     <!-- 产证核验标签 -->
                     <text style="color: #666;">({{leaseInfo.paymentMethod || '支付方式未知'}})</text>
                     <t-tag class="margin-16" theme="warning" style="background-color: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}};border: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{leaseInfo.source === 0? '个人房源' : leaseInfo.source === 1? '经纪房源' : leaseInfo.source === 2? '公司房源' : '未知房源'}}</t-tag>
-                    
+
                 </view>
 
-                <view class="action-icons">
+                <!-- <view class="action-icons">
                     <view class="icon-placeholder" bind:tap="showText">
                         <image src="/images/tag_image/分享.svg" mode="" />
                     </view>
                     <shoucang isCollect="{{isCollect}}"></shoucang>
-                </view>
+                </view> -->
             </view>
 
             <view class="house-code">
@@ -57,13 +57,14 @@
         <view class="base_details">
             <view class="base_left">
 
-                <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">朝向</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">{{leaseInfo.towards || '暂无'}}</t-col>
-                </t-row>
+
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">门牌号</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">{{leaseInfo.num || '暂无'}}</t-col>
+                </t-row>
+                <t-row class="t-row">
+                    <t-col span="4" t-class="dark" class="base_label">发布时间</t-col>
+                    <t-col span="10" offset="2" t-class="light" class="base_value">{{leaseInfo.time || '暂无'}}</t-col>
                 </t-row>
                 <t-row class="t-row">
                     <t-col span="4" t-class="dark" class="base_label">出租方式</t-col>
@@ -84,48 +85,32 @@
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">装修情况</t-col>
+                    <t-col span="4" t-class="dark" class="base_label">产证核验</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.decorated || '未知'}}
+                        {{leaseInfo.propertyCertCheck || '暂无'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">电费</t-col>
+                    <t-col span="4" t-class="dark" class="base_label">建造时间</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.electricity || '--'}}元
+                        {{leaseInfo.constructionTime|| '暂无'}}
                     </t-col>
                 </t-row>
                 <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">水费</t-col>
+                    <t-col span="4" t-class="dark" class="base_label">电话咨询</t-col>
                     <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.water || '--'}}元
+                        {{leaseInfo.phone|| '暂无'}}
                     </t-col>
                 </t-row>
-                <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">发布时间</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.time || '暂无'}}
-                    </t-col>
-                </t-row>
-                <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">权利人</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.rightsHolder || '未知'}}
-                    </t-col>
-                </t-row>
-                <t-row class="t-row">
-                    <t-col span="4" t-class="dark" class="base_label">物业费</t-col>
-                    <t-col span="10" offset="2" t-class="light" class="base_value">
-                        {{leaseInfo.strataFees || '--'}}元
-                    </t-col>
-                </t-row>
+
+
             </view>
 
         </view>
 
         <!-- 地址 -->
         <view class="address">
-            <text class="base_label" style="margin-right: 30rpx;">所在地址</text>
+            
             <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
                 <view class="location-icon">
                     <image src="/images/tag_image/地址.svg" mode="" />
@@ -136,6 +121,24 @@
 
     </view>
 
+    <!-- 挂牌信息 -->
+    <view class="guapai_xinx">
+        <text>挂牌信息</text>
+        <t-divider />
+
+        <t-row wx:for="{{guapaiData}}" wx:key="label">
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">{{item.label}}</t-col>
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:if="{{item.label === '房屋性质'}}">{{leaseInfo[item.value] === 0? '住宅': leaseInfo[item.value] === 1? '办公': leaseInfo[item.value] === 2? '商业': '暂无'}}</t-col>
+
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:elif="{{item.label === '面积'}}">{{leaseInfo[item.value]}}㎡</t-col>
+
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:elif="{{item.label === '物业费用' || '水费' || '电费'}}">{{leaseInfo[item.value]}}元</t-col>
+
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:else>{{leaseInfo[item.value]}}</t-col>
+        </t-row>
+
+
+    </view>
 
     <!-- 配套设施 -->
     <view class="peitao">
@@ -150,103 +153,135 @@
         <view wx:else style="text-align: center;height: 100rpx; line-height: 100rpx; font-weight: 700; color: #666;">未获取到相关数据</view>
     </view>
 
-    <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx">
+
+    <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx" line-height='0rpx' title-inactive-color="#999999" title-active-color="#333333">
         <van-tab title="户型图" name="a">
-            <!-- <view class="huxing_details">
-
-                <block wx:for="{{huxing_tabs}}" wx:key="index">
-                    <t-tag class="margin-16" variant="light" shape="round" style="{{huxingTagIndex === index ? 'background-color: #eef3ff; color: #457be9;' : ''}}" bindtap="onTagClick" data-index="{{index}}">
-                        {{item.label}}
-                    </t-tag>
-                </block>
-                <view class="card-theme">
-                    <swiper class="custom-swiper" current="{{current}}" interval="3000" duration="500" previous-margin="20px" next-margin="20px" display-multiple-items="3" bindchange="onChange">
-
-                        <block wx:for="{{swiperList}}" wx:key="index">
-                            <swiper-item class="huxing_item" bindtap="onImageClick" data-index="{{index}}">
-                                <image src="{{item.image}}" mode="aspectFill" class="swiper-image" style="{{currentImageIndex === index ? 'border: 8rpx solid #007bff;' : ''}}"></image>
-                                <text>二室一厅一厨一卫 77.94m²</text>
-                                <text>2室1厅1厨1卫</text>
-                            </swiper-item>
-                        </block>
-
-                    </swiper>
-                </view>
-
-                <view class="big-img">
-
-                </view>
-
-            </view> -->
             <view class="huxingtu">
                 <text>户型图</text>
                 <t-divider />
+                <view class="house_type">
+                    <text>{{roomtype || '户型暂无'}}</text>
+                    <text>{{houseTypeInfo.houseArea || '面积暂无'}}</text>
+                    <text>{{houseTypeInfo.towards || '朝向暂无'}}</text>
+                </view>
                 <view class="huxingtu_img">
-                    <image src="{{leaseTypeImages[0]}}" mode="" bind:tap="onClick" />
-                    <text>{{TwoHandInfo.type || '户型暂无'}}{{TwoHandInfo.totalArea || '--'}}㎡</text>
+                    <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{houseTypeImages}}" bindchange="onChange" bind:tap="onClick" style="width: 100%; height: 100%;" wx:if="{{houseTypeImages && houseTypeImages.length>0}}">
+                        <image slot="swiper-item" src="{{item}}" mode="" style="width: 100%; height: 100%;" />
+                    </t-swiper>
+                    <van-empty image="search" description="暂无户型图" wx:else />
+
+
                 </view>
+
             </view>
-            <t-image-viewer
-  
-  deleteBtn="{{deleteBtn}}"
-  closeBtn="{{closeBtn}}"
-  showIndex="{{showIndex}}"
-  visible="{{visible}}"
-  images="{{leaseTypeImages}}"
-  bind:change="onChange"
-  bind:delete="onDelete"
-  bind:close="onClose"
-></t-image-viewer>
+            <t-image-viewer deleteBtn="{{deleteBtn}}" closeBtn="{{closeBtn}}" showIndex="{{showIndex}}" visible="{{visible}}" images="{{houseTypeImages}}" index="{{currentPreviewIndex || 0}}" bind:change="onChange" bind:delete="onDelete" bind:close="onClose"></t-image-viewer>
         </van-tab>
-        <van-tab title="经纪公司信息" name="b">
-            <view class="firm">
-                <view class="firm_tag1">
-                    <image src="/images/tag_image/信用.svg" mode="" />
-                    <text>{{agency.companyName || '未知'}}</text>
-                </view>
-                <view class="beian_name">
-                    <text class="zhongjian">机构地址：{{agency.companyAddress || '未知'}}</text>
-                    <view>
-                        <text class="fangyuan">在售挂牌房源</text>
-                        <text class="fy_num">数据缺失</text>
-                        <text class="fangyuan">套</text>
+
+
+        <block wx:if="{{leaseInfo.source === 1}}">
+            <van-tab title="经纪公司信息" name="b">
+                <view class="firm">
+                    <view class="firm_tag1">
+                        <image src="/images/tag_image/信用.svg" mode="" />
+                        <text>{{agency.companyName || '未知'}}</text>
+                    </view>
+                    <view class="beian_name">
+                        <text class="zhongjian">机构地址：{{agency.companyAddress || '未知'}}</text>
+                        <view>
+                            <text class="fangyuan">在售挂牌房源</text>
+                            <text class="fy_num">{{leaseInfo.listingsForSale || '--'}}</text>
+                            <text class="fangyuan">套</text>
+                        </view>
+                    </view>
+                    <text class="zhongjian">备案编号：{{agency.agencyNum || '未知'}}</text>
+                    <text class="zhongjian">备案有效期：{{agency.vaildDate || '未知'}}</text>
+                    <text class="zhongjian">许可证号：{{agency.housePermit || '未知'}}</text>
+                    <view class="firm_tag2">
+                        <image src="/images/tag_image/电话.svg" mode="" />
+                        <text>{{agency.companyPhone || '未知'}}</text>
                     </view>
                 </view>
-                <text class="zhongjian">备案编号：{{agency.agencyNum || '未知'}}</text>
-                <text class="zhongjian">备案有效期：{{agency.vaildDate || '未知'}}</text>
-                <text class="zhongjian">许可证号：{{agency.housePermit || '未知'}}</text>
-                <view class="firm_tag2">
-                    <image src="/images/tag_image/电话.svg" mode="" />
-                    <text>{{agency.companyPhone || '未知'}}</text>
-                </view>
-            </view>
-        </van-tab>
-        <van-tab title="经纪人信息" name="c">
-            <view class="personnel">
-                <view class="per_box">
-                    <t-avatar class="avatar-example" image="{{headImg}}" />
-                    <view class="personnel_right">
-                        <text class="personnel_gongsi">{{agency.companyName || '未知'}}</text>
-                        <view class="name">
-                            <text>{{broker.realName || '未知'}}</text>
-                            <t-tag class="margin-16" variant="light">经纪人</t-tag>
+            </van-tab>
+            <van-tab title="经纪人信息" name="c">
+                <view class="personnel">
+                    <view class="per_box">
+                        <t-avatar class="avatar-example" image="{{headImg}}" />
+                        <view class="personnel_right">
+                            <text class="personnel_gongsi">{{agency.companyName || '未知'}}</text>
+                            <view class="name">
+                                <text>{{broker.realName || '未知'}}</text>
+                                <t-tag class="margin-16" variant="light">经纪人</t-tag>
+                            </view>
+                            <text class="personnel_zhengshu">备案编号：{{broker.agencyNum || '未知'}}</text>
+                            <text class="personnel_zhengshu">身份证号：{{broker.idCard || '未知'}}</text>
+                            <text class="personnel_zhengshu">联系电话：{{broker.agencyPhone || '未知'}}</text>
+                            <view class="broker_state">
+                                <text class="personnel_zhengshu">状态：</text>
+                                <t-tag class="margin-16" variant="light" theme="{{broker.status === 0?'success': broker.status === 1?'warning':broker.status === 2?'danger':'default'}}" size="small">{{broker.status === 0?'正常': broker.status === 1?'注销':broker.status === 2?'冻结':'未知'}}</t-tag>
+                            </view>
+
+
                         </view>
-                        <text class="personnel_zhengshu">备案编号：{{broker.agencyNum || '未知'}}</text>
-                        <text class="personnel_zhengshu">身份证号：{{broker.idCard || '未知'}}</text>
-                        <text class="personnel_zhengshu">联系电话：{{broker.agencyPhone || '未知'}}</text>
-                        <view class="broker_state">
-                        <text class="personnel_zhengshu">状态：</text>
-                        <t-tag class="margin-16" variant="light" theme="{{broker.status === 0?'success': broker.status === 1?'warning':broker.status === 2?'danger':'default'}}" size="small">{{broker.status === 0?'正常': broker.status === 1?'注销':broker.status === 2?'冻结':'未知'}}</t-tag>
-                        </view>
-                        
-                        
+                    </view>
+                    <view class="personnel_dianhua">
+                        <image src="/images/tag_image/电话2.svg" mode="" />
                     </view>
                 </view>
-                <view class="personnel_dianhua">
-                    <image src="/images/tag_image/电话2.svg" mode="" />
+            </van-tab>
+        </block>
+        <block wx:elif="{{leaseInfo.source === 0}}">
+            <van-tab title="房主信息" name="d">
+                <view class="frt">
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">房主姓名</t-col>
+                        <t-col span="10" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.name || '暂无'}}
+                        </t-col>
+                    </t-row>
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">联系电话</t-col>
+                        <t-col span="14" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.phone || '暂无'}}
+                        </t-col>
+                    </t-row>
                 </view>
-            </view>
-        </van-tab>
+            </van-tab>
+
+        </block>
+        <block wx:elif="{{leaseInfo.source === 2}}">
+            <van-tab title="人员信息" name="e">
+                <view class="frt">
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">负责人姓名</t-col>
+                        <t-col span="10" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.name || '暂无'}}
+                        </t-col>
+                    </t-row>
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">联系电话</t-col>
+                        <t-col span="14" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.phone || '暂无'}}
+                        </t-col>
+                    </t-row>
+                </view>
+            </van-tab>
+            <van-tab title="公司信息" name="f">
+                <view class="frt">
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">公司编号</t-col>
+                        <t-col span="10" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.companyNumber || '暂无'}}
+                        </t-col>
+                    </t-row>
+                    <t-row class="t-row">
+                        <t-col span="6" t-class="dark" class="base_label">公司地址</t-col>
+                        <t-col span="14" offset="2" t-class="light" class="base_value">
+                            {{leaseInfo.companyAddress || '暂无'}}
+                        </t-col>
+                    </t-row>
+                </view>
+            </van-tab>
+        </block>
     </van-tabs>
 
 

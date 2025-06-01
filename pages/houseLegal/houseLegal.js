@@ -1,6 +1,6 @@
 // pages/houseLegal/houseLegal.js
-// import request from '../../utils/request.js'
-import {request} from '../../request/index.js'
+import request from '../../utils/request.js'
+
 Page({
 
   /**
@@ -75,40 +75,24 @@ Page({
     });
   },
   // 加载房源数据
-// async loadHouseData() {
-//   try {
-//     const res = await request('/houseahinfo/page', this.data.houseDate, 'GET');
-//     console.log(this.data.houseDate);
-//     console.log(res.data.list);
-//     this.setData({
-//       houses: res.data.list || []  
-//     });
-//     console.log(this.data.houses);
-//   } catch (error) {
-//     console.error('获取房源数据失败:', error)
-//     wx.showToast({
-//       title: '数据加载失败',
-//       icon: 'none'
-//     })
-//   } 
-// },
-async loadHouseData(){
-    try {
-        const res = await request({
-            url:'/res/houseahinfo/page',
-            data:{
-                data: this.data.houseDate
-            }
-        })
-        console.log(res.data.data);
-        this.setData({
-                   houses: res.data?.data?.list || []  
-                 });
-        console.log(res);
-    } catch (error) {
-        console.log(error);
-    }
+async loadHouseData() {
+  try {
+    const res = await request('/houseahinfo/page', this.data.houseDate, 'GET');
+    console.log(this.data.houseDate);
+    console.log(res.data.list);
+    this.setData({
+      houses: res.data.list || []  
+    });
+    console.log(this.data.houses);
+  } catch (error) {
+    console.error('获取房源数据失败:', error)
+    wx.showToast({
+      title: '数据加载失败',
+      icon: 'none'
+    })
+  } 
 },
+
 
 onAreaChange(e){
   const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,type} = e.detail
