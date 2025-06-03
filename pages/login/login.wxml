@@ -1,0 +1,63 @@
+<!-- pages/login/login.wxml -->
+<view class="login-container">
+  <!-- 顶部背景 -->
+  <view class="login-bg">
+    <image class="logo" src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="aspectFit"></image>
+    <text class="title">新宜居房产服务系统</text>
+    <text class="subtitle">让房产交易更简单</text>
+  </view>
+
+  <!-- 登录盒子 -->
+  <view class="login-box">
+    <view class="login-title">欢迎登录</view>
+    
+    <!-- 手机号输入 -->
+    <view class="input-group">
+      <image class="input-icon" src="/static/images/phone.png"></image>
+      <input 
+        type="number" 
+        placeholder="请输入手机号" 
+        maxlength="11" 
+        bindinput="handlePhoneInput"
+        value="{{phone}}"
+      />
+    </view>
+
+    <!-- 验证码输入 -->
+    <view class="input-group">
+      <image class="input-icon" src="/static/images/verify.png"></image>
+      <input 
+        type="text" 
+        placeholder="请输入验证码" 
+        maxlength="6"
+        bindinput="handleCodeInput"
+        value="{{code}}"
+      />
+      <button 
+        class="code-btn {{counting ? 'counting' : ''}}" 
+        bindtap="getVerifyCode"
+        disabled="{{counting}}"
+      >
+        {{counting ? countDown + 's' : '获取验证码'}}
+      </button>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="handleLogin">
+      微信一键登录
+    </button>
+
+    <!-- 用户协议 -->
+    <view class="agreement">
+      <checkbox-group bindchange="handleAgreementChange">
+        <checkbox value="agreed" checked="{{isAgreed}}"/>
+      </checkbox-group>
+      <view class="agreement-text">
+        已阅读并同意
+        <text class="link" bindtap="showAgreement">《用户服务协议》</text>
+        和
+        <text class="link" bindtap="showPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+</view>

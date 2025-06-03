@@ -4,6 +4,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "pages/login/login",
+          "pathName": "pages/login/login",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "法拍房详情",
           "pathName": "pages/foreclosure/foreclosure",
           "query": "house_id=1917200271804043266",
