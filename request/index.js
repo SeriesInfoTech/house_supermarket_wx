@@ -1,13 +1,12 @@
 
 let ajaxTimes = 0;
-export const request = (params) => {
+const baseUrl = "http://47.115.216.167:18080";
 
+export const request = (params) => {
   let header = { ...params.header };
-  if (params.url.includes("/my/")) {
-    
+  if (params.url.includes("/auth/")) {
     header["Authorization"] = wx.getStorageSync("token");
   }
-
 
   ajaxTimes++;
   
@@ -15,11 +14,6 @@ export const request = (params) => {
     title: "加载中",
     mask: true
   });
-
-
-  
-
-  const baseUrl = "http://47.115.216.167:18080";
 
 // 温
 //   const baseUrl = "http://10.102.111.12:8000" 
@@ -47,4 +41,7 @@ export const request = (params) => {
       }
     });
   })
+}
+export {
+  baseUrl
 }

@@ -1,117 +1,199 @@
 /* pages/login/login.wxss */
 .login-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #1a4a7c 0%, #2c5c8f 100%);
+  height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #1a4a7c 0%, #2c5c8f 100%);
   position: relative;
 }
 
-.login-bg {
-  width: 100%;
-  padding: 60rpx 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.login-box {
+  width: 90%;
+  margin-top: 20rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+}
+
+.logo-title {
+  text-align: center;
+  margin-bottom: 60rpx;
 }
 
 .logo {
   width: 160rpx;
   height: 160rpx;
-  margin-bottom: 20rpx;
+  margin-bottom: 32rpx;
 }
 
 .title {
-  color: #ffffff;
-  font-size: 36rpx;
-  font-weight: 500;
-  margin-bottom: 10rpx;
+  font-size: 48rpx;
+  color: #333;
+  margin: 0 0 16rpx;
+  font-weight: 600;
 }
 
 .subtitle {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 28rpx;
-}
-
-.login-box {
-  width: 90%;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20rpx;
-  padding: 40rpx;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10rpx);
-}
-
-.login-title {
   font-size: 32rpx;
-  color: #333;
-  text-align: center;
-  margin-bottom: 40rpx;
-  font-weight: 500;
+  color: #666;
+  margin: 0;
+  opacity: 0.8;
 }
 
-.input-group {
+.tab-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.tab-item {
+  padding: 20rpx 40rpx;
+  font-size: 36rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #1e9fff;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 40rpx;
+  right: 40rpx;
+  height: 4rpx;
+  background-color: #1e9fff;
+  border-radius: 2rpx;
+}
+
+.form-container {
+  padding: 0 20rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+  position: relative;
+  display: flex;
+}
+
+.input-box{
+  width: 100%;
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 4rpx solid #1a4a7c;
+  border-radius: 8rpx;
+  background: #fff;
+}
+.input-wrap {
   display: flex;
   align-items: center;
-  background: #f5f7fa;
-  padding: 20rpx;
-  border-radius: 8rpx;
-  margin-bottom: 30rpx;
+  background-color: #fff;
+  border: 4rpx solid #1a4a7c;
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
 }
 
-.input-icon {
-  width: 40rpx;
-  height: 40rpx;
+.input-wrap.focused {
+  border-color: #1e9fff;
+  box-shadow: 0 2rpx 12rpx rgba(30, 159, 255, 0.2);
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 40rpx;
+  font-size: 28rpx;
+  color: #1a4a7c;
+}
+
+.register-link text {
+  color: #1e9fff;
+  text-decoration: underline;
+  margin-left: 10rpx;
+}
+
+.iconfont {
+  font-size: 40rpx;
+  color: #999;
   margin-right: 20rpx;
 }
 
 input {
   flex: 1;
-  font-size: 28rpx;
+  height: 84rpx;
+  font-size: 30rpx;
 }
 
-.code-btn {
-  padding: 0 30rpx;
-  height: 60rpx;
-  line-height: 60rpx;
-  font-size: 24rpx;
-  color: #fff;
-  background: #1a4a7c;
-  border-radius: 30rpx;
-  margin: 0;
+.verify-code {
+  display: flex;
+  gap: 24rpx;
 }
 
-.code-btn.counting {
-  background: #999;
+.verify-code .input-wrap {
+  flex: 1;
 }
 
-.login-btn {
+.code-img {
+  width: 200rpx;
+  height: 84rpx;
+  border-radius: 12rpx;
+}
+
+.submit-btn {
   width: 100%;
   height: 88rpx;
   line-height: 88rpx;
-  background: linear-gradient(135deg, #1a4a7c 0%, #2c5c8f 100%);
-  color: #fff;
+  text-align: center;
   font-size: 32rpx;
-  border-radius: 44rpx;
-  margin-top: 40rpx;
   font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #1a4a7c 0%, #2c5c8f 100%);
+  border-radius: 16rpx;
+  border: none;
+  margin-top: 60rpx;
+  transition: all 0.3s ease;
 }
 
-.agreement {
-  margin-top: 30rpx;
+.submit-btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.form-group {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+.form-group .form-item {
+  flex: 1;
+}
+
+.error-message {
+  position: absolute;
+  left: 0;
+  bottom: -30rpx;
   font-size: 24rpx;
-  color: #666;
+  color: #ff4d4f;
+}
+.iconfont {
+  font-size: 36rpx;
+  color: #777777;
+}
+.register-link {
+  margin-top: 40rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 28rpx;
 }
 
-.agreement checkbox {
-  transform: scale(0.7);
-  margin-right: 10rpx;
-}
-
-.link {
-  color: #1a4a7c;
+.register-link text {
+  color: #4a90e2;
+  margin-left: 10rpx;
 }

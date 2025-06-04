@@ -1,63 +1,94 @@
 <!-- pages/login/login.wxml -->
 <view class="login-container">
-  <!-- 顶部背景 -->
-  <view class="login-bg">
-    <image class="logo" src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="aspectFit"></image>
-    <text class="title">新宜居房产服务系统</text>
-    <text class="subtitle">让房产交易更简单</text>
-  </view>
-
-  <!-- 登录盒子 -->
   <view class="login-box">
-    <view class="login-title">欢迎登录</view>
-    
-    <!-- 手机号输入 -->
-    <view class="input-group">
-      <image class="input-icon" src="/static/images/phone.png"></image>
-      <input 
-        type="number" 
-        placeholder="请输入手机号" 
-        maxlength="11" 
-        bindinput="handlePhoneInput"
-        value="{{phone}}"
-      />
+    <view class="logo-title">
+      <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="aspectFit" class="logo" />
+      <view class="title">新宜居房产服务系统</view>
+      <view class="subtitle">让房产交易更简单</view>
     </view>
 
-    <!-- 验证码输入 -->
-    <view class="input-group">
-      <image class="input-icon" src="/static/images/verify.png"></image>
-      <input 
-        type="text" 
-        placeholder="请输入验证码" 
-        maxlength="6"
-        bindinput="handleCodeInput"
-        value="{{code}}"
-      />
-      <button 
-        class="code-btn {{counting ? 'counting' : ''}}" 
-        bindtap="getVerifyCode"
-        disabled="{{counting}}"
-      >
-        {{counting ? countDown + 's' : '获取验证码'}}
-      </button>
+    <!-- <view class="tabs">
+      <view class="tab {{activeTab === 'login' ? 'active' : ''}}" bindtap="switchTab" data-tab="login">登录</view>
+      <view class="tab {{activeTab === 'register' ? 'active' : ''}}" bindtap="switchTab" data-tab="register">注册</view>
+    </view> -->
+
+    <!-- 登录表单 -->
+    <view class="form-container" hidden="{{activeTab !== 'login'}}">
+      <form bindsubmit="handleLogin">
+        <view class="form-item input-wrap">
+          <text class="iconfont icon-icon_user"></text>
+          <input name="username" value="{{loginForm.username}}" placeholder="请输入用户名" />
+        </view>
+        
+        <view class="form-item input-wrap">
+            <text class="iconfont icon-icon_lock"></text>
+            <input name="password" value="{{loginForm.password}}" type="password" placeholder="请输入密码" />
+        </view>
+
+        <view class="form-item verify-code">
+          <view class="input-wrap">
+            <text class="iconfont icon-iconkey"></text>
+            <input name="captcha" value="{{loginForm.captcha}}" maxlength="5" placeholder="请输入验证码" />
+          </view>
+          <image class="code-img" src="{{verifyCodeUrl}}" bindtap="refreshVerifyCode"></image>
+        </view>
+
+        <button class="submit-btn" form-type="submit" bindtap="handleLogin">立即登录</button>
+      </form>
     </view>
 
-    <!-- 登录按钮 -->
-    <button class="login-btn" bindtap="handleLogin">
-      微信一键登录
-    </button>
+    <view class="register-link" bindtap="switchTab" data-tab="register" hidden="{{activeTab !== 'login'}}">
+    还没有账号？<text bindtap="goRegister">立即注册</text>
+  </view>
+    <!-- 注册表单 -->
+    <view  class="form-container" hidden="{{activeTab !== 'register'}}">
+      <form bindsubmit="handleRegister">
+        <view class="form-group">
+          <view class="form-item">
+            <text class="iconfont icon-icon_user"></text>
+            <input name="username" model:value="{{registerForm.username}}" placeholder="请输入用户名" />
+          </view>
+          
+          <view class="form-item">
+            <text class="iconfont icon-icon-user-fill"></text>
+            <input name="realName" model:value="{{registerForm.realName}}" placeholder="请输入昵称" />
+          </view>
+        </view>
 
-    <!-- 用户协议 -->
-    <view class="agreement">
-      <checkbox-group bindchange="handleAgreementChange">
-        <checkbox value="agreed" checked="{{isAgreed}}"/>
-      </checkbox-group>
-      <view class="agreement-text">
-        已阅读并同意
-        <text class="link" bindtap="showAgreement">《用户服务协议》</text>
-        和
-        <text class="link" bindtap="showPrivacy">《隐私政策》</text>
-      </view>
+        <view class="form-group">
+          <view class="form-item">
+            <text class="iconfont icon-icon_lock"></text>
+            <input name="password" model:value="{{registerForm.password}}" type="password" placeholder="请输入密码" />
+          </view>
+          
+          <view class="form-item">
+            <text class="iconfont icon-icon-check"></text>
+            <input name="confirmPassword" model:value="{{registerForm.confirmPassword}}" type="password" placeholder="请确认密码" />
+          </view>
+        </view>
+
+        <view class="form-group">
+          <view class="form-item">
+            <text class="iconfont icon-iconemail"></text>
+            <input name="email" model:value="{{registerForm.email}}" placeholder="请输入邮箱" />
+          </view>
+          
+          <view class="form-item">
+            <text class="iconfont icon-iconphone"></text>
+            <input name="mobile" model:value="{{registerForm.mobile}}" type="number" placeholder="请输入手机号" />
+          </view>
+        </view>
+
+        <view class="form-item verify-code">
+          <view class="input-wrap">
+            <text class="iconfont icon-iconkey"></text>
+            <input name="captcha" model:value="{{registerForm.captcha}}" maxlength="5" placeholder="请输入验证码" />
+          </view>
+          <image class="code-img" src="{{verifyCodeUrl}}" bindtap="refreshVerifyCode"></image>
+        </view>
+
+        <button class="submit-btn" form-type="submit">立即注册</button>
+      </form>
     </view>
   </view>
 </view>

@@ -1,180 +1,317 @@
 // pages/login/login.js
+import request from '../../utils/request.js'
+import {baseUrl} from '../../request/index'
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    phone: '',
-    code: '',
-    isAgreed: false,
-    counting: false,
-    countDown: 60
+    activeTab: 'login',
+    // 登录表单数据
+    loginForm: {
+      username: '',
+      password: '',
+      captcha: '',
+      uuid: ''
+    },
+    // 注册表单数据
+    registerForm: {
+      username: '',
+      password: '',
+      confirmPassword: '',
+      realName: '',
+      email: '',
+      mobile: '',
+      captcha: ''
+    },
+    // 验证码图片URL
+    verifyCodeUrl: '',
+    // 表单验证错误信息
+    loginErrors: {
+      username: '',
+      password: '',
+      captcha: ''
+    },
+    registerErrors: {
+      username: '',
+      password: '',
+      confirmPassword: '',
+      realName: '',
+      email: '',
+      mobile: '',
+      captcha: ''
+    }
   },
-   // 处理手机号输入
-   handlePhoneInput(e) {
+   // 切换登录/注册标签
+  switchTab(e) {
+    const tab = e.currentTarget.dataset.tab
     this.setData({
-      phone: e.detail.value
-    });
+      activeTab: tab
+    })
   },
 
-  // 处理验证码输入
-  handleCodeInput(e) {
-    this.setData({
-      code: e.detail.value
-    });
+  // 处理输入框获取焦点
+  handleFocus(e) {
+    const { field, form } = e.currentTarget.dataset
+    this.clearError(form, field)
   },
 
-  // 处理协议勾选
-  handleAgreementChange(e) {
+  // 处理输入框内容变化
+  handleInput(e) {
+    const { field, form } = e.currentTarget.dataset
+    const value = e.detail.value
     this.setData({
-      isAgreed: e.detail.value.length > 0
-    });
+      [`${form}.${field}`]: value
+    })
   },
 
-  // 获取验证码
-  getVerifyCode() {
-    // 验证手机号
-    if (!/^1[3-9]\d{9}$/.test(this.data.phone)) {
-      wx.showToast({
-        title: '请输入正确的手机号',
-        icon: 'none'
-      });
-      return;
+  // 刷新验证码
+  refreshVerifyCode() {
+    const uuid = Date.now().toString()
+    this.setData({
+      'loginForm.uuid': uuid,
+      'registerForm.uuid': uuid,
+      verifyCodeUrl: `${baseUrl}/sys/auth/captcha?uuid=${uuid}`
+    })
+  },
+
+  // 验证登录表单
+  validateLoginForm() {
+    const { username, password, captcha } = this.data.loginForm
+    let isValid = true
+    const errors = {}
+
+    if (!username) {
+      errors.username = '请输入用户名'
+      isValid = false
+    } else if (username.length < 2 || username.length > 20) {
+      errors.username = '用户名长度在2到20个字符'
+      isValid = false
     }
 
-    // 开始倒计时
-    this.setData({ counting: true });
-    this.startCountDown();
+    if (!password) {
+      errors.password = '请输入密码'
+      isValid = false
+    } else if (password.length < 6 || password.length > 20) {
+      errors.password = '密码长度在6到20个字符'
+      isValid = false
+    }
 
-    // 调用获取验证码接口
+    if (!captcha) {
+      errors.captcha = '请输入验证码'
+      isValid = false
+    } else if (captcha.length !== 5) {
+      errors.captcha = '验证码长度为5位'
+      isValid = false
+    }
+
+    this.setData({ loginErrors: errors })
+    return isValid
+  },
+
+  // 验证注册表单
+  validateRegisterForm() {
+    const { username, password, confirmPassword, realName, email, mobile, captcha } = this.data.registerForm
+    let isValid = true
+    const errors = {}
+
+    // 验证用户名
+    if (!username) {
+      errors.username = '请输入用户名'
+      isValid = false
+    } else if (username.length < 2 || username.length > 20) {
+      errors.username = '用户名长度在2到20个字符'
+      isValid = false
+    }
+
+    // 验证密码
+    if (!password) {
+      errors.password = '请输入密码'
+      isValid = false
+    } else if (password.length < 6 || password.length > 20) {
+      errors.password = '密码长度在6到20个字符'
+      isValid = false
+    }
+
+    // 验证确认密码
+    if (!confirmPassword) {
+      errors.confirmPassword = '请确认密码'
+      isValid = false
+    } else if (confirmPassword !== password) {
+      errors.confirmPassword = '两次输入的密码不一致'
+      isValid = false
+    }
+
+    // 验证昵称
+    if (!realName) {
+      errors.realName = '请输入昵称'
+      isValid = false
+    } else if (realName.length < 2 || realName.length > 20) {
+      errors.realName = '昵称长度在2到20个字符'
+      isValid = false
+    }
+
+    // 验证邮箱
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/
+    if (!email) {
+      errors.email = '请输入邮箱'
+      isValid = false
+    } else if (!emailRegex.test(email)) {
+      errors.email = '请输入正确的邮箱格式'
+      isValid = false
+    }
+
+    // 验证手机号
+    const mobileRegex = /^1[3-9]\d{9}$/
+    if (!mobile) {
+      errors.mobile = '请输入手机号'
+      isValid = false
+    } else if (!mobileRegex.test(mobile)) {
+      errors.mobile = '请输入正确的手机号格式'
+      isValid = false
+    }
+
+    // 验证验证码
+    if (!captcha) {
+      errors.captcha = '请输入验证码'
+      isValid = false
+    } else if (captcha.length !== 5) {
+      errors.captcha = '验证码长度为5位'
+      isValid = false
+    }
+
+    this.setData({ registerErrors: errors })
+    return isValid
+  },
+
+  // 清除指定字段的错误信息
+  clearError(form, field) {
+    this.setData({
+      [`${form}Errors.${field}`]: ''
+    })
+  },
+
+  // 处理登录
+  async handleLogin() {
+    console.log(this.data.loginForm);
+    if (!this.validateLoginForm()) return
+    
+    try {
+      wx.showLoading({
+        title: '登录中...',
+        mask: true
+      })
+      
+      const res = await request('/sys/auth/login',this.data.loginForm,'POST')
+      
+      wx.hideLoading()
+      
+      if (!res || !res.data) {
+        throw new Error('服务器返回数据异常')
+      }
+      
+      console.log('登录响应:', res.data)
+      
+      if (res.data.code === 0) {
+        // 登录成功
+        wx.showToast({
+          title: '登录成功',
+          icon: 'success'
+        })
+        // 保存token
+        wx.setStorageSync('token', res.data.data.access_token)
+        // 跳转到首页
+        wx.switchTab({
+          url: '/pages/home/home'
+        })
+      } else {
+        // 登录失败
+        wx.showToast({
+          title: res.data.msg || '用户名或密码错误',
+          icon: 'none'
+        })
+        this.refreshVerifyCode()
+      }
+    } catch (error) {
+      wx.hideLoading()
+      console.error('登录失败:', error)
+      wx.showToast({
+        title: error.message || '登录失败，请重试',
+        icon: 'none'
+      })
+      this.refreshVerifyCode()
+    }
+  },
+
+  // 处理注册
+  handleRegister() {
+    if (!this.validateRegisterForm()) return
+
+    const { username, password, realName, email, mobile, captcha, uuid } = this.data.registerForm
+    
     wx.request({
-      url: 'YOUR_API_URL/sendCode',
+      url: `${app.globalData.baseUrl}/sys/user/register`,
       method: 'POST',
       data: {
-        phone: this.data.phone
+        username,
+        password,
+        realName,
+        email,
+        mobile,
+        uuid,
+        captcha,
+        deptId: '1067246875800000064',
+        deptName: '市场部',
+        roleIdList: ['1916895288706293761'],
+        postIdList: ['1341597192832811009'],
+        gender: 2,
+        status: 1
       },
       success: (res) => {
         if (res.data.code === 0) {
+          // 注册成功
           wx.showToast({
-            title: '验证码已发送',
+            title: '注册成功，请登录',
             icon: 'success'
-          });
+          })
+          // 切换到登录标签
+          this.setData({
+            activeTab: 'login',
+            registerForm: {
+              username: '',
+              password: '',
+              confirmPassword: '',
+              realName: '',
+              email: '',
+              mobile: '',
+              captcha: ''
+            }
+          })
+          this.refreshVerifyCode()
         } else {
+          // 注册失败
           wx.showToast({
-            title: res.data.msg || '发送失败',
+            title: res.data.msg || '注册失败',
             icon: 'none'
-          });
+          })
+          this.refreshVerifyCode()
         }
       },
       fail: () => {
         wx.showToast({
-          title: '网络错误，请重试',
+          title: '注册失败，请重试',
           icon: 'none'
-        });
+        })
+        this.refreshVerifyCode()
       }
-    });
-  },
-
-  // 倒计时
-  startCountDown() {
-    let count = 60;
-    const timer = setInterval(() => {
-      count--;
-      this.setData({
-        countDown: count
-      });
-      if (count === 0) {
-        clearInterval(timer);
-        this.setData({
-          counting: false,
-          countDown: 60
-        });
-      }
-    }, 1000);
-  },
-
-  // 处理登录
-  handleLogin() {
-    // 验证表单
-    if (!this.data.isAgreed) {
-      wx.showToast({
-        title: '请先同意用户协议',
-        icon: 'none'
-      });
-      return;
-    }
-
-    if (!this.data.phone || !this.data.code) {
-      wx.showToast({
-        title: '请填写完整信息',
-        icon: 'none'
-      });
-      return;
-    }
-
-    // 获取微信code
-    wx.login({
-      success: (res) => {
-        if (res.code) {
-          // 调用登录接口
-          wx.request({
-            url: 'YOUR_API_URL/login',
-            method: 'POST',
-            data: {
-              phone: this.data.phone,
-              code: this.data.code,
-              wxCode: res.code
-            },
-            success: (res) => {
-              if (res.data.code === 0) {
-                // 保存token
-                wx.setStorageSync('token', res.data.data.token);
-                wx.showToast({
-                  title: '登录成功',
-                  icon: 'success'
-                });
-                // 跳转到首页
-                wx.switchTab({
-                  url: '/pages/index/index'
-                });
-              } else {
-                wx.showToast({
-                  title: res.data.msg || '登录失败',
-                  icon: 'none'
-                });
-              }
-            },
-            fail: () => {
-              wx.showToast({
-                title: '网络错误，请重试',
-                icon: 'none'
-              });
-            }
-          });
-        }
-      }
-    });
-  },
-
-  // 显示用户协议
-  showAgreement() {
-    wx.navigateTo({
-      url: '/pages/agreement/agreement'
-    });
-  },
-
-  // 显示隐私政策
-  showPrivacy() {
-    wx.navigateTo({
-      url: '/pages/privacy/privacy'
-    });
+    })
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.refreshVerifyCode()
   },
 
   /**
