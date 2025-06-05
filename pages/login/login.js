@@ -59,11 +59,11 @@ Page({
 
   // 处理输入框内容变化
   handleInput(e) {
-    const { field, form } = e.currentTarget.dataset
-    const value = e.detail.value
+    const { field, form } = e.currentTarget.dataset;
+    const value = e.detail.value;
     this.setData({
       [`${form}.${field}`]: value
-    })
+    });
   },
 
   // 刷新验证码
@@ -213,14 +213,14 @@ Page({
       
       console.log('登录响应:', res.data)
       
-      if (res.data.code === 0) {
+      if (res.code === 0) {
         // 登录成功
         wx.showToast({
           title: '登录成功',
           icon: 'success'
         })
         // 保存token
-        wx.setStorageSync('token', res.data.data.access_token)
+        wx.setStorageSync('token', res.data.access_token)
         // 跳转到首页
         wx.switchTab({
           url: '/pages/home/home'
@@ -228,7 +228,7 @@ Page({
       } else {
         // 登录失败
         wx.showToast({
-          title: res.data.msg || '用户名或密码错误',
+          title: res.msg || '用户名或密码错误',
           icon: 'none'
         })
         this.refreshVerifyCode()
@@ -269,7 +269,7 @@ Page({
         status: 1
       },
       success: (res) => {
-        if (res.data.code === 0) {
+        if (res.code === 0) {
           // 注册成功
           wx.showToast({
             title: '注册成功，请登录',
@@ -292,7 +292,7 @@ Page({
         } else {
           // 注册失败
           wx.showToast({
-            title: res.data.msg || '注册失败',
+            title: res.msg || '注册失败',
             icon: 'none'
           })
           this.refreshVerifyCode()

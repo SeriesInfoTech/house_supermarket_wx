@@ -77,7 +77,7 @@ Page({
   // 加载房源数据
 async loadHouseData() {
   try {
-    const res = await request('/houseahinfo/page', this.data.houseDate, 'GET');
+    const res = await request('/res/houseahinfo/page', this.data.houseDate, 'GET');
     console.log(this.data.houseDate);
     console.log(res.data.list);
     this.setData({

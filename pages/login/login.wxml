@@ -17,18 +17,32 @@
       <form bindsubmit="handleLogin">
         <view class="form-item input-wrap">
           <text class="iconfont icon-icon_user"></text>
-          <input name="username" value="{{loginForm.username}}" placeholder="请输入用户名" />
+          <input name="username" model:value="{{loginForm.username}}"
+           bindinput="handleInput"
+           data-form="loginForm"
+           data-field="username"
+           placeholder="请输入用户名" />
         </view>
         
         <view class="form-item input-wrap">
             <text class="iconfont icon-icon_lock"></text>
-            <input name="password" value="{{loginForm.password}}" type="password" placeholder="请输入密码" />
+            <input name="password" model:value="{{loginForm.password}}" 
+            type="password" 
+            bindinput="handleInput"
+            data-form="loginForm"
+            data-field="password"
+            placeholder="请输入密码" />
         </view>
 
         <view class="form-item verify-code">
           <view class="input-wrap">
             <text class="iconfont icon-iconkey"></text>
-            <input name="captcha" value="{{loginForm.captcha}}" maxlength="5" placeholder="请输入验证码" />
+            <input name="captcha" model:value="{{loginForm.captcha}}" 
+            maxlength="5" 
+            bindinput="handleInput"
+            data-form="loginForm"
+            data-field="captcha"
+            placeholder="请输入验证码" />
           </view>
           <image class="code-img" src="{{verifyCodeUrl}}" bindtap="refreshVerifyCode"></image>
         </view>
@@ -44,36 +58,36 @@
     <view  class="form-container" hidden="{{activeTab !== 'register'}}">
       <form bindsubmit="handleRegister">
         <view class="form-group">
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-icon_user"></text>
             <input name="username" model:value="{{registerForm.username}}" placeholder="请输入用户名" />
           </view>
           
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-icon-user-fill"></text>
             <input name="realName" model:value="{{registerForm.realName}}" placeholder="请输入昵称" />
           </view>
         </view>
 
         <view class="form-group">
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-icon_lock"></text>
             <input name="password" model:value="{{registerForm.password}}" type="password" placeholder="请输入密码" />
           </view>
           
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-icon-check"></text>
             <input name="confirmPassword" model:value="{{registerForm.confirmPassword}}" type="password" placeholder="请确认密码" />
           </view>
         </view>
 
         <view class="form-group">
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-iconemail"></text>
             <input name="email" model:value="{{registerForm.email}}" placeholder="请输入邮箱" />
           </view>
           
-          <view class="form-item">
+          <view class="form-item input-wrap">
             <text class="iconfont icon-iconphone"></text>
             <input name="mobile" model:value="{{registerForm.mobile}}" type="number" placeholder="请输入手机号" />
           </view>

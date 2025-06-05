@@ -80,7 +80,7 @@ Page({
   // 加载房源数据
    async loadHouseData() {
     try {
-      const res = await request('/poaponsale/searchProject/1/5', this.data.houseDate, 'GET');
+      const res = await request('/res/poaponsale/searchProject/1/5', this.data.houseDate, 'GET');
       // console.log(res);
       this.setData({
         houses: res.data.list || []  
