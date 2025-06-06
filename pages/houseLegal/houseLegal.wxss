@@ -99,7 +99,7 @@
 }
 .house-item {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   background-color: #fff;
   border-radius: 10px;

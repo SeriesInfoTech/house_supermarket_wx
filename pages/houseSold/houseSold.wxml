@@ -53,19 +53,22 @@
       <view class="house-img">
         <image src="{{item.img}}" mode="aspectFill"></image>
         <view class="house-status-tag {{item.status === '待售'? 'tag-green' : 'tag-orange'}}">
-          {{item.status}}
+          {{status}}
         </view>
       </view>
       <view class="house-info">
         <text class="house-name">{{item.projectName}}</text>
         <view class="house-location">
-          <text>{{item.area}}</text> | <text>建面{{item.minSpace}}-{{item.maxSpace}}</text>
+          <text>{{item.area}}</text> | <text>建面{{item.minSpace}}-{{item.maxSpace}}㎡</text>
         </view>
         <text class="house-company">{{item.developer}}</text>
         <text class="house-price">备案均价：￥<text>{{item.referenceValue}}</text>元/m²</text>
         <view class="house-tags">
-          <view class="tag {{item.type === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{item.buildingType}}</view>
-          <view class="tag {{item.decoration === '精装'? 'tag-blue' : 'tag-purple'}}">{{item.decorationStandard}}</view>
+          <view wx:for="{{item.labelArr}}" 
+                wx:key="index" 
+                class="tag tag-yellow">
+            {{item}}
+          </view>
         </view>
       </view>
     </navigator>

@@ -99,7 +99,7 @@
 }
 .house-item {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   background-color: #fff;
   border-radius: 10px;
@@ -108,9 +108,9 @@
 }
 .house-img {
   width: 320rpx;
-  height: 214rpx;
+  height: 230rpx;
   position: relative;
-  padding-left: 10rpx;
+  padding: 10rpx;
 }
 .house-img image {
   width: 100%;

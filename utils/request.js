@@ -1,5 +1,18 @@
 // request.js
 function request(url, data = {}, method = 'GET') {
+  let header = {'Content-Type': 'application/json; charset=utf-8'}; 
+  if (url.includes("/auth/")) {
+    try {
+      const token = wx.getStorageSync("token");
+      if (token) {
+        header["Authorization"] = `Bearer ${token}`; 
+      } else {
+        console.warn("未找到token，请先登录");
+      }
+    } catch (e) {
+      console.error("获取token失败:", e);
+    }
+  }
   return new Promise((resolve, reject) => {
     wx.showLoading({
       title: '加载中...'
@@ -8,9 +21,7 @@ function request(url, data = {}, method = 'GET') {
       url: 'http://47.115.216.167:18080' + url, 
       data: data,
       method: method,
-      header: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
+      header: header,
       success: (res) => {
         wx.hideLoading();
         if (res.statusCode === 200) {

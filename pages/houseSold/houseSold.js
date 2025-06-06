@@ -8,6 +8,8 @@ Page({
   data: {
     activeIndex: 1,
     activeFilter: null,
+    labelArr:[],
+    status:'在售',
     filterList: [
       { id: 1, title: '区域', iconClass: 'icon-xiangxia1' },
       { id: 2, title: '面积', iconClass: 'icon-xiangxia1' },
@@ -81,10 +83,14 @@ Page({
    async loadHouseData() {
     try {
       const res = await request('/res/poaponsale/searchProject/1/5', this.data.houseDate, 'GET');
-      // console.log(res);
+      const houses = res.data.list.map(house => ({
+        ...house,
+        labelArr: house.label ? house.label.split(',').map(item => item.trim()) : []
+      }));
       this.setData({
-        houses: res.data.list || []  
+        houses: houses || []
       });
+      // console.log(labelArr);
     } catch (error) {
       console.error('获取房源数据失败:', error)
       wx.showToast({
