@@ -1,4 +1,5 @@
 <!--pages/contractAsk/contractAsk.wxml-->
+<van-notify id="van-notify" />
 <view class="container">
   <view class="contract-theme">
     <view class="section">
@@ -6,23 +7,39 @@
     </view>
     <view class="input-item">
       <text class="label">合同编号：</text>
-      <input class="input" placeholder="合同编号" />
+      <input class="input" placeholder="合同编号" value="{{contractNumber}}" bindinput="onInputChange"/>
     </view>
-    <view class="input-item">
+    <!-- <view class="input-item">
       <text class="label">买受人姓名：</text>
       <input class="input" placeholder="姓名" />
-    </view>
+    </view> -->
     <view class="button-container">
-      <button class="query-button">查询</button>
+      <button class="query-button" bind:tap="handleQuery">查询</button>
     </view>
-    <view class="result-section">
-      <text class="result-title">查询结果：</text>
-      <view class="result-content">
-        <text>xx小区xx栋xxx</text>
-        <text>合同编号： xxxxxxx03321xxx</text>
-        <text>买受人姓名： xxx</text>
+    
+
+     
+      <view class="result-content" wx:if="{{pid !== 0}}">
+        <view class="guapai_xinx">
+        <text>合同信息</text>
+        <t-divider />
+
+        <t-row wx:for="{{dataList}}" wx:key="label">
+            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">{{item.label}}</t-col>
+
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:if="{{item.label === '合同状态：'}}">{{contractInfo[item.value] === 0? '草稿': contractInfo[item.value] === 1? '生效': contractInfo[item.value] === 2? '终止': '暂无'}}</t-col>
+
+    
+            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:else>{{contractInfo[item.value]}}</t-col>
+        </t-row>
+
+
+    </view>
+        
+
       </view>
-    </view>
+
+    
   </view>
   <view class="notes">
     <view class="notes-title">

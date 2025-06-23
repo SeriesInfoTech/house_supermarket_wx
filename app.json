@@ -17,7 +17,8 @@
     "pages/houseRent/houseRent",
     "pages/houseLegal/houseLegal",
     "pages/maptest/maptest",
-    "pages/login/login"
+    "pages/login/login",
+    "pages/forsaleHouse/forsaleHouse"
   ],
   "usingComponents": {
     "van-tag": "@vant/weapp/tag/index",

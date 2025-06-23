@@ -8,7 +8,7 @@
 
 .contract-theme {
   width: 86%;
-  height: 560rpx;
+  /* height: 560rpx; */
   opacity: 1;
   border-radius: 15px;
   background: rgba(255, 255, 255, 1);
@@ -94,7 +94,6 @@
 }
 .result-content {
   margin-top: 20rpx;
-  padding-left: 30rpx;
 }
 .result-content text {
   display: block;
@@ -144,4 +143,34 @@
   border-radius: 8px;
   margin: 20rpx 0;
   background: rgba(234, 234, 234, 1);
+}
+/* 结果 */
+
+.guapai_xinx {
+    border: 1px solid #efefef;
+    border-radius: 27.9rpx;
+    box-shadow: 1rpx 1rpx 15rpx #ddd;
+    padding: 30rpx;
+    margin: 20rpx 30rpx 0 30rpx;
+}
+
+.guapai_xinx text {
+    color: #777777;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.guapai_xinx .info-label {
+    font-size: 26rpx;
+    color: #aaaaaa;
+    display: block;
+    margin-bottom: 8rpx;
+    letter-spacing: 1rpx;
+}
+
+.guapai_xinx .info-value {
+    font-size: 26rpx;
+    color: #777777;
+    display: block;
+    letter-spacing: 1rpx;
 }

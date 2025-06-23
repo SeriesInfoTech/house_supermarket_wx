@@ -1,18 +1,67 @@
 // pages/contractAsk/contractAsk.js
+import { request } from "../../request/index";
+import Notify from '@vant/weapp/notify/notify';
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    pid:0,
+    contractNumber:'',
+    contractInfo:{},
+    dataList:[
+        {label: '合同编号：', value:'contractId'},
+        {label: '公司名称：', value:'sellers'},
+        {label: '注册地址：', value:'registeredAddress'},
+        {label: '注册编号：', value:'registrationNum'},
+        {label: '资格证书编号：', value:'qualificationNum'},
+        {label: '法定代表人：', value:'legalRepresent'},
+        {label: '联系电话：', value:'representPhone'},
+        {label: '买受人：', value:'buyers'},
+        {label: '身份证号：', value:'buyerIdCard'},
+        {label: '联系电话：', value:'buyerPhone'},
+        {label: '坐落位置：', value:'location'},
+        {label: '合同状态：', value:'status'},
+        
+    ]
   },
-
+  handleQuery(){
+      if (!this.data.contractNumber) {
+        Notify({ type: 'danger', message: '请输入编号' });
+        return;
+      }
+      this.getContractInfo()
+  },
+  async getContractInfo(){
+      try {
+          const res = await request({
+            url: `/res/housenhcontract/getByContractId/${this.data.contractNumber}`,
+            method: 'GET'
+          })
+          this.setData({
+              contractInfo: res.data || {},
+              pid: res.data.id || 0
+          })
+          if (res.data.id) {
+            Notify({ type: 'success', message: '查询成功' });
+          } else {
+            Notify({ type: 'warning', message: '查询失败,请确认编号是否正确' });
+          }
+      } catch (error) {
+          console.log(error);
+      }
+  },
+  onInputChange(e) {
+    this.setData({
+        contractNumber: e.detail.value
+    });
+},
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    
   },
 
   /**

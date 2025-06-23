@@ -14,7 +14,7 @@ Page({
       },
       {
         imageUrl: "https://img.js.design/assets/img/67e6496deee5509f9b512086.png#5de6c4d0f1cccc2cfd6052322e5b2e2a",
-        title: "商品房已售",
+        title: "商品房在售",
         background: "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(138, 138, 138, 0.2) 50%, rgba(153, 153, 153, 0.05) 100%);",
         path:"/pages/houseSold/houseSold"
       },

@@ -4,6 +4,13 @@
     "miniprogram": {
       "list": [
         {
+          "name": "p合同",
+          "pathName": "pages/contractAsk/contractAsk",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "pages/login/login",
           "pathName": "pages/login/login",
           "query": "",
@@ -34,6 +41,13 @@
         {
           "name": "商品房详情",
           "pathName": "pages/house/house",
+          "query": "house_id=1",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "待售项目详情",
+          "pathName": "pages/forsaleHouse/forsaleHouse",
           "query": "house_id=1",
           "launchMode": "default",
           "scene": null
