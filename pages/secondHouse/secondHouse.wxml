@@ -58,7 +58,7 @@
         </view>
       </view>
       <view class="house-info">
-        <text class="house-name">{{item.plot}}</text>
+        <text class="house-name">{{item.houseName}}</text>
         <view class="house-location">
           <text>{{item.type}}</text> | <text>建面{{item.totalArea}}㎡</text>
         </view>

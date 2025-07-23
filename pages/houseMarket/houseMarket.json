@@ -6,6 +6,8 @@
     "housePrice":"/components/house_price/house_price",
     "houseSize":"/components/house_size/house_size",
     "houseDecoration":"/components/house_decoration/house_decoration",
-    "houseForm":"/components/house_form/house_form"
+    "houseForm":"/components/house_form/house_form",
+    "t-tabs": "tdesign-miniprogram/tabs/tabs",
+    "t-tab-panel": "tdesign-miniprogram/tab-panel/tab-panel"
   }
 }
