@@ -74,7 +74,7 @@ Page({
       const { tabActive, houseDate, pageParams } = this.data;
       let url = '';
       let method = 'GET';
-      let params = { ...houseDate };
+      let params = { ...houseDate,exchangeStatus:1 };
       if (tabActive === 'new') {
         url = `/res/exchangenew/page`;
         method = 'GET';

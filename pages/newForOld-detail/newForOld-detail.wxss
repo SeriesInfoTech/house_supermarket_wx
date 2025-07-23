@@ -1,0 +1,667 @@
+/* pages/newForOld-detail/newForOld-detail.wxss */
+page {
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* 页面容器 */
+.page {
+  box-sizing: border-box;
+}
+
+/* 渐变背景样式 */
+.gradient-section {
+  /* background: linear-gradient(to bottom, #dce7fc, #f1f5fe); */
+  border-radius: 0 0 20rpx 20rpx;
+  /* 可选：底部圆角 */
+}
+
+/* 其他样式保持不变 */
+
+
+/* 轮播图占位 */
+.img {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* 房产信息 */
+.house-info {
+  padding: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.house_tag .margin-16 {
+  margin-bottom: 10rpx;
+  margin-left: 17rpx;
+}
+
+.house-name-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx 0 0;
+  margin-bottom: 20rpx;
+}
+
+
+.name {
+  font-size: 36rpx;
+  font-weight: 400;
+  color: #666666;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
+}
+
+
+.action-icons {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+
+.icon-placeholder {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.icon-placeholder image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.house-code {
+  font-size: 20rpx;
+  color: #C4C4C4;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
+}
+
+.code-label {
+  color: #999;
+  font-size: 20rpx;
+}
+
+.code-value {
+  color: #999;
+}
+
+
+/* 价格和标签 */
+
+
+
+
+.container_price {
+  padding: 10rpx 110rpx 10rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-item_price {
+  margin-top: -10rpx;
+  letter-spacing: 1rpx;
+}
+
+.info-item_price .value {
+  color: #F9A159;
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.info-item_price .label {
+  font-size: 26rpx;
+  color: rgba(170, 170, 170, 1);
+}
+
+/* 详细信息 */
+.base_details {
+  padding: 0 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+.base_left {
+  flex-grow: 1;
+  display: block;
+}
+
+
+.base_label {
+  color: #AAAAAA;
+  font-size: 26rpx;
+}
+
+.base_value {
+  color: #777777;
+  font-size: 26rpx;
+}
+
+.base_left .t-row {
+  margin-bottom: 10rpx;
+}
+
+/* 地址信息 */
+.address {
+  padding: 0 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.address-info {
+  display: flex;
+  align-items: center;
+  /* padding: 0 30rpx 30rpx 30rpx; */
+  /* margin-top: -20rpx; */
+}
+
+.location-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.location-icon image {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 20rpx;
+}
+
+.address-text {
+  font-size: 26rpx;
+  color: #777777;
+}
+
+/* 配套设施 */
+.peitao {
+  margin-top: 30rpx;
+  padding: 0 30rpx;
+}
+
+.peitao_tit {
+  color: #777777;
+  font-size: 26rpx;
+  letter-spacing: 1rpx;
+  font-weight: 700;
+  font-family: "Source Han Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.peitao_line {
+  --td-divider-color: #DDDDDD;
+}
+
+.icon_box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(35px, 1fr));
+  gap: 15rpx;
+  padding: 10rpx 20rpx;
+}
+
+.icon_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon_item image {
+  width: 52rpx;
+  height: 52rpx;
+
+}
+
+.icon_item text {
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  color: #333333;
+}
+
+/* 菜单1 */
+/* 基础样式 */
+.mum_1 {
+  color: rgba(102, 102, 102, 1);
+  font-family: "思源黑体";
+  font-weight: 400;
+  font-size: 26rpx;
+  letter-spacing: 1rpx;
+  /* padding: 0 0 0 30rpx; */
+}
+
+.mun_row {
+  text-align: center;
+  padding: 15rpx 0;
+  position: relative;
+  /* 让下划线可以绝对定位 */
+}
+
+/* 选中状态 */
+.mun_row.active {
+  font-size: 30rpx;
+  color: rgba(102, 102, 102, 1);
+}
+
+/* 下划线样式 */
+.underline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  /* 控制下划线宽度 */
+  height: 4rpx;
+  background-color: #007aff;
+  /* 蓝色下划线 */
+  border-radius: 2rpx;
+}
+
+/* 竞拍历史 */
+.history {
+  padding: 0 30rpx;
+  margin-top: 40rpx;
+}
+
+.liupai_tag {
+  display: flex;
+  align-items: center;
+  background-color: #EC543E;
+  padding: 10rpx 20rpx 10rpx 15rpx;
+  width: 140rpx;
+  height: 35rpx;
+  border-radius: 10rpx 25rpx 25rpx 10rpx;
+}
+
+.liupai_tag view {
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin-right: 10rpx;
+}
+
+.liupai_tag text {
+  color: #FFFFFF;
+  font-size: 24.18rpx;
+  letter-spacing: 0rpx;
+  font-family: "Source Han Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.liupai_item {
+  height: 171.1rpx;
+  /* background-color: aqua; */
+
+}
+
+.liupai_item .liupai_line {
+  width: 1rpx;
+  height: 86rpx;
+  background-color: #ED6551;
+  margin-right: 27rpx;
+  margin-left: 24rpx;
+}
+
+.liupai_xinx {
+  display: flex;
+  align-items: center;
+  margin-top: 13rpx;
+}
+
+.liupai_time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 100rpx;
+  color: #555555;
+  font-size: 24.18rpx;
+  letter-spacing: 0rpx;
+  gap: 11rpx;
+  font-size: 400;
+}
+
+.liupai_price .txt1 {
+  color: #777777;
+  font-size: 16.74rpx;
+  letter-spacing: 0rpx;
+  margin-right: 15rpx;
+}
+
+.liupai_price .txt2 {
+  color: #ED6551;
+  font-weight: 700;
+  font-size: 24.18rpx;
+}
+
+.liupai_price .txt3 {
+  color: #ED6551;
+  font-size: 16.74rpx;
+  letter-spacing: 0rpx;
+}
+
+/* 公司信息 */
+
+.firm {
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8rpx
+}
+
+.firm .firm_tag1 {
+  display: flex;
+  align-items: center;
+}
+
+.firm .firm_tag1 text {
+  color: #444444;
+  font-size: 28rpx;
+  font-weight: 400;
+}
+
+.zhongjian {
+  color: #666666;
+  font-size: 24rpx;
+  letter-spacing: 0.2rpx;
+}
+
+.firm .firm_tag1 image {
+  width: 45rpx;
+  height: 45rpx;
+  margin-right: 19rpx;
+}
+
+.firm .firm_tag2 {
+  display: flex;
+  align-items: center;
+}
+
+.firm .firm_tag2 image {
+  width: 24rpx;
+  height: 24rpx;
+  margin-right: 20rpx;
+}
+
+.firm .firm_tag2 text {
+  color: #666666;
+  font-size: 24rpx;
+  letter-spacing: 0.2rpx;
+}
+
+.beian_name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.beian_name view {
+  display: flex;
+  align-items: center;
+  margin-left: 20rpx;
+}
+
+.fangyuan {
+  color: #555555;
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+.fy_num {
+  color: #FE5054;
+  font-size: 44.63rpx;
+  font-weight: 700;
+  letter-spacing: 0.5rpx;
+}
+
+/* 人员信息 */
+.avatar-example {
+  margin-right: 64rpx;
+  width: 67rpx;
+  height: 67rpx;
+}
+
+.personnel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40rpx 80rpx 40rpx 30rpx;
+}
+
+.per_box {
+  display: flex;
+  justify-content: space-between;
+}
+
+.personnel_dianhua {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 30rpx;
+  background-color: #D3ECFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personnel_dianhua image {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.personnel_right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6rpx;
+}
+
+.personnel_gongsi .name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.personnel_gongsi {
+  color: #888888;
+  font-size: 18.6rpx;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.personnel_right .name text {
+  color: #666666;
+  font-weight: 700;
+  font-size: 26rpx;
+  letter-spacing: 1rpx;
+}
+
+.personnel_zhengshu {
+  color: #666666;
+  font-size: 16.74rpx;
+  letter-spacing: 0rpx;
+  font-weight: 400;
+}
+
+.personnel_right .name .margin-16 {
+  width: 62rpx;
+  height: 22rpx;
+  border-radius: 7.44rpx;
+  background: #95C5FF;
+  color: #FFFFFF;
+  font-size: 13rpx;
+  padding: 0 10rpx;
+  margin-left: 20rpx;
+  margin-bottom: 0rpx;
+}
+
+
+
+
+
+
+
+
+/* 证书信息 */
+.zhengshu_details {
+  padding: 20rpx 30rpx;
+}
+
+.zhengshu_top {
+  padding: 0 30rpx;
+}
+
+.zhengshu_item {
+  border: 1px solid #efefef;
+  border-radius: 8rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 0 30rpx 30rpx 30rpx;
+  margin-top: 20rpx;
+}
+
+/* 户型图 */
+.huxingtu {
+  border: 1px solid #efefef;
+  border-radius: 27.9rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 30rpx;
+  margin: 20rpx 30rpx 0 30rpx;
+}
+.huxingtu text {
+  color: #777777;
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.huxingtu_img {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.huxingtu_img text {
+  color: #666666;
+  font-size: 26rpx;
+  font-weight: 400;
+}
+.house_type {
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30rpx;
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+  margin: 20rpx 0;
+  color: #666666;
+  font-size: 26rpx;
+}
+
+
+/* 底部 */
+.back_color {
+  background: linear-gradient(to right, #ffffff 0%, #e5f1ff 50%, #ffffff 100%);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  letter-spacing: 1rpx;
+  /* position: fixed;
+  bottom: 0;
+  left: 0; */
+}
+
+.bom_details {
+  color: rgba(102, 102, 102, 1);
+  font-weight: 400;
+  font-style: "花园明朝体";
+  font-size: 40rpx;
+  display: flex;
+  /* 添加flex布局 */
+  align-items: center;
+  /* 垂直居中 */
+  flex-wrap: nowrap;
+  /* 防止换行 */
+}
+
+.bom_tit {
+  /* background-color: green; */
+  margin-right: 20rpx;
+  /* 添加右边距分隔元素 */
+}
+
+.bom_val {
+  color: rgba(153, 153, 153, 1);
+  font-weight: 400;
+  font-size: 20rpx;
+  line-height: 1;
+  /* 修改行高 */
+  /* background-color: hotpink; */
+  margin-right: 20rpx;
+  /* 添加右边距分隔元素 */
+  white-space: nowrap;
+  /* 防止文字换行 */
+}
+
+.bom_img {
+  width: 60rpx;
+  height: 60rpx;
+  /* background-color: indigo; */
+  display: flex;
+  /* 使用flex使图片居中 */
+  align-items: center;
+  justify-content: center;
+}
+
+.bom_img image {
+  width: 100%;
+  height: 100%;
+}
+
+.frt {
+  padding: 30rpx;
+}
+
+/* 挂牌信息 */
+.guapai_xinx {
+  border: 1px solid #efefef;
+  border-radius: 27.9rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 30rpx;
+  margin: 20rpx 30rpx 0 30rpx;
+}
+
+.guapai_xinx text {
+  color: #777777;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.guapai_xinx .info-label {
+  font-size: 26rpx;
+  color: #aaaaaa;
+  display: block;
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.guapai_xinx .info-value {
+  font-size: 26rpx;
+  color: #777777;
+  display: block;
+  letter-spacing: 1rpx;
+}

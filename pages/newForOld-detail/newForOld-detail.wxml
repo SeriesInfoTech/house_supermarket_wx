@@ -1,0 +1,100 @@
+<!--pages/newForOld-detail/newForOld-detail.wxml-->
+<t-toast id="t-toast" />
+<view class="page">
+    <!-- 渐变背景部分 -->
+    <view class="gradient-section">
+        <!-- 轮播图占位 -->
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{leaseimages}}">
+        </t-swiper>
+
+
+
+        <!-- 房产信息 -->
+        <view class="house-info">
+            <view class="house-name-container">
+                <view class="house_tag">
+                    <!-- <text class="name">{{leaseInfo.houseName || '暂无'}}</text> -->
+                    <!-- 产证核验标签 -->
+                    <!-- <text style="color: #666;">({{leaseInfo.paymentMethod || '支付方式未知'}})</text>
+                    <t-tag class="margin-16" theme="warning" style="background-color: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}};border: {{leaseInfo.source === 0? '#fcc629' : leaseInfo.source === 1? '#F14455' : leaseInfo.source === 2? '#43e677' : '#DDDDDD'}}; letter-spacing: 1.5rpx; height: 25rpx; font-size: 14.88rpx; text-align: center; line-height: 25rpx;">{{leaseInfo.source === 0? '个人房源' : leaseInfo.source === 1? '经纪房源' : leaseInfo.source === 2? '公司房源' : '未知房源'}}</t-tag> -->
+
+                </view>
+
+                <!-- <view class="action-icons">
+                    <view class="icon-placeholder" bind:tap="showText">
+                        <image src="/images/tag_image/分享.svg" mode="" />
+                    </view>
+                    <shoucang isCollect="{{isCollect}}"></shoucang>
+                </view> -->
+            </view>
+
+            <!-- <view class="house-code">
+                <text class="code-label">房源核验统一编码：</text>
+                <text class="code-value">{{leaseInfo.verificationCode || '暂无'}}</text>
+            </view> -->
+        </view>
+
+        <!-- 价格 -->
+        <view class="container_price">
+
+            <view class="info-item_price">
+                <view class="value">{{leaseInfo.totalArea || '--'}}m²</view>
+                <view class="label">面积</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">{{leaseInfo.type || '暂无'}}</view>
+                <view class="label">户型</view>
+            </view>
+
+            <view class="info-item_price">
+                <view class="value">{{leaseInfo.price || '--'}}元/月</view>
+                <view class="label">价格</view>
+            </view>
+        </view>
+    </view>
+    <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx" line-height='0rpx' title-inactive-color="#999999" title-active-color="#333333">
+        <van-tab title="户型图" name="a">
+            <view class="huxingtu">
+                <text>户型图</text>
+                <t-divider />
+                <view class="house_type">
+                    <text>{{leaseInfo.type || '户型暂无'}}</text>
+                    <text>{{leaseInfo.totalArea || '面积暂无'}}</text>
+                    <text>{{leaseInfo.toward || '朝向暂无'}}</text>
+                </view>
+                <view class="huxingtu_img">
+                    <!-- <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" list="{{leaseInfo.typeImg}}" bindchange="onChange" bind:tap="onClick" style="width: 100%; height: 100%;" wx:if="{{leaseInfo.typeImg && leaseInfo.typeImg.length>0}}">
+                        
+                    </t-swiper> -->
+                    <image wx:if="{{leaseInfo.typeImg}}"  src="{{leaseInfo.typeImg}}" mode="aspectFill" bindtap="onPreviewImage" />
+                    <van-empty image="search" description="暂无户型图" wx:else />
+
+
+                </view>
+
+            </view>
+            <!-- <t-image-viewer deleteBtn="{{deleteBtn}}" closeBtn="{{closeBtn}}" showIndex="{{showIndex}}" visible="{{visible}}" images="{{houseTypeImages}}" index="{{currentPreviewIndex || 0}}" bind:change="onChange" bind:delete="onDelete" bind:close="onClose"></t-image-viewer> -->
+        </van-tab>
+    </van-tabs>
+
+
+
+
+    <!-- 底部二维码 -->
+    <view class="back_color">
+        <view class="bom_details">
+            <text class="bom_tit">新宜居</text>
+            <text class="bom_val">扫码入群聊购房、谈市场、避大坑</text>
+            <view class="bom_img">
+                <image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode="" />
+            </view>
+        </view>
+    </view>
+
+
+
+
+
+
+</view>
