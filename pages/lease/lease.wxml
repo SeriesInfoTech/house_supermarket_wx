@@ -154,7 +154,7 @@
     </view>
 
 
-    <van-tabs active="a" color="#2A82E4" ellipsis='false' line-width="100rpx" line-height='0rpx' title-inactive-color="#999999" title-active-color="#333333">
+    <van-tabs active="a" color="#2A82E4" ellipsis="{{false}}" line-width="100rpx" line-height='0rpx' title-inactive-color="#999999" title-active-color="#333333">
         <van-tab title="户型图" name="a">
             <view class="huxingtu">
                 <text>户型图</text>

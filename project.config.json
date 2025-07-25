@@ -2,7 +2,12 @@
   "compileType": "miniprogram",
   "libVersion": "trial",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "value": "/minitest",
+        "type": "folder"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -25,5 +30,6 @@
     "tabSize": 2
   },
   "appid": "wxa45771f960938aac",
-  "projectname": "miniProgram"
+  "projectname": "miniProgram",
+  "testRoot": "minitest/"
 }

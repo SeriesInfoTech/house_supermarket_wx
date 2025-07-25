@@ -1,0 +1,94 @@
+/* components/home_ProjectPermit/home_ProjectPermit.wxss */
+
+.presale-permit-container {
+  margin: 20rpx;
+  /* background: #fff; */
+  /* border-radius: 16rpx; */
+  /* box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08); */
+  overflow: hidden;
+}
+
+/* 标题栏样式 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 24rpx 16rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.title {
+  font-size: 36rpx;
+  /* font-weight: 600; */
+  color: #333;
+}
+
+.more-btn {
+  font-size: 28rpx;
+  color: #1f6ced;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  background-color: rgba(31, 108, 237, 0.1);
+}
+
+/* 列表样式 */
+.project-list {
+  padding: 0 24rpx 24rpx 24rpx;
+}
+
+.list-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+/* 字段行样式 */
+.field-row {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  line-height: 1.4;
+}
+
+.field-label {
+  color: #666;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  min-width: 140rpx;
+  font-weight: 500;
+}
+
+.field-value {
+  color: #333;
+  flex: 1;
+  font-weight: 500;
+}
+
+.field-value.highlight {
+  color: #1f6ced;
+  font-weight: 600;
+}
+
+/* 状态样式 */
+.loading-state,
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx 20rpx;
+}
+
+.loading-text,
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}

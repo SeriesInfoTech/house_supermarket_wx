@@ -1,0 +1,47 @@
+<!--components/new_detail/new_detail.wxml-->
+<view class="detail-container" wx:if="{{newsDetail}}">
+  <!-- 顶部信息区域 -->
+  <view class="header-section">
+    <!-- 标题 -->
+    <view class="title">{{newsDetail.title}}</view>
+
+    <!-- 元信息 -->
+    <view class="meta-info">
+      <text class="source">{{newsDetail.source || '河南省应急管理厅'}}</text>
+      <text class="date">{{newsDetail.createDate}}</text>
+      <!-- 分类标签 -->
+      <view class="category" wx:if="{{newsDetail.typeName}}">
+        {{newsDetail.typeName}}
+      </view>
+    </view>
+
+
+  </view>
+
+  <!-- 正文内容 -->
+  <view class="content-section">
+    <rich-text class="content-text" nodes="{{formattedContent}}"></rich-text>
+  </view>
+
+  <!-- 底部标签区域 -->
+  <view class="bottom-labels" wx:if="{{newsDetail.labels && newsDetail.labels.length > 0}}">
+    <view class="labels-title">相关标签</view>
+    <view class="labels-list">
+      <view wx:for="{{newsDetail.labels}}" wx:key="index" class="label-item">
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view wx:if="{{loading}}" class="loading-container">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 错误状态 -->
+<view wx:if="{{error}}" class="error-container">
+  <text class="error-text">{{error}}</text>
+  <button class="retry-btn" bindtap="onRetry">重试</button>
+</view>

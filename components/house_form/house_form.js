@@ -23,7 +23,7 @@ Component({
     isTag:false,
     tabActive: 'new',
     tabs: [
-      { id:1,value: 'new', form: '新房' },
+      { id:1,value: 'new', form: '配售房' },
       { id:2,value: 'commercial', form: '商品房' }
     ],
     itemList: [

@@ -75,3 +75,7 @@
         <text class="home-function_title2">以旧换新</text>
     </navigator>
 </view>
+<!-- 项目许可 -->
+<home-ProjectPermit></home-ProjectPermit>
+<!-- 资讯 -->
+<home-news></home-news>

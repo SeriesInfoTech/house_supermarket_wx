@@ -1,3 +1,6 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "home-news": "/components/home_news/home_news",
+    "home-ProjectPermit": "/components/home_ProjectPermit/home_ProjectPermit"
+  }
 }

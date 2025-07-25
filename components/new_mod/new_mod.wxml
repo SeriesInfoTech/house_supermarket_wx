@@ -1,0 +1,71 @@
+<!--components/new_mod/new_mod.wxml-->
+<view class="news-container">
+  <!-- 搜索框 -->
+  <!-- <view class="search-box">
+    <input
+      class="search-input"
+      placeholder="搜索新闻..."
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearchConfirm"
+    />
+    <view class="search-icon" bindtap="onSearchConfirm">
+      <text class="icon">🔍</text>
+    </view>
+  </view> -->
+  <van-tabs
+    active="{{ active }}"
+    bind:change="onTabChange"
+    color="#1f6ced"
+    ellipsis="{{false}}"
+    swipeable="{{true}}"
+    scrollable="{{true}}"
+  >
+    <van-tab
+      wx:for="{{typeList}}"
+      wx:key="id"
+      title="{{item.typeName}}"
+    ></van-tab>
+  </van-tabs>
+
+  <!-- 新闻列表 -->
+  <view class="news-list">
+    <view
+      wx:for="{{filteredNewsList}}"
+      wx:key="id"
+      class="news-item"
+      bindtap="onNewsItemTap"
+      data-item="{{item}}"
+    >
+      <view class="news-content">
+        <image
+          wx:if="{{item.cover}}"
+          class="news-cover"
+          src="{{item.cover}}"
+          mode="aspectFill"
+          lazy-load="{{true}}"
+        ></image>
+        <view class="news-info">
+          <view class="news-title">{{item.title}}</view>
+          <view class="news-date">{{item.createDate || item.date}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多状态 -->
+    <view wx:if="{{showLoadMore}}" class="load-more">
+      <view wx:if="{{loading}}" class="loading">
+        <text class="loading-text">加载中...</text>
+      </view>
+      <view wx:elif="{{noMore}}" class="no-more">
+        <text class="no-more-text">没有更多了</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{filteredNewsList.length === 0 && !loading}}" class="empty-state">
+      <text class="empty-text">{{searchKeyword ? '未找到相关新闻' : '暂无新闻'}}</text>
+    </view>
+  </view>
+</view>
