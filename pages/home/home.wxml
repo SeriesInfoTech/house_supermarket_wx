@@ -2,7 +2,7 @@
 
 <view class="home-theme">
     <view class=".home-theme__icon">
-        <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="" />
+        <image src="/images/logo/logo1.png" mode="" />
     </view>
 
     <text class="home-theme__title">新宜居</text>
@@ -68,10 +68,10 @@
         </view>
         <text class="home-function_title2">地图找房</text>
     </view>
-    <view class="home-function1_box6">
+    <navigator class="home-function1_box6" url="/pages/houseMarket/houseMarket">
         <view class="home-function_icon6">
             <image src="https://img.js.design/assets/img/67e4abb727277df437703c02.png#1e0a9a50a8e94e520d4983d2064ad4a8" mode="" />
         </view>
         <text class="home-function_title2">以旧换新</text>
-    </view>
+    </navigator>
 </view>

@@ -1,6 +1,6 @@
 
 let ajaxTimes = 0;
-const baseUrl = "http://47.115.216.167:18080";
+const baseUrl = "http://10.102.207.39:9000";
 
 export const request = (params) => {
   let header = { ...params.header };

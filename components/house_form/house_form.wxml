@@ -1,11 +1,27 @@
 <!--components/house_form/house_form.wxml-->
 <view class="content-title">类型</view>
-<view class="content-item">
-  <block wx:for="{{itemList}}" wx:key="id">
-    <view class="content-item-box {{activeId === item.id ? 'active' : ''}}" bindtap='onItemTap' data-id="{{item.id}}" data-form="{{item.value}}">
-      <view class="detail-title {{activeId === item.id ? 'active-text' : ''}}">
-        <text>{{item.form}}</text>
+
+<!-- 房源市场页面特殊处理 -->
+<block wx:if="{{isHouseMarket}}">
+  <view class="content-item">
+    <block wx:for="{{tabs}}" wx:key="value">
+      <view class="content-item-box {{tabActive === item.value ? 'active' : ''}}" bindtap='onTabTap' data-value="{{item.value}}">
+        <view class="detail-title {{tabActive === item.value ? 'active-text' : ''}}">
+          <text>{{item.form}}</text>
+        </view>
       </view>
-    </view>
-  </block>
-</view>
+    </block>
+  </view>
+</block>
+<!-- 普通页面显示原有类型选择 -->
+<block wx:else>
+  <view class="content-item">
+    <block wx:for="{{itemList}}" wx:key="id">
+      <view class="content-item-box {{activeId === item.id ? 'active' : ''}}" bindtap='onItemTap' data-id="{{item.id}}" data-form="{{item.value}}">
+        <view class="detail-title {{activeId === item.id ? 'active-text' : ''}}">
+          <text>{{item.form}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</block>

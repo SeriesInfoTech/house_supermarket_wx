@@ -1,7 +1,7 @@
 <!--pages/houseMarket/houseMarket.wxml-->
 <view class="container">
   <view class="header"> 
-    <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode=""/>
+    <image src="/images/logo/logo1.png" mode=""/>
     <view class="search-bar">
       <icon type="search" size="20"></icon>
       <view></view>
@@ -43,20 +43,10 @@
         <houseArea bind:change='onAreaChange' wx:if="{{activeIndex === 1}}"/>
         <houseSize bind:change='onAreaChange' wx:if="{{activeIndex === 2}}"/>
         <housePrice bind:change='onAreaChange' wx:if="{{activeIndex === 3}}"/>
-        <houseForm bind:change='onAreaChange' wx:if="{{activeIndex === 4}}"/>
+        <houseForm bind:change='onAreaChange' bind:tabChange="handleTabChange" isHouseMarket="{{true}}" tabActive="{{tabActive}}" wx:if="{{activeIndex === 4}}"/>
         <houseDecoration bind:change='onAreaChange' wx:if="{{activeIndex === 5}}"/>
       </view>
     </view>
-
-  <view class="tabs-wrapper">
-        <t-tabs 
-          value="{{tabActive}}" 
-          theme="card" 
-          placement="top-right"
-          bind:change="handleTabChange">
-          <t-tab-panel wx:for="{{tabs}}" wx:key="value" value="{{item.value}}" label="{{item.label}}" />
-        </t-tabs>
-      </view>
 
   <!-- 房源列表 -->
   <view class="house-list">

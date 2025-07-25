@@ -183,7 +183,7 @@ Page({
    */
   onReady() {
     wx.setNavigationBarTitle({
-      title: '房源超市',
+      title: '以旧换新',
     })
   },
 

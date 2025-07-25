@@ -2,7 +2,7 @@
 <view class="login-container">
   <view class="login-box">
     <view class="logo-title">
-      <image src="https://img.js.design/assets/img/67e240139122ecca06dcfbb2.png#e502f477489a2cbf5925db754f23f90b" mode="aspectFit" class="logo" />
+      <image src="/images/logo/logo1.png" mode="aspectFit" class="logo" />
       <view class="title">新宜居房产服务系统</view>
       <view class="subtitle">让房产交易更简单</view>
     </view>

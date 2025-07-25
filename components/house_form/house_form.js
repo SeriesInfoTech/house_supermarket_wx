@@ -5,7 +5,14 @@ Component({
    * 组件的属性列表
    */
   properties: {
-
+    isHouseMarket: {
+      type: Boolean,
+      value: false
+    },
+    tabActive: {
+      type: String,
+      value: 'new'
+    }
   },
 
   /**
@@ -14,6 +21,11 @@ Component({
   data: {
     activeId: 0,
     isTag:false,
+    tabActive: 'new',
+    tabs: [
+      { id:1,value: 'new', form: '新房' },
+      { id:2,value: 'commercial', form: '商品房' }
+    ],
     itemList: [
       {
         id: 1,
@@ -55,6 +67,21 @@ Component({
       wx.navigateTo({
         url:''
       })
+    },
+    
+    onTabTap(e) {
+      const tabValue = e.currentTarget.dataset.value;
+      // 如果点击的是当前已选中的tab，不做任何操作
+      if (tabValue === this.data.tabActive) return;
+      
+      this.setData({
+        tabActive: tabValue
+      });
+      
+      // 触发事件通知父组件tab已切换
+      this.triggerEvent('tabChange', {
+        value: tabValue
+      });
     }
   }
 })
