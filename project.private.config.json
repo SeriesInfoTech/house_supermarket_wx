@@ -4,6 +4,20 @@
     "miniprogram": {
       "list": [
         {
+          "name": "预售证列表",
+          "pathName": "pages/presaleList/presaleList",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "资讯列表",
+          "pathName": "pages/news-demo/news-demo",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
           "name": "p合同",
           "pathName": "pages/contractAsk/contractAsk",
           "query": "",

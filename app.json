@@ -18,6 +18,9 @@
     "pages/houseLegal/houseLegal",
     "pages/maptest/maptest",
     "pages/login/login",
+    "pages/news-demo/news-demo",
+    "pages/news-detail/news-detail",
+    "pages/presaleList/presaleList",
     "pages/forsaleHouse/forsaleHouse",
     "pages/newForOld-detail/newForOld-detail"
   ],

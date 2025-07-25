@@ -1,0 +1,9 @@
+<!--pages/news-demo/news-demo.wxml-->
+<new-mod
+  newsList="{{newsList}}"
+  loading="{{loading}}"
+  noMore="{{noMore}}"
+  showLoadMore="{{showLoadMore}}"
+  bind:newsItemTap="onNewsItemTap"
+  bind:tabChange="onTabChange"
+></new-mod>

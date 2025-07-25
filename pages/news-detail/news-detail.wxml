@@ -1,0 +1,4 @@
+<!--pages/news-detail/news-detail.wxml-->
+<view class="container">
+  <new-detail newsId="{{newsId}}" dataCategory="{{dataCategory}}"></new-detail>
+</view>

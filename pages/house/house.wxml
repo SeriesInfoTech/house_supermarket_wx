@@ -140,7 +140,7 @@
         </van-row>
     </view>
 
-    <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
+    <van-tabs active="{{ active }}" color="#3077EF" ellipsis="{{false}}" swipeable="true" lazy-render="false">
 
 
         <van-tab title="楼盘表">

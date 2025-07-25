@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "new-mod": "/components/new_mod/new_mod"
+  },
+  "navigationBarTitleText": "资讯中心",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}
