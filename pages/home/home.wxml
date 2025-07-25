@@ -73,9 +73,17 @@
             <image src="https://img.js.design/assets/img/67e4abb727277df437703c02.png#1e0a9a50a8e94e520d4983d2064ad4a8" mode="" />
         </view>
         <text class="home-function_title2">以旧换新</text>
+<<<<<<< HEAD
     </navigator>
+=======
+    </view>
+>>>>>>> lxx
 </view>
 <!-- 项目许可 -->
 <home-ProjectPermit></home-ProjectPermit>
 <!-- 资讯 -->
+<<<<<<< HEAD
 <home-news></home-news>
+=======
+<home-news></home-news>
+>>>>>>> lxx
