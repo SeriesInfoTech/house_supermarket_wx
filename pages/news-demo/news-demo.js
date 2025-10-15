@@ -35,7 +35,6 @@ Page({
   onNewsItemTap(e) {
     const { item } = e.detail;
     console.log('点击的新闻项：', item);
-
     // 跳转到详情页，传递数据类别参数
     const { dataCategory } = this.data;
     wx.navigateTo({

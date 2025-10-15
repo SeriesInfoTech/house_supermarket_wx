@@ -9,26 +9,27 @@ Page({
       {
         imageUrl: "https://img.js.design/assets/img/67e6492beee5509f9b510658.png#5bf469f3b4fefc416e6ed88a1b733f84",
         title: "商品房待售",
-        background:"linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(198, 228, 218, 0.51) 50%,rgba(122, 195, 176, 1) 100%);",
-        path:"/pages/houseNotSold/houseNotSold"
+        background: "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(198, 228, 218, 0.51) 50%,rgba(122, 195, 176, 1) 100%);",
+        path: "/pages/houseNotSold/houseNotSold"
       },
+
       {
         imageUrl: "https://img.js.design/assets/img/67e6496deee5509f9b512086.png#5de6c4d0f1cccc2cfd6052322e5b2e2a",
         title: "商品房在售",
         background: "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(138, 138, 138, 0.2) 50%, rgba(153, 153, 153, 0.05) 100%);",
-        path:"/pages/houseSold/houseSold"
+        path: "/pages/houseSold/houseSold"
       },
       {
         imageUrl: "https://img.js.design/assets/img/67e64a1327277df437bca361.png#b8ec19d690c00339930db0d83872ccf1",
         title: "合同查询",
-        background:"linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 161, 97, 0.2) 100%);",
-        path:"/pages/contractAsk/contractAsk"
+        background: "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 161, 97, 0.2) 100%);",
+        path: "/pages/contractAsk/contractAsk"
       },
       {
         imageUrl: "https://img.js.design/assets/img/67e649d1eee5509f9b513c45.png#b0029b43debff647db99891754b58e30",
         title: "房源验真",
-        background:"linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(18, 144, 255, 0.07) 93.9%, rgba(0, 136, 255, 0) 100%);",
-        path:"/pages/houseTrue/houseTrue"
+        background: "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(18, 144, 255, 0.07) 93.9%, rgba(0, 136, 255, 0) 100%);",
+        path: "/pages/houseTrue/houseTrue"
       }
     ]
   },
@@ -55,7 +56,7 @@ Page({
       title: '商品房',
     })
     wx.setNavigationBarColor({
-      frontColor:'rgba(85, 85, 85, 1)',
+      frontColor: 'rgba(85, 85, 85, 1)',
     })
   },
 
