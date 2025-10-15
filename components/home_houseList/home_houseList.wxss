@@ -1,0 +1,15 @@
+.home-list-wrapper{padding:10rpx 30rpx 40rpx;background:#fff;border-radius:32rpx;margin:10rpx 24rpx;box-shadow:0 8rpx 24rpx rgba(0,0,0,0.05);} .house-card{display:flex;flex-direction:column;background:#f9fbff;border-radius:28rpx;margin-top:32rpx;overflow:hidden;box-shadow:0 4rpx 12rpx rgba(0,0,0,0.04);} .house-card:first-child{margin-top:0;} .cover{width:100%;height:220rpx;object-fit:cover;} .info{width:100%;padding:20rpx 24rpx 24rpx;display:flex;flex-direction:column;} .title-row{display:flex;align-items:center;} .name{font-size:30rpx;font-weight:600;color:#222;max-width:380rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .status-tag{margin-left:12rpx;font-size:20rpx;background:#1F6CED;color:#fff;padding:4rpx 12rpx;border-radius:8rpx;} .price{margin:12rpx 0 8rpx;font-size:22rpx;color:#666;} .price .num{color:#e53935;font-weight:600;font-size:28rpx;margin-left:8rpx;} .price .unit{font-size:20rpx;margin-left:4rpx;color:#e53935;} .sub-tags{display:flex;flex-wrap:wrap;margin-top:auto;} .sub-tag{background:#f0f5ff;color:#1F6CED;font-size:20rpx;padding:6rpx 14rpx;border-radius:20rpx;margin:6rpx 12rpx 0 0;} .more-btn{margin:40rpx auto 0;width:300rpx;text-align:center;background:#1F6CED;color:#fff;padding:20rpx 0;border-radius:50rpx;font-size:26rpx;box-shadow:0 6rpx 14rpx rgba(31,108,237,0.35);}
+/* 二手房额外样式 */
+.addr{font-size:24rpx;color:#888;margin:4rpx 0 8rpx;}
+.verify{font-size:22rpx;color:#888;margin-bottom:8rpx;}
+.row-info{display:flex;align-items:center;margin:6rpx 0 6rpx;}
+.price-green{font-size:30rpx;color:#2eaf58;font-weight:700;margin-right:16rpx;}
+.price-grey{font-size:22rpx;color:#888;}
+.list-time{align-self:flex-end;font-size:22rpx;color:#999;}
+.list-time .orange{color:#ff8f1f;}
+/* 法拍房额外样式 */
+.status-tag.orange{background:#ff9800;}
+.auction-tags{display:flex;flex-wrap:wrap;margin:10rpx 0;}
+.auction-status{display:flex;align-items:center;margin-top:6rpx;}
+.auction-status-tag{background:#ff9800;color:#fff;border-radius:12rpx;padding:6rpx 14rpx;font-size:22rpx;margin-right:12rpx;}
+.auction-time{font-size:22rpx;color:#888;}

@@ -1,6 +1,8 @@
 {
   "usingComponents": {
     "home-news": "/components/home_news/home_news",
-    "home-ProjectPermit": "/components/home_ProjectPermit/home_ProjectPermit"
+    "home-ProjectPermit": "/components/home_ProjectPermit/home_ProjectPermit",
+    "home-categoryTabs": "/components/home_categoryTabs/home_categoryTabs",
+    "home-houseList": "/components/home_houseList/home_houseList"
   }
 }

@@ -1,0 +1,54 @@
+<view class="home-list-wrapper">
+  <block wx:for="{{list}}" wx:key="id">
+    <navigator url="" class="house-card">
+      <image class="cover" src="{{item.img || item.coverImg}}" mode="aspectFill" />
+      <!-- 新房布局 -->
+      <view wx:if="{{category==='new'}}" class="info">
+        <view class="title-row">
+          <text class="name">{{item.projectName}}</text>
+          <text wx:if="{{item.tag}}" class="status-tag">{{item.tag}}</text>
+        </view>
+        <view class="address">{{item.address}}</view>
+        <view class="price">备案均价：<text class="num">{{item.price || '--'}}<text class="unit">元/㎡</text></text></view>
+        <view class="sub-tags">
+          <block wx:for="{{item.tags}}" wx:key="index">
+            <text class="sub-tag">{{item}}</text>
+          </block>
+        </view>
+      </view>
+      <!-- 二手房布局 -->
+      <view wx:elif="{{category==='second'}}" class="info">
+        <view class="title-row">
+          <text class="name">{{item.houseName}}</text>
+          <text wx:if="{{item.status}}" class="status-tag green">{{item.status}}</text>
+        </view>
+        <view class="addr">{{item.plot}} | {{item.type}}</view>
+        <view class="verify">房源核验统一编码:{{item.verificationCode}}</view>
+        <view class="row-info">
+          <text class="price-green">￥{{item.totalPrice}}万</text>
+          <text class="price-grey">{{item.price}}元/m²</text>
+        </view>
+        <view class="list-time">挂牌时间：<text class="orange">{{item.listTime}}</text></view>
+      </view>
+      <!-- 法拍房布局 -->
+      <view wx:elif="{{category==='auction'}}" class="info">
+        <view class="title-row">
+          <text class="status-tag orange">{{item.status}}</text>
+        </view>
+        <view class="name">{{item.projectName}}</view>
+        <view class="addr">{{item.area}}㎡ {{item.estateName}}</view>
+        <view class="price">起拍价：<text class="num">￥{{item.startPrice}}万</text></view>
+        <view class="auction-tags">
+          <block wx:for="{{item.tags}}" wx:key="index">
+            <text class="sub-tag">{{item}}</text>
+          </block>
+        </view>
+        <view class="auction-status">
+          <text class="auction-status-tag">{{item.auctionStatus || '正在拍卖'}}</text>
+          <text class="auction-time">起拍时间：{{item.startTime}}</text>
+        </view>
+      </view>
+    </navigator>
+  </block>
+  <view class="more-btn" bindtap="onMore">更多房源</view>
+</view>

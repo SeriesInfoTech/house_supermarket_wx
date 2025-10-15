@@ -1,82 +1,99 @@
 <!--pages/home/home.wxml-->
 
-<view class="home-theme">
-    <view class=".home-theme__icon">
-        <image src="/images/logo/logo1.png" mode="" />
-    </view>
-
-    <text class="home-theme__title">新宜居</text>
-    <!-- <text class="home-theme__subtitle">尽情挑选喜欢的房源吧~</text> -->
-</view>
-<view class="home-function">
-
-
-
-    <navigator class="home-function_item1" url='/pages/houseSelect/houseSelect' open-type="navigate">
-
-        <text class="home-function_title">商品房</text>
-        <text class="home-function_subtitle">热门品质新房</text>
-        <view class="home-function_icon">
-            <image src="https://img.js.design/assets/img/67e0b756e2d88ad539734a4c.png#a7d3305f95fef7af74ff78f676db9bd1" mode="" />
+<view class="home-hero">
+    <view class="hero-bg">
+        <image class="logo" src="/images/logo/logo1.png" mode="widthFix" />
+        <view class="brand-block">
+            <text class="brand-name">新宜居</text>
+            <text class="brand-slogan">XINYIJU.COM</text>
         </view>
-    </navigator>
-
-    <view class="home-function_item2">
-        <navigator class="home-function_item2_box1" url="/pages/secondHouse/secondHouse">
-            <view class="home-function_icon1">
-                <image src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" mode="" />
-            </view>
-            <text class="home-function_title2">二手房</text>
-            <text class="home-function_subtitle">高性价比二手好房</text>
-
-        </navigator>
-        <navigator class="home-function_item2_box2" url="/pages/houseLegal/houseLegal">
-            <view class="home-function_icon2">
-                <text class="iconfont icon-maodunjiufen"></text>
-                <!-- <image src="/images/functions/fapaifen.png" mode="" /> -->
-            </view>
-            <text class="home-function_title2">保障房</text>
-            <text class="home-function_subtitle">法拍低价好房</text>
-
-        </navigator>
-
     </view>
-
-    <view class="home-function_item3">
-      <navigator class="home-function_item2_box4" url="/pages/houseRent/houseRent">
-            <view class="home-function_icon4">
-                <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" mode="" />
+    <view class="quick-grid">
+        <view class="top-cards">
+            <navigator url="/pages/houseSelect/houseSelect" class="big-card">
+                <view class="q-icon">
+                    <image src="https://img.js.design/assets/img/67e0b756e2d88ad539734a4c.png#a7d3305f95fef7af74ff78f676db9bd1" />
+                </view>
+                <text class="q-title">房源超市</text>
+                <text class="q-sub">新乡市房源超市</text>
+            </navigator>
+            <view class="side-cards-row">
+                <navigator url="/pages/secondHouse/secondHouse" class="side-card">
+                    <view class="q-icon small pink">
+                        <image src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" />
+                    </view>
+                    <text class="q-title-sm">二手房</text>
+                    <text class="q-sub-sm">高性价比二手好房</text>
+                </navigator>
+                <navigator url="/pages/houseLegal/houseLegal" class="side-card">
+                    <view class="q-icon small gold">
+                        <text class="iconfont icon-maodunjiufen"></text>
+                    </view>
+                    <text class="q-title-sm">法拍房</text>
+                    <text class="q-sub-sm">法拍低价好房</text>
+                </navigator>
             </view>
-            <text class="home-function_title2">租赁</text>
-            <text class="home-function_subtitle">超多房源随时租</text>
-        </navigator>
-        <navigator class="home-function_item2_box3" url="/pages/houseMarket/houseMarket">
-            <view class="home-function_icon3">
-                <image src="https://img.js.design/assets/img/67de5f0300e033a5601019c3.png#49f07233d316792cec711a0ceaaf3e6e" mode="" />
+        </view>
+        <view class="second-row-cards">
+            <navigator url="/pages/houseRent/houseRent" class="mini-card">
+                <view class="q-icon small blue">
+                    <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" />
+                </view>
+                <text class="q-title-sm">租赁</text>
+                <text class="q-sub-sm">超多房源随时租</text>
+            </navigator>
+            <view class="mini-card clean">
+                <view class="q-icon small clean-bg">
+                    <image src="https://img.js.design/assets/img/67e4abb807c4c2e467ab59ba.png#07dab6527f4875d661e72dbd0d2fe682" />
+                </view>
+                <text class="q-title-sm">保洁清洗</text>
+                <text class="q-sub-sm">家居保洁清洗</text>
             </view>
-            <text class="home-function_title2">房源超市</text>
-            <text class="home-function_subtitle">热门品质新房</text>
-
-        </navigator>
-        
+            <view class="mini-card yicheng">
+                <view class="q-icon small yicheng-bg">
+                    <image src="https://img.js.design/assets/img/67de5f0300e033a5601019c3.png#49f07233d316792cec711a0ceaaf3e6e" />
+                </view>
+                <text class="q-title-sm">邑城居</text>
+                <text class="q-sub-sm">一站式家装仓</text>
+            </view>
+        </view>
+    </view>
+    <view class="info-pill-row">
+        <view class="pill-item">
+            <view class="pill-icon water"></view>
+            <text class="pill-text">积水预警信息</text>
+        </view>
+        <view class="pill-item">
+            <view class="pill-icon service"></view>
+            <text class="pill-text">房产交易服务包</text>
+            <view class="pill-badge"></view>
+        </view>
+    </view>
+    <view class="mini-features">
+        <view class="mini-item">
+            <view class="mini-icon gas"></view>
+            <text class="mini-text">燃气充值</text>
+        </view>
+        <view class="mini-item">
+            <view class="mini-icon map"></view>
+            <text class="mini-text">楼市地图</text>
+        </view>
+        <view class="mini-item">
+            <view class="mini-icon clean"></view>
+            <text class="mini-text">保洁清洗</text>
+        </view>
+        <view class="mini-item">
+            <view class="mini-icon ticket"></view>
+            <text class="mini-text">景点购票</text>
+        </view>
+        <view class="mini-item">
+            <view class="mini-icon hot"></view>
+            <text class="mini-text">热门产品</text>
+        </view>
     </view>
 </view>
-<view class="home-function1">
-    <view class="home-function1_box5">
-        <view class="home-function_icon5">
-            <image src="https://img.js.design/assets/img/67e4abb807c4c2e467ab59ba.png#07dab6527f4875d661e72dbd0d2fe682" mode="" />
-        </view>
-        <text class="home-function_title2">地图找房</text>
-    </view>
-    <navigator class="home-function1_box6" url="/pages/houseMarket/houseMarket">
-        <view class="home-function_icon6">
-            <image src="https://img.js.design/assets/img/67e4abb727277df437703c02.png#1e0a9a50a8e94e520d4983d2064ad4a8" mode="" />
-        </view>
-        <text class="home-function_title2">以旧换新</text>
-    </navigator>
-</view>
-<!-- 项目许可 -->
+<home-categoryTabs activeKey="{{activeCategory}}" bind:change="onCategoryChange"></home-categoryTabs>
+<home-houseList category="{{activeCategory}}" bind:more="onMoreHouse"></home-houseList>
 <home-ProjectPermit></home-ProjectPermit>
-<!-- 资讯 -->
 <home-news></home-news>
 

@@ -1,0 +1,12 @@
+<view class="category-tabs">
+  <view class="row first-row">
+    <block wx:for="{{topTabs}}" wx:key="key">
+      <view class="tab-item {{activeKey===item.key?'active':''}}" data-key="{{item.key}}" bindtap="onTap">{{item.title}}</view>
+    </block>
+  </view>
+  <view class="row second-row">
+    <block wx:for="{{bottomTabs}}" wx:key="key">
+      <view class="tab-item {{activeKey===item.key?'active':''}}" data-key="{{item.key}}" bindtap="onTap">{{item.title}}</view>
+    </block>
+  </view>
+</view>
