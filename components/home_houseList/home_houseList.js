@@ -138,12 +138,20 @@ Component({
       this.loadData();
     },
 
-    /**
-     * 点击查看更多
-     */
-    onMore() {
+  /**
+   * 点击查看更多
+   */
+  onMore() {
+    // 如果是新房分类，跳转到houseSold页面
+    if (this.data.category === 'new') {
+      wx.navigateTo({
+        url: '/pages/houseSold/houseSold'
+      });
+    } else {
+      // 其他分类保持原有逻辑
       this.triggerEvent("more", { category: this.data.category });
-    },
+    }
+  },
 
     /**
      * 点击二手房项

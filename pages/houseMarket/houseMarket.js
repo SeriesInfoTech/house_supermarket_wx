@@ -76,7 +76,7 @@ Page({
       let method = 'GET';
       let params = { ...houseDate,exchangeStatus:1 };
       if (tabActive === 'new') {
-        url = `/res/exchangenew/page`;
+        url = `/res/houseahinfo/page`;
         method = 'GET';
         params.pageNum = pageParams.page;
         params.pageSize = pageParams.size;
@@ -183,7 +183,7 @@ Page({
    */
   onReady() {
     wx.setNavigationBarTitle({
-      title: '以旧换新',
+      title: '法拍房',
     })
   },
 

@@ -20,8 +20,8 @@ function request(url, data = {}, method = 'GET') {
     wx.request({
       // url: 'https://res.hnssyin.cn' + url, 
 
-      // url: 'http://10.104.0.106:18040' + url, 
-      url: 'http://10.102.197.97:8080' + url, 
+      url: 'http://10.104.0.106:18040' + url, 
+      // url: 'http://10.102.197.97:8080' + url, 
       data: data,
       method: method,
       header: header,
