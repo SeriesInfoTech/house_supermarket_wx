@@ -59,12 +59,12 @@
       <view class="house-info">
         <text class="house-name">{{item.projectName}}</text>
         <view class="house-location">
-          <text>{{item.area}}</text> | <text>建面{{item.minSpace}}-{{item.maxSpace}}㎡</text>
+          <text>{{item.mainHouseType}}</text> | <text>建面{{item.floorArea}}㎡</text>
         </view>
         <text class="house-company">{{item.developer}}</text>
         <text class="house-price">备案均价：￥<text>{{item.referenceValue}}</text>元/m²</text>
         <view class="house-tags">
-          <view wx:for="{{item.labelArr}}" 
+          <view wx:for="{{item.projectLabel}}" 
                 wx:key="index" 
                 class="tag tag-yellow">
             {{item}}

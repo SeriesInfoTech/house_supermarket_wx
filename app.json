@@ -48,7 +48,7 @@
   },
   "window": {
     "navigationBarTextStyle": "white",
-  "navigationBarBackgroundColor": "#1F6CED"
+    "navigationBarBackgroundColor": "#1F6CED"
   },
   "tabBar": {
     "list": [

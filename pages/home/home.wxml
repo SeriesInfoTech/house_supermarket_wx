@@ -1,5 +1,3 @@
-<!--pages/home/home.wxml-->
-
 <view class="home-hero">
     <view class="hero-bg">
         <image class="logo" src="/images/logo/logo1.png" mode="widthFix" />
@@ -51,7 +49,7 @@
             </view>
             <view class="mini-card yicheng">
                 <view class="q-icon small yicheng-bg">
-                    <image src="https://img.js.design/assets/img/67de5f0300e033a5601019c3.png#49f07233d316792cec711a0ceaaf3e6e" />
+                    <image src="/images/functions/live-house.png" />
                 </view>
                 <text class="q-title-sm">邑城居</text>
                 <text class="q-sub-sm">一站式家装仓</text>
@@ -60,37 +58,72 @@
     </view>
     <view class="info-pill-row">
         <view class="pill-item">
-            <view class="pill-icon water"></view>
+            <view class="pill-icon water">
+              <image src="/images/tabs/water.png"/>
+            </view>
             <text class="pill-text">积水预警信息</text>
         </view>
         <view class="pill-item">
-            <view class="pill-icon service"></view>
+            <view class="pill-icon service">
+              <image src="/images/tabs/house-trade.png"/>
+            </view>
             <text class="pill-text">房产交易服务包</text>
-            <view class="pill-badge"></view>
         </view>
     </view>
     <view class="mini-features">
         <view class="mini-item">
-            <view class="mini-icon gas"></view>
+            <view class="mini-icon gas">
+              <image src="/images/tabs/gas.png"/>
+            </view>
             <text class="mini-text">燃气充值</text>
         </view>
         <view class="mini-item">
-            <view class="mini-icon map"></view>
+            <view class="mini-icon map">
+              <image src="/images/tabs/map.png"/>
+            </view>
             <text class="mini-text">楼市地图</text>
         </view>
         <view class="mini-item">
-            <view class="mini-icon clean"></view>
+            <view class="mini-icon clean">
+              <image src="/images/tabs/clean.png"/>
+            </view>
             <text class="mini-text">保洁清洗</text>
         </view>
         <view class="mini-item">
-            <view class="mini-icon ticket"></view>
+            <view class="mini-icon ticket">
+              <image src="/images/tabs/ticket.png"/>
+            </view>
             <text class="mini-text">景点购票</text>
         </view>
         <view class="mini-item">
-            <view class="mini-icon hot"></view>
+            <view class="mini-icon hot">
+              <image src="/images/tabs/hot-goods.png"/>
+            </view>
             <text class="mini-text">热门产品</text>
         </view>
     </view>
+</view>
+
+<!-- 轮播图区域 -->
+<view class="swiper">
+<swiper
+  autoplay
+  circular
+  indicator-dots
+  interval="2000"
+  indicator-color="white"
+  indicator-active-color="#1f6ced"
+>
+  <swiper-item>
+  <image src="/images/carousel/banner1.png" mode=""/>
+  </swiper-item>
+  <swiper-item>
+  <image src="/images/carousel/banner2.png" mode=""/>
+  </swiper-item>
+  <swiper-item>
+  <image src="/images/carousel/banner3.png" mode=""/>
+  </swiper-item>
+</swiper>
 </view>
 <home-categoryTabs activeKey="{{activeCategory}}" bind:change="onCategoryChange"></home-categoryTabs>
 <home-houseList category="{{activeCategory}}" bind:more="onMoreHouse"></home-houseList>

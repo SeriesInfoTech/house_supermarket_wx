@@ -1,21 +1,25 @@
 <!--pages/houseSelect/houseSelect.wxml-->
 <view class="container">
+  <view class="logo-area">
+    <image src="/images/logo/logo1.png" mode="widthFix"/>
+    <view class="brand-block">
+      <text class="brand-name">新宜居</text>
+      <text class="brand-slogan">XINYIJU.COM</text>
+    </view>
+  </view>
+
   <view class="item">
     <view 
       wx:for="{{serviceList}}" 
-      wx:key="index" 
-      class="item-box"
-      bind:tap="navigateToPage"
-      data-path="{{item.path}}"
-      style="background: {{item.background}};"
+      wx:key="index"
     >
       <image 
-        class="image" 
+        class="service-image" 
         src="{{item.imageUrl}}" 
-        mode="aspectFill"
-        style="{{item.specialStyle}}"
+        mode="widthFix"
+        bind:tap="navigateToPage"
+        data-path="{{item.path}}"
       />
-      <text class="title">{{item.title}}</text>
     </view>
   </view>
 </view>

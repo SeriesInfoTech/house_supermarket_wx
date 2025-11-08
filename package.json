@@ -1,36 +1,66 @@
 {
 
-  
+  
+
+
 
   "devDependencies": {
 
-  
+  
 
-    
+
 
-  "postcss": "^8.5.3"
+    
 
-  
+
+
+  "postcss": "^8.5.3",
+
+  
+
+
+
+    
+
+
+
+  "prettier": "3.6.2"
+
+  
+
+
 
   },
 
-  
+  
+
+
 
   "dependencies": {
 
-  
+  
 
-    
+
+
+    
+
+
 
   "@vant/weapp": "^1.11.7",
 
-  
+  
 
-    
+
+
+    
+
+
 
   "tdesign-miniprogram": "^1.8.8"
 
-  
+  
+
+
 
   }
 

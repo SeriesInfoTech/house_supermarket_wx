@@ -6,6 +6,7 @@
     <text class="more-btn" bindtap="onMoreTap">查看更多</text>
   </view>
 
+  
   <!-- 新闻列表 -->
   <view class="news-list">
     <view

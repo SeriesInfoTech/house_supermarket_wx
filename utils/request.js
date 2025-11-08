@@ -18,8 +18,10 @@ function request(url, data = {}, method = 'GET') {
       title: '加载中...'
     });
     wx.request({
-      // http://47.115.216.167:18080
-      url: 'https://res.hnssyin.cn' + url, 
+      // url: 'https://res.hnssyin.cn' + url, 
+
+      // url: 'http://10.104.0.106:18040' + url, 
+      url: 'http://10.102.197.97:8080' + url, 
       data: data,
       method: method,
       header: header,

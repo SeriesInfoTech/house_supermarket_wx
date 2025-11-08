@@ -231,20 +231,87 @@
 }
 
 /* 新首页重构样式 */
-.home-hero{position:relative;padding:40rpx 24rpx 10rpx;background:linear-gradient(180deg,#1F6CED 0%,#4d9dff 80%,#eef5ff 100%);} 
-.hero-bg{display:flex;align-items:center;}
-.hero-bg .logo{width:160rpx;}
-.brand-block{margin-left:12rpx;display:flex;flex-direction:column;color:#fff;}
-.brand-name{font-size:60rpx;font-weight:700;letter-spacing:4rpx;}
-.brand-slogan{font-size:24rpx;margin-top:4rpx;opacity:.9;}
-.quick-grid{margin-top:30rpx;}
+.home-hero{
+  position:relative;
+  padding:40rpx 24rpx 10rpx;
+  background:linear-gradient(180deg,#1F6CED 0%,#4d9dff 80%,#eef5ff 100%);
+} 
+.hero-bg{
+  display:flex;
+  align-items:center;
+}
+.hero-bg .logo{
+  width:160rpx;
+}
+.brand-block{
+  margin-left:12rpx;
+  display:flex;
+  flex-direction:column;
+  color:#fff;
+}
+.brand-name{
+  font-size:60rpx;
+  font-weight:700;
+  letter-spacing:4rpx;
+}
+.brand-slogan{
+  font-size:24rpx;
+  margin-top:4rpx;
+  opacity:.9;
+}
+.quick-grid{
+  margin-top:30rpx;
+}
 /* 顶部左大右两小结构 */
-.top-cards{display:flex;}
-.big-card{flex:1;background:#fff;border-radius:32rpx;padding:40rpx 24rpx;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);margin-right:24rpx;}
-.side-cards-row{width:360rpx;display:flex;flex-direction:column;justify-content:space-between;}
-.side-card{background:#fff;border-radius:32rpx;padding:24rpx 20rpx 20rpx;display:flex;flex-direction:column;align-items:center;box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);height:200rpx;}
-.second-row-cards{margin-top:24rpx;display:flex;justify-content:space-between;}
-.mini-card{width:32%;background:#fff;border-radius:32rpx;padding:24rpx 16rpx 20rpx;display:flex;flex-direction:column;align-items:center;box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);}
+.top-cards{
+  display:flex;
+}
+.big-card{
+  flex:1;
+  background:#fff;
+  border-radius:32rpx;
+  padding:40rpx 24rpx;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);margin-right:24rpx;}
+.side-cards-row{
+  width:360rpx;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.side-card{
+  background:#fff;
+  border-radius:32rpx;
+  padding:24rpx 20rpx 20rpx;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);
+  height:200rpx;
+}
+.side-card:first-child{
+  margin-bottom: 20rpx;
+}
+.second-row-cards{
+  margin-top:24rpx;
+  display:flex;
+  justify-content:space-between;
+}
+.mini-card{
+  width:32%;
+  background:#fff;
+  border-radius:32rpx;
+  padding:24rpx 16rpx 20rpx;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  box-shadow:0 6rpx 18rpx rgba(0,0,0,0.06);
+}
+.mini-card{
+  margin-right: 20rpx;
+}
+.mini-card:last-child{
+  margin-right: 0;
+}
 .mini-card.clean{background:linear-gradient(180deg,#ffffff 0%,#f9f4ff 70%,#ffffff 100%);} 
 .mini-card.yicheng{background:linear-gradient(180deg,#ffffff 0%,#fff5ed 70%,#ffffff 100%);} 
 .big-card{background:linear-gradient(180deg,#ffffff 0%,#f6f9ff 60%,#ffffff 100%);} 
@@ -267,21 +334,89 @@
 
 /* 功能信息条 */
 .info-pill-row{display:flex;justify-content:space-between;margin:40rpx 0 20rpx;}
-.pill-item{flex:1;background:#fff;border-radius:20rpx;padding:28rpx 24rpx;margin:0 12rpx;display:flex;align-items:center;position:relative;box-shadow:0 6rpx 16rpx rgba(0,0,0,0.04);} 
+.pill-item{flex:1;background:#fff;border-radius:20rpx;padding:28rpx 24rpx;margin:0 12rpx;  display: flex;justify-content: center;align-items: center;position:relative;box-shadow:0 6rpx 16rpx rgba(0,0,0,0.04);} 
 .pill-item:first-child{margin-left:0;} .pill-item:last-child{margin-right:0;} 
 .pill-icon{width:60rpx;height:60rpx;border-radius:50%;background:#1F6CED;opacity:.9;margin-right:20rpx;}
-.pill-icon.water{background:linear-gradient(135deg,#49a7ff,#1F6CED);} 
-.pill-icon.service{background:linear-gradient(135deg,#ffc107,#ff7d0d);} 
+.pill-icon.water{
+  background:linear-gradient(135deg,#49a7ff,#1F6CED);
+} 
+.pill-icon.water image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 5rpx;
+  margin-top: 5rpx;
+}
+.pill-icon.service{
+  background:linear-gradient(135deg,#ffc107,#ff7d0d);
+} 
+.pill-icon.service image{
+  width: 55rpx;
+  height: 55rpx;
+  margin-left: 5rpx;
+  margin-top: 5rpx;
+}
 .pill-text{font-size:26rpx;color:#333;font-weight:500;}
 .pill-badge{position:absolute;right:24rpx;top:50%;transform:translateY(-50%);width:64rpx;height:64rpx;background:linear-gradient(135deg,#1F6CED,#ffc107);border-radius:18rpx;}
 
 /* 小功能图标行 */
-.mini-features{display:flex;justify-content:space-between;margin:20rpx 0 10rpx;padding:0 10rpx;}
+.mini-features{display:flex;justify-content:space-between;margin:20rpx 0;padding:0 10rpx;}
 .mini-item{flex:1;display:flex;flex-direction:column;align-items:center;}
 .mini-icon{width:60rpx;height:60rpx;border-radius:50%;margin-bottom:12rpx;background:#e3efff;}
-.mini-icon.gas{background:linear-gradient(135deg,#1F6CED,#6ec3ff);} 
-.mini-icon.map{background:linear-gradient(135deg,#ff9800,#ffc55c);} 
-.mini-icon.clean{background:linear-gradient(135deg,#00b894,#66e6c4);} 
-.mini-icon.ticket{background:linear-gradient(135deg,#8e44ad,#c084fc);} 
-.mini-icon.hot{background:linear-gradient(135deg,#e53935,#ffa726);} 
+.mini-icon.gas{
+  background:linear-gradient(135deg,#1F6CED,#6ec3ff);
+} 
+.mini-icon.gas image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 7rpx;
+  margin-top: 6rpx;
+}
+.mini-icon.map{
+  background:linear-gradient(135deg,#ff9800,#ffc55c);
+} 
+.mini-icon.map image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 7rpx;
+  margin-top: 6rpx;
+}
+.mini-icon.clean{
+  background:linear-gradient(135deg,#00b894,#66e6c4);
+} 
+.mini-icon.clean image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 7rpx;
+  margin-top: 6rpx;
+}
+.mini-icon.ticket{
+  background:linear-gradient(135deg,#8e44ad,#c084fc);
+} 
+.mini-icon.ticket image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 7rpx;
+  margin-top: 6rpx;
+}
+.mini-icon.hot{
+  background:linear-gradient(135deg,#e53935,#ffa726);
+} 
+.mini-icon.hot image{
+  width: 45rpx;
+  height: 45rpx;
+  margin-left: 7rpx;
+  margin-top: 6rpx;
+}
 .mini-text{font-size:22rpx;color:#333;}
+/* 轮播图 */
+.swiper{
+  margin-bottom: 30rpx;  
+}
+
+.swiper image{
+  margin-top: 20rpx;
+  margin-left: 40rpx;
+  width: 90%;
+  height:90%;
+  border-radius: 10rpx;
+}

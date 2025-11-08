@@ -51,11 +51,6 @@
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/lease/lease?house_id={{item.id}}">
       <view class="house-img">
         <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
-        <view 
-        style="background:{{statusConfig[sourceMap[item.source]].bg}};color:{{statusConfig[sourceMap[item.source]].color}};border-color:{{statusConfig[sourceMap[item.source]].border}};"
-          class="house-status-tag">
-          {{sourceMap[item.source]}}房源
-        </view>
       </view>
       <view class="house-info">
         <text class="house-name">{{item.houseName}}</text>
@@ -64,7 +59,7 @@
         </view>
         <!-- <text class="house-company">检验码:{{item.checkCode}}</text> -->
         <text class="house-price">备案均价：￥<text>{{item.price}}</text>元/月</text>
-        <text wx:if="{{item.source == 0}}" class="house-origin">房东：{{item.name}}</text>
+        <!-- <text wx:if="{{item.source == 0}}" class="house-origin">房东：{{item.name}}</text> -->
         <text wx:if="{{item.source == 1}}" class="house-origin">经纪公司：{{item.name}}</text>
         <text wx:if="{{item.source == 2}}" class="house-origin">企业名称：{{item.name}}</text>
         <view class="house-tags">

@@ -154,6 +154,7 @@
     }
   },
   "setting": {
-    "urlCheck": true
+    "urlCheck": false,
+    "compileHotReLoad": true
   }
 }

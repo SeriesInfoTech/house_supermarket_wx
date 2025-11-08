@@ -35,24 +35,7 @@ Page({
       buildingType:"",
       decorationStandard:"",
       orderBy:""
-    },
-    houses: [
-      // {
-      //   id:"1",
-      //   imgUrl: "https://img.js.design/assets/img/67dc24d3e2d88ad539013782.png#c3c445d64cecce20c1a0265e7a08d468",
-      //   status: "待售",
-      //   projectName: "新投·润华 | 森林云墅",
-      //   area: "红旗区",
-      //   areaRange: "31.06-141.31m²",
-      //   developer: "河南新乡市xxxx有限公司",
-      //   recordedPrice:45000.00,
-      //   minSpace: 89.00,
-      //   maxSpace:120.00,
-      //   buildingType: "住宅",
-      //   decorationStandard: "精装"
-      // },
-     
-    ]
+    }
   },
 
   handleNavClick(e) {
@@ -78,22 +61,29 @@ Page({
     });
   },
 
-  // 加载房源数据
-   async loadHouseData() {
-    try {
-      const res = await request('/res/poappresale/searchProject/1/5', this.data.houseDate, 'GET');
-      // console.log(res.data.list);
-      this.setData({
-        houses: res.data.list || []  
-      });
-    } catch (error) {
-      console.error('获取房源数据失败:', error)
-      wx.showToast({
-        title: '数据加载失败',
-        icon: 'none'
-      })
-    } 
-  },
+// 加载房源数据
+async loadHouseData() {
+  try {
+    const res = await request('/res/projectPresale/userPage', this.data.houseDate, 'GET');
+    const houses = res.data.list.map(house => ({
+      ...house,
+      // 处理标签逻辑：根据逗号分割
+      projectLabel: house.projectLabel && typeof house.projectLabel === 'string' 
+        ? house.projectLabel.split(',').filter(tag => tag.trim() !== '')
+        : (house.projectLabel || [])
+    }));
+    
+    this.setData({
+      houses: houses || []
+    });
+  } catch (error) {
+    console.error('获取房源数据失败:', error)
+    wx.showToast({
+      title: '数据加载失败',
+      icon: 'none'
+    })
+  } 
+},
 
   onAreaChange(e){
     const {area,minSpace,maxSpace,minMoney,maxMoney,buildingType,decorationStandard} = e.detail

@@ -8,10 +8,10 @@
           <text class="name">{{item.projectName}}</text>
           <text wx:if="{{item.tag}}" class="status-tag">{{item.tag}}</text>
         </view>
-        <view class="address">{{item.address}}</view>
-        <view class="price">备案均价：<text class="num">{{item.price || '--'}}<text class="unit">元/㎡</text></text></view>
+        <view class="address">{{item.projectAddress}}</view>
+        <view class="price">备案均价：<text class="num">{{ item.referenceValue || "--" }}<text class="unit">元/㎡</text></text></view>
         <view class="sub-tags">
-          <block wx:for="{{item.tags}}" wx:key="index">
+          <block wx:for="{{item.projectLabel}}" wx:key="index">
             <text class="sub-tag">{{item}}</text>
           </block>
         </view>
@@ -28,7 +28,7 @@
           <text class="price-green">￥{{item.totalPrice}}万</text>
           <text class="price-grey">{{item.price}}元/m²</text>
         </view>
-        <view class="list-time">挂牌时间：<text class="orange">{{item.listTime}}</text></view>
+        <view class="list-time">挂牌时间：<text class="orange">{{item.time}}</text></view>
       </view>
       <!-- 法拍房布局 -->
       <view wx:elif="{{category==='auction'}}" class="info">

@@ -1,7 +1,8 @@
-import request from "../../utils/request";
+// components/home_houseList/home_houseList.js
+const { request } = require('../../request/index.js');
 
 const CATEGORY_ENDPOINT_MAP = {
-  new: "/res/projectOnSale/page",
+  new: "/res/project/userPage",
   second: "/res/houseshinfo/page",
   special: "/res/estateinfo/page?special=1",
   auction: "/res/houseahinfo/page?auction=1",
@@ -9,153 +10,150 @@ const CATEGORY_ENDPOINT_MAP = {
 };
 
 Component({
+  /**
+   * 组件的属性列表
+   */
   properties: {
     category: { type: String, value: "new", observer: "loadData" },
+    projectType: { type: Number, value: null, observer: "loadData" }, // 添加项目类型属性
   },
+
+  /**
+   * 组件的初始数据
+   */
   data: {
     list: [],
     page: 1,
     pageSize: 5,
-    loading: false,
+    loading: false, // 加载状态
+    hasMore: true
   },
-  methods: {
-    async loadData() {
-      const category = this.data.category;
-      let list = [];
-      if (category === "new") {
-        list = [
-          {
-            id: 1,
-            projectName: "威宁青运村",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "在售",
-            price: "13760",
-            address: "庆歌路10号（体育中心旁）",
-            tags: ["品牌房企", "即买即办补贴", "好房子悦生活", "优质教育"],
-          },
-          {
-            id: 2,
-            projectName: "轨道壹号城（轨道御珑壹号城）",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "尾盘",
-            price: "15125",
-            address: "高坡岭路36号",
-            tags: ["热门推荐", "近地铁", "团购楼盘", "改善置业"],
-          },
-          {
-            id: 3,
-            projectName: "威宁·首府",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "在售",
-            price: "7507",
-            address: "威宁市市区那洪大道41号",
-            tags: ["品牌房企", "即买即办补贴", "好房子悦生活", "优质教育"],
-          },
-          {
-            id: 4,
-            projectName: "威宁青川里",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "在售",
-            price: "",
-            address: "南宁市青秀区陈西路5号",
-            tags: ["品牌房企", "即买即办补贴", "好房子悦生活", "以旧换新"],
-          },
-          {
-            id: 5,
-            projectName: "轨道步云江畔",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "在售",
-            price: "10966",
-            address: "南宁市邕宁区步云路39号",
-            tags: ["旅居南宁", "品牌房企", "即买即办补贴", "好房子悦生活"],
-          },
-          {
-            id: 6,
-            projectName: "轨道御澜上城",
-            img: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            tag: "在售",
-            price: "11559",
-            address: "南宁市良庆区玉洞大道39号（第四小学和地铁口旁）",
-            tags: ["旅居南宁", "即买即办补贴", "好房子悦生活", "优质教育"],
-          },
-        ];
-      } else if (category === "second") {
-        list = [
-          {
-            id: 1,
-            coverImg: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            houseName: "南宁澳门门街",
-            plot: "兴宁区",
-            type: "1室1厅1卫",
-            verificationCode: "2025071003644",
-            totalPrice: "39",
-            price: "9074",
-            listTime: "90天前",
-            status: "产证核验",
-          },
-          {
-            id: 2,
-            coverImg: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            houseName: "南宁万达茂",
-            plot: "邕宁区",
-            type: "4室2厅2卫",
-            verificationCode: "2025071002609",
-            totalPrice: "180",
-            price: "15001",
-            listTime: "90天前",
-            status: "产证核验",
-          },
-          {
-            id: 3,
-            coverImg: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            houseName: "金碧花园",
-            plot: "青秀区",
-            type: "2室1厅1卫",
-            verificationCode: "2025071003300",
-            totalPrice: "95",
-            price: "12443",
-            listTime: "90天前",
-            status: "产证核验",
-          },
-        ];
-      } else if (category === "auction") {
-        list = [
-          {
-            id: 1,
-            coverImg: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            projectName:
-              "南宁市青秀区凤凰岭路16号荣和大地·公园大道8号楼1单元二十层2001号",
-            estateName: "荣和大地",
-            area: "92.38",
-            startPrice: "184.25",
-            startTime: "2023-04-22 10:00",
-            status: "一拍",
-            auctionStatus: "正在拍卖",
-            tags: ["可贷款"],
-          },
-          {
-            id: 2,
-            coverImg: "https://imgs.699pic.com/images/500/545/039.jpg!seo.v1",
-            projectName: "南宁市西乡塘区鲁班路93号瀚林华府01栋B座1601号",
-            estateName: "瀚林华府",
-            area: "143.98",
-            startPrice: "151.04",
-            startTime: "2023-06-15 10:00",
-            status: "一拍",
-            auctionStatus: "正在拍卖",
-            tags: ["9折起拍", "可贷款"],
-          },
-        ];
-      }
-      this.setData({ list });
-    },
-    onMore() {
-      this.triggerEvent("more", { category: this.data.category });
-    },
-  },
+
+  /**
+   * 组件生命周期
+   */
   lifetimes: {
     attached() {
       this.loadData();
-    },
+    }
   },
+
+  /**
+   * 组件的方法列表
+   */
+  methods: {
+    /**
+     * 加载房源数据
+     * @param {boolean} refresh - 是否为刷新操作（重置分页）
+     */
+    async loadData(refresh = false) {
+      const category = this.data.category;
+
+      // 重置分页信息（如果是刷新）
+      if (refresh) {
+        this.setData({
+          page: 1,
+          hasMore: true
+        });
+      }
+
+      // 如果没有更多数据或正在加载，停止请求
+      if (!this.data.hasMore || this.data.loading) return;
+
+      // 设置加载状态为 true
+      this.setData({ loading: true });
+
+      try {
+        const endpoint = CATEGORY_ENDPOINT_MAP[category];
+        const requestData = {
+          page: this.data.page,
+          limit: this.data.pageSize
+        };
+
+        // 如果是新房并且指定了项目类型，则添加 projectType 参数
+        if (category === 'new' && this.data.projectType !== null) {
+          requestData.projectType = this.data.projectType;
+        }
+
+        const res = await request({
+          url: endpoint,
+          method: 'GET',
+          data: requestData
+        });
+
+        // 在处理接口响应的地方添加数据转换逻辑
+        if (res.data.code === 0) {
+          let newList = res.data.data.list || [];
+
+          // 处理标签数据：将逗号分隔的字符串转为数组
+          newList = newList.map(item => {
+            // 仅处理有projectLabel且为字符串类型的情况
+            if (item.projectLabel && typeof item.projectLabel === 'string') {
+              return {
+                ...item,
+                // 分割逗号并过滤空字符串
+                projectLabel: item.projectLabel.split(',').filter(tag => tag.trim() !== '')
+              };
+            }
+            // 对于没有标签或格式不符的情况，返回空数组避免报错
+            return {
+              ...item,
+              projectLabel: item.projectLabel || []
+            };
+          });
+
+          const total = res.data.data.total || 0;
+
+          // 合并数据：刷新时替换，加载更多时追加
+          const updatedList = refresh ? newList : [...this.data.list, ...newList];
+
+          this.setData({
+            list: updatedList,
+            hasMore: this.data.page * this.data.pageSize < total,
+            page: this.data.page + 1
+          });
+        } else {
+          console.error('获取房源数据失败:', res.data.msg);
+          wx.showToast({
+            title: '加载失败',
+            icon: 'none'
+          });
+        }
+      } catch (error) {
+        console.error('请求房源接口出错:', error);
+        wx.showToast({
+          title: '网络错误',
+          icon: 'none'
+        });
+      } finally {
+        // 无论成功失败，都关闭加载状态
+        this.setData({ loading: false });
+      }
+    },
+
+    /**
+     * 加载更多数据
+     */
+    loadMore() {
+      this.loadData();
+    },
+
+    /**
+     * 点击查看更多
+     */
+    onMore() {
+      this.triggerEvent("more", { category: this.data.category });
+    },
+
+    /**
+     * 点击二手房项
+     */
+    onHouseItemTap(e) {
+      const { item } = e.currentTarget.dataset;
+      // 跳转到二手房详情页
+      wx.navigateTo({
+        url: `/pages/second-house-detail/second-house-detail?id=${item.id}`
+      });
+    }
+  }
 });

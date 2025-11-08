@@ -51,20 +51,15 @@
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/twohand/twohand?house_id={{item.id}}">
       <view class="house-img">
         <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
-        <view 
-        style="background:{{statusConfig[item.status].bg}};color:{{statusConfig[item.status].color}};border-color:{{statusConfig[item.status].border}};"
-          class="house-status-tag">
-          {{item.status}}
-        </view>
       </view>
       <view class="house-info">
         <text class="house-name">{{item.houseName}}</text>
         <view class="house-location">
           <text>{{item.type}}</text> | <text>建面{{item.totalArea}}㎡</text>
         </view>
-        <!-- <text class="house-company">检验码:{{item.checkCode}}</text> -->
-        <text class="house-price">总价：￥<text>{{item.totalPrice}}</text>元</text>
-        <text class="house-origin">房东：{{item.name}}</text>
+        <text class="house-company">检验码:{{item.verificationCode}}</text>
+        <text class="house-price">总价：￥<text>{{item.totalPrice}}</text>万元</text>
+        <!-- <text class="house-origin">房东：{{item.name}}</text> -->
         <view class="house-tags">
           <view class="tag {{item.type === '三居室'? 'tag-blue' : 'tag-orange'}}">{{item.type}}</view>
           <view class="tag {{purposeMap[item.purposes] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{purposeMap[item.purposes]}}</view>

@@ -1,6 +1,8 @@
 
 let ajaxTimes = 0;
-const baseUrl = "https://res.hnssyin.cn";
+// const baseUrl = "https://res.hnssyin.cn";
+// const baseUrl = "http://10.104.0.106:18040";
+const baseUrl = "http://10.102.197.97:8080";
 
 export const request = (params) => {
   let header = { ...params.header };
