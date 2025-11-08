@@ -2,7 +2,7 @@
 const { request } = require('../../request/index.js');
 
 const CATEGORY_ENDPOINT_MAP = {
-  new: "/res/project/userPage",
+  new: "/res/projectOnSale/userPage",
   second: "/res/houseshinfo/page",
   special: "/res/estateinfo/page?special=1",
   auction: "/res/houseahinfo/page?auction=1",
