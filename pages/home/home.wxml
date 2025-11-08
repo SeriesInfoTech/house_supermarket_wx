@@ -128,5 +128,5 @@
 <home-categoryTabs activeKey="{{activeCategory}}" bind:change="onCategoryChange"></home-categoryTabs>
 <home-houseList category="{{activeCategory}}" bind:more="onMoreHouse"></home-houseList>
 <home-ProjectPermit></home-ProjectPermit>
-<home-news></home-news>
+<!-- <home-news></home-news> -->
 

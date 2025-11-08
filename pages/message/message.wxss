@@ -1,4 +1,4 @@
-/* pages/news-demo/news-demo.wxss */
+/* pages/message/message.wxss */
 
 .container {
   height: 100vh;

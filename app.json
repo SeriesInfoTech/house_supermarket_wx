@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/home/home",
+    "pages/message/message",
     "pages/service/service",
     "pages/contact/contact",
     "pages/house/house",
@@ -18,7 +19,6 @@
     "pages/houseLegal/houseLegal",
     "pages/maptest/maptest",
     "pages/login/login",
-    "pages/news-demo/news-demo",
     "pages/news-detail/news-detail",
     "pages/presaleList/presaleList",
     "pages/forsaleHouse/forsaleHouse",
@@ -57,6 +57,12 @@
         "iconPath": "/images/tabs/home.png",
         "text": "首页",
         "selectedIconPath": "/images/tabs/home-active.png"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "iconPath": "/images/tabs/message.png",
+        "text":"资讯",
+        "selectedIconPath": "/images/tabs/message-active.png"
       },
       {
         "pagePath": "pages/service/service",

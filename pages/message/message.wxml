@@ -1,4 +1,4 @@
-<!--pages/news-demo/news-demo.wxml-->
+<!--pages/message/message.wxml-->
 <new-mod
   newsList="{{newsList}}"
   loading="{{loading}}"

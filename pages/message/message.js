@@ -1,4 +1,4 @@
-// pages/news-demo/news-demo.js
+// pages/message/message.js
 import {request} from "../../request/index.js"
 Page({
 

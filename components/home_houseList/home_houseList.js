@@ -66,7 +66,7 @@ Component({
       try {
         const endpoint = CATEGORY_ENDPOINT_MAP[category];
         const requestData = {
-          page: this.data.page,
+          current: this.data.page,
           limit: this.data.pageSize
         };
 

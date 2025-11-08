@@ -83,7 +83,7 @@ Component({
     onMoreTap() {
       // 跳转到新闻列表页
       wx.navigateTo({
-        url: '/pages/news-demo/news-demo'
+        url: '/pages/message/message'
       });
     }
   }
