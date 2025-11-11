@@ -132,26 +132,44 @@ Component({
     },
 
     /**
+     * 点击新房或特殊房源卡片
+     */
+    onHouseCardTap(e) {
+      const { item } = e.currentTarget.dataset;
+
+      // 根据分类决定跳转路径
+      if (this.data.category === 'second') {
+        wx.navigateTo({
+          url: `/pages/twohand/twohand?house_id=${item.id}`
+        });
+      } else {
+        wx.navigateTo({
+          url: `/pages/house/house?house_id=${item.id}`
+        });
+      }
+    },
+
+    /**
      * 加载更多数据
      */
     loadMore() {
       this.loadData();
     },
 
-  /**
-   * 点击查看更多
-   */
-  onMore() {
-    // 如果是新房分类，跳转到houseSold页面
-    if (this.data.category === 'new') {
-      wx.navigateTo({
-        url: '/pages/houseSold/houseSold'
-      });
-    } else {
-      // 其他分类保持原有逻辑
-      this.triggerEvent("more", { category: this.data.category });
-    }
-  },
+    /**
+     * 点击查看更多
+     */
+    onMore() {
+      // 如果是新房分类，跳转到houseSold页面
+      if (this.data.category === 'new') {
+        wx.navigateTo({
+          url: '/pages/houseSold/houseSold'
+        });
+      } else {
+        // 其他分类保持原有逻辑
+        this.triggerEvent("more", { category: this.data.category });
+      }
+    },
 
     /**
      * 点击二手房项

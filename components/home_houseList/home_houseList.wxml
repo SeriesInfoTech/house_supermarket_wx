@@ -1,6 +1,7 @@
 <view class="home-list-wrapper">
   <block wx:for="{{list}}" wx:key="id">
-    <navigator url="" class="house-card">
+    <navigator class="house-card"
+      url="{{category==='second'?'/pages/twohand/twohand?house_id='+item.id:'/pages/house/house?house_id='+item.id}}">
       <image class="cover" src="{{item.img || item.coverImg}}" mode="aspectFill" />
       <!-- 新房布局 -->
       <view wx:if="{{category==='new'}}" class="info">
@@ -9,7 +10,8 @@
           <text wx:if="{{item.tag}}" class="status-tag">{{item.tag}}</text>
         </view>
         <view class="address">{{item.projectAddress}}</view>
-        <view class="price">备案均价：<text class="num">{{ item.referenceValue || "--" }}<text class="unit">元/㎡</text></text></view>
+        <view class="price">备案均价：<text class="num">{{ item.referenceValue || "--" }}<text class="unit">元/㎡</text></text>
+        </view>
         <view class="sub-tags">
           <block wx:for="{{item.projectLabel}}" wx:key="index">
             <text class="sub-tag">{{item}}</text>

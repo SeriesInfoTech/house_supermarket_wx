@@ -36,9 +36,8 @@ page {
 
 /* 房产信息 */
 .house-info {
-    padding: 30rpx;
-    padding-bottom: 20rpx;
-    border-bottom: 1rpx solid #eee;
+    padding: 0;
+    margin-bottom: 20rpx;
 }
 
 /* 房产名称和图标的外层容器 */
@@ -55,7 +54,7 @@ page {
 }
 
 /* 房产名称 */
-.name {
+.house-name-container .name {
     font-size: 36rpx;
     font-weight: bold;
     color: #333;
@@ -109,28 +108,8 @@ page {
     color: #999;
 }
 
-
-/* 价格和标签 */
-
-
-/* .tags {
-    display: flex;
-    gap: 16rpx;
-    margin-left: 30rpx;
-    margin-top: -10rpx;
-}
-
-.tags .tag {
-    padding: 8rpx 16rpx;
-    background-color: #e4edfd;
-    border-radius: 8rpx;
-    font-size: 12rpx;
-    color: #6a99f2;
-    margin-top: -10rpx;
-} */
-
 .container_price {
-    padding: 10rpx 110rpx 10rpx 30rpx;
+    padding: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -153,9 +132,19 @@ page {
 }
 
 /* 详细信息 */
-.detail-info {
-    letter-spacing: 1rpx;
-    padding: 0 30rpx;
+.detail-info,
+.loupan_details {
+  border: 1px solid #efefef;
+  border-radius: 27.9rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 30rpx;
+  margin: 20rpx 30rpx 0 30rpx;
+}
+
+.detail-info text{
+  color: #777777;
+  font-size: 30rpx;
+  font-weight: 700;
 }
 
 

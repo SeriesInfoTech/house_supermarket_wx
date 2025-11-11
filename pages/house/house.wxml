@@ -13,128 +13,108 @@
         <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{houseImages}}">
         </t-swiper>
 
-        <!-- 房产信息 -->
-        <view class="house-info">
-            <view class="house-name-container">
-                <view class="house_tag">
-                    <text class="name">{{baseInfo.projectName || '暂无'}}</text>
-                    <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 25rpx; font-size: 16rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
-                </view>
 
-                <!-- <view class="action-icons">
-                    <view class="icon-placeholder" bindtap="showText">
-                        <image src="/images/tag_image/分享.svg" mode="" />
-                    </view>
-
-                    <shoucang isCollect="{{isCollect}}"></shoucang>
-                </view> -->
-            </view>
-
-            <view class="house-code">
-                <text class="code-label">房源核验统一编码：</text>
-                <text class="code-value">数据缺失</text>
-            </view>
-        </view>
-
-        <!-- 价格和标签 -->
-
-        <!-- <view class="tags">
-            <view class="tag">车位充足</view>
-            <view class="tag">绿化率高</view>
-            <view class="tag">朝南</view>
-        </view> -->
-
-        <view class="container_price">
-
-            <view class="info-item_price">
-                <view class="value">{{baseInfo.minSpace || 'xx'}}-{{baseInfo.maxSpace || 'xx'}}m²</view>
-                <view class="label">面积区间</view>
-            </view>
-
-            <view class="info-item_price">
-                <view class="value">{{baseInfo.projectBrand || '未知'}}</view>
-                <view class="label">项目品牌</view>
-            </view>
-
-            <view class="info-item_price">
-                <view class="value">{{baseInfo.referenceValue || '--'}}元/m²</view>
-                <view class="label">备案均价</view>
-            </view>
-        </view>
 
 
         <!-- 详细信息 -->
         <view class="detail-info">
+            <!-- 房产信息 -->
+            <view class="house-info">
+                <view class="house-name-container">
+                    <view class="house_tag">
+                        <text class="name">{{baseInfo.projectName || '暂无'}}</text>
+                        <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 35rpx; font-size: 20rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
+                    </view>
+                </view>
+
+                <view class="house-code">
+                    <text class="code-label">房源核验统一编码：</text>
+                    <text class="code-value">暂无</text>
+                </view>
+            </view>
+
+            <view class="container_price">
+
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.mainHouseType}}</view>
+                    <view class="label">房屋类型</view>
+                </view>
+
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.projectBrand || '暂无'}}</view>
+                    <view class="label">项目品牌</view>
+                </view>
+
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.referenceValue || '--'}}元/m²</view>
+                    <view class="label">备案均价</view>
+                </view>
+            </view>
+        
             <van-row>
                 <van-col span="6" class="info-label">总价区间</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.minMoney || '--'}}-{{baseInfo.maxMoney}}万元</van-col>
+                <van-col span="14" offset="2" class="info-value">暂无</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">类型</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.buildingType || '未知'}}</van-col>
-            </van-row>
-            <van-row>
-                <van-col span="6" class="info-label">装修</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.decorationStandard || '未知'}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.buildingType || '暂无'}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">开发商</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.developer || '未知'}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.developer || '暂无'}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">区域</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.area || '未知'}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.area || '暂无'}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">已售房数</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.soldNum}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.soldNum || "暂无"}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">可售房数</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.availableNum}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.totalHouses || "暂无"}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">项目简介</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.projectIntro}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.introduction || "暂无"}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">区县ID</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.districtId}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.countyId || "暂无"}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">咨询电话</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.contactInfo}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.contactInfo || "暂无"}}</van-col>
             </van-row>
             <van-row>
                 <van-col span="6" class="info-label">标签</van-col>
-                <van-col span="14" offset="4" class="info-value">{{baseInfo.label || '暂无'}}</van-col>
+                <van-col span="14" offset="2" class="info-value">{{baseInfo.projectLabel || '暂无'}}</van-col>
             </van-row>
+            <!-- 地址信息 -->
+            <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
+              <view class="location-icon">
+                  <image src="/images/tag_image/地址.svg" mode="" />
+              </view>
+              <text class="address-text">{{baseInfo.projectAddress || '暂无'}}</text>
+            </navigator>
         </view>
-
-        <!-- 地址信息 -->
-        <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
-            <view class="location-icon">
-                <image src="/images/tag_image/地址.svg" mode="" />
-            </view>
-            <text class="address-text">{{baseInfo.projectAddress || '未知'}}</text>
-        </navigator>
     </view>
+
     <!-- 楼盘信息 -->
-
-
     <view class="loupan_details">
         <text class="loupan_tit">楼盘信息</text>
         <van-row wx:for="{{loupan_details}}" wx:key="label">
             <van-col span="6" class="info-label">{{item.label}}</van-col>
-            <van-col span="14" offset="4" class="info-value">
+            <van-col span="14" offset="2" class="info-value">
                 <block wx:if="{{item.label === '房屋性质：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1? '出租' : CommercialFloorInfo[item.value] === 2? '二手' : '未知'}}
+                    {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1? '出租' : CommercialFloorInfo[item.value] === 2? '二手' : '暂无'}}
                 </block>
                 <block wx:elif="{{item.label === '房屋类型：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1? '办公': CommercialFloorInfo[item.value] === 2? '商业': '未知'}}
+                    {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1? '办公': CommercialFloorInfo[item.value] === 2? '商业': '暂无'}}
                 </block>
                 <block wx:else>
-                    {{CommercialFloorInfo[item.value] || '未知'}}
+                    {{CommercialFloorInfo[item.value] || '暂无'}}
                 </block>
             </van-col>
         </van-row>
@@ -238,7 +218,7 @@
                     <van-col span="9" class="info-label">{{item.label}}</van-col>
                     <van-col span="14" offset="1" class="info-value">
                         <block wx:if="{{item.label === '销售对象：'}}">
-                            {{proInfo_box[item.value]===1? '个人': proInfo_box[item.value]===2? '企业': '未知'}}
+                            {{proInfo_box[item.value]===1? '个人': proInfo_box[item.value]===2? '企业': '暂无'}}
                         </block>
                         <block wx:elif="{{item.label === '建筑面积：'}}">
                             {{proInfo_box[item.value] || '--'}}㎡
@@ -273,7 +253,7 @@
                             <van-col span="9" class="info-label">{{item.label}}</van-col>
                             <van-col span="14" offset="1" class="info-value">
                                 <block wx:if="{{item.label === '状态'}}">
-                                    <t-tag class="margin-16" variant="light-outline" theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}" size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] === 1? '注销': brokerInfo[item.value] === 2? '冻结': '未知'}}</t-tag>
+                                    <t-tag class="margin-16" variant="light-outline" theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}" size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] === 1? '注销': brokerInfo[item.value] === 2? '冻结': '暂无'}}</t-tag>
                                 </block>
                                 <block wx:else>
                                     {{brokerInfo[item.value] || '暂无'}}
@@ -474,7 +454,7 @@
                                 <van-col span="6" class="info-label">状态:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
                                     <t-tag theme="{{currentYangban.areaPlotHouseDTO.state === 0? 'primary':currentYangban.areaPlotHouseDTO.state === 1? 'success': currentYangban.areaPlotHouseDTO.state === 2? 'danger': 'info'}}" size="small">
-                                        {{currentYangban.areaPlotHouseDTO.state === 0? '未售出': currentYangban.areaPlotHouseDTO.state === 1? '已售出': currentYangban.areaPlotHouseDTO.state === 2? '删除': '未知'}}
+                                        {{currentYangban.areaPlotHouseDTO.state === 0? '未售出': currentYangban.areaPlotHouseDTO.state === 1? '已售出': currentYangban.areaPlotHouseDTO.state === 2? '删除': '暂无'}}
                                     </t-tag>
                                 </van-col>
                             </van-row>
@@ -498,14 +478,14 @@
                             <van-row>
                                 <van-col span="6" class="info-label">房屋性质:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.nature === 0? '商品房': currentYangban.areaPlotHouseDTO.nature === 1? '出租': currentYangban.areaPlotHouseDTO.nature === 2? '二手': '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.nature === 0? '商品房': currentYangban.areaPlotHouseDTO.nature === 1? '出租': currentYangban.areaPlotHouseDTO.nature === 2? '二手': '暂无'}}
                                 </van-col>
                             </van-row>
 
                             <van-row>
                                 <van-col span="6" class="info-label">房屋类型:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.example === 0? '样板房': currentYangban.areaPlotHouseDTO.example === 1? '实体房': '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.example === 0? '样板房': currentYangban.areaPlotHouseDTO.example === 1? '实体房': '暂无'}}
                                 </van-col>
                             </van-row>
 
@@ -533,33 +513,30 @@
                             <van-row>
                                 <van-col span="6" class="info-label">装修标准:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.decorated || '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.decorated || '暂无'}}
                                 </van-col>
                             </van-row>
 
                             <van-row>
                                 <van-col span="6" class="info-label">材质说明:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.materials || '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.materials || '暂无'}}
                                 </van-col>
                             </van-row>
 
                             <van-row>
                                 <van-col span="6" class="info-label">工艺说明:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.technology || '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.technology || '暂无'}}
                                 </van-col>
                             </van-row>
 
                             <van-row>
                                 <van-col span="6" class="info-label">详细说明:</van-col>
                                 <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.detail || '未知'}}
+                                    {{currentYangban.areaPlotHouseDTO.detail || '暂无'}}
                                 </van-col>
                             </van-row>
-
-
-
                         </view>
                     </view>
                 </block>
@@ -585,10 +562,4 @@
             </view>
         </view>
     </view>
-
-
-
-
-
-
 </view>

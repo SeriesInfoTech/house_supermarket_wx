@@ -3,9 +3,7 @@ import { Toast } from 'tdesign-miniprogram';
 import { request } from "../../request/index"
 import ActionSheet, { ActionSheetTheme } from 'tdesign-miniprogram/action-sheet/index';
 
-
 Page({
-
     /**
      * 页面的初始数据
      */
@@ -17,8 +15,6 @@ Page({
         interval: 5000,
         paginationPosition: 'bottom-right',
         navigation: { type: 'fraction' },
-
-
 
         // 存储二手房信息
         TwoHandInfo: {},
@@ -34,27 +30,31 @@ Page({
         houseTypeImages: [],
         roomtype: ''
     },
+    
     // 获取二手房信息
     async getTwoInfo() {
         try {
+            // 修改接口地址与Vue文件保持一致
             const res = await request({
-                url: `/res/houseshinfo/getPersonalById/${this.house_id}`,
+                url: `/res/houseshinfo/${this.house_id}`,
                 method: 'GET'
             })
 
-
             console.log(res.data.data.typeImg);
             this.setData({
-                TwoHandInfo: res.data.data,
+                TwoHandInfo: res.data.data || {},  // 添加默认值处理
                 TwoHandImage: res.data.data?.previewImg || [],
                 headImg: res.data.data.broker?.photoUrl,
-
             })
-
         } catch (error) {
             console.log(error);
+            // 错误处理，设置默认空对象
+            this.setData({
+                TwoHandInfo: {}
+            });
         }
     },
+    
     // 获取户型图
     async getImage() {
         try {
@@ -87,7 +87,6 @@ Page({
         }
     },
 
-
     // 图片预览
     onClick() {
         if (this.data.houseTypeImages.length > 0) {
@@ -98,6 +97,7 @@ Page({
             });
         }
     },
+    
     onChange(e) {
         const { index } = e.detail;
         this.setData({
@@ -133,6 +133,7 @@ Page({
             message: '请在右上角分享',
         });
     },
+    
     /**
      * 生命周期函数--监听页面加载
      */
