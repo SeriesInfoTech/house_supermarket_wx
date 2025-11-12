@@ -13,9 +13,6 @@
         <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{houseImages}}">
         </t-swiper>
 
-
-
-
         <!-- 详细信息 -->
         <view class="detail-info">
             <!-- 房产信息 -->
@@ -23,7 +20,7 @@
                 <view class="house-name-container">
                     <view class="house_tag">
                         <text class="name">{{baseInfo.projectName || '暂无'}}</text>
-                        <t-tag class="margin-16" theme="success" style="background-color: #43e677;border: #43e677; letter-spacing: 1.5rpx; height: 35rpx; font-size: 20rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
+                        <t-tag class="margin-16" theme="success" style="background-color: #c8ffdacb;border-color: #00aa36;color: #00aa36; letter-spacing: 1.5rpx; height: 40rpx; font-size: 22rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
                     </view>
                 </view>
 
@@ -33,8 +30,19 @@
                 </view>
             </view>
 
-            <view class="container_price">
+            <van-row>
+              <van-col class="info-value">
+                  <view class="tag-container">
+                      <block wx:for="{{baseInfo.labels}}" wx:key="index">
+                          <t-tag class="custom-tag" theme="light-outline" size="small" style="margin-right: 10rpx; margin-bottom: 10rpx;">
+                              {{item}}
+                          </t-tag>
+                      </block>
+                  </view>
+              </van-col>
+            </van-row>
 
+            <view class="container_price">
                 <view class="info-item_price">
                     <view class="value">{{baseInfo.mainHouseType}}</view>
                     <view class="label">房屋类型</view>
@@ -87,10 +95,7 @@
                 <van-col span="6" class="info-label">咨询电话</van-col>
                 <van-col span="14" offset="2" class="info-value">{{baseInfo.contactInfo || "暂无"}}</van-col>
             </van-row>
-            <van-row>
-                <van-col span="6" class="info-label">标签</van-col>
-                <van-col span="14" offset="2" class="info-value">{{baseInfo.projectLabel || '暂无'}}</van-col>
-            </van-row>
+
             <!-- 地址信息 -->
             <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
               <view class="location-icon">
@@ -104,6 +109,7 @@
     <!-- 楼盘信息 -->
     <view class="loupan_details">
         <text class="loupan_tit">楼盘信息</text>
+        <t-divider />
         <van-row wx:for="{{loupan_details}}" wx:key="label">
             <van-col span="6" class="info-label">{{item.label}}</van-col>
             <van-col span="14" offset="2" class="info-value">
@@ -118,6 +124,14 @@
                 </block>
             </van-col>
         </van-row>
+    </view>
+
+    <view class="loupan_intro">
+      <text class="loupan_tit">楼盘简介</text>
+      <t-divider />
+      <van-row>
+        <van-col class="info-value">{{baseInfo.srInfo || "暂无"}}</van-col>
+      </van-row>
     </view>
 
     <van-tabs active="{{ active }}" color="#3077EF" ellipsis="{{false}}" swipeable="true" lazy-render="false">
