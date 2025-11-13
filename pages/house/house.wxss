@@ -149,7 +149,6 @@ page {
 
 .custom-tag {
   background-color: #c8ffdacb; 
-  border-color: #00aa36;    
   color: #00aa36;          
   font-size: 26rpx;
   padding: 8rpx 16rpx;

@@ -31,7 +31,8 @@ page {
 }
 
 .ez-info,
-.loupan_details
+.loupan_details,
+.loupan_intro
 {
   border: 1px solid #efefef;
   border-radius: 27.9rpx;
@@ -149,7 +150,6 @@ page {
 
 .custom-tag {
   background-color: #97bcfc9f;
-  border-color: #1f6ced;
   color: #1f6ced;      
   font-size: 26rpx;
   padding: 8rpx 16rpx;

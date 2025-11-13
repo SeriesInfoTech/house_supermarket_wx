@@ -34,13 +34,14 @@
             <van-col class="info-value">
                 <view class="tag-container">
                     <block wx:for="{{baseInfo.labels}}" wx:key="index">
-                        <t-tag class="custom-tag" theme="light-outline" size="small" style="margin-right: 10rpx; margin-bottom: 10rpx;">
+                        <t-tag class="custom-tag" theme="light-outline" size="small" style="margin-right: 10rpx; margin-bottom: 10rpx;  border-color: #1f6ced;">
                             {{item}}
                         </t-tag>
                     </block>
                 </view>
             </van-col>
           </van-row>
+          <t-divider />
 
           <view class="container_price">
               <view class="info-item_price">
@@ -70,13 +71,13 @@
                   <van-col span="8" class="info-label">装修标准</van-col>
                   <van-col span="14" offset="2" class="info-value">{{baseInfo.decorationStandard || '暂无'}}</van-col>
               </van-row>
-              <!-- <van-row>
-                  <van-col span="8" class="info-label">开发商</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.projectCompany || '暂无'}}</van-col>
-              </van-row> -->
               <van-row>
-                  <van-col span="8" class="info-label">占地面积</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.totalConstructionArea || '--'}}m²</van-col>
+                  <van-col span="8" class="info-label">开发商</van-col>
+                  <van-col span="14" offset="2" class="info-value">{{baseInfo.developer || '暂无'}}</van-col>
+              </van-row>
+              <van-row>
+                  <van-col span="8" class="info-label">所处区域</van-col>
+                  <van-col span="14" offset="2" class="info-value">{{baseInfo.countyName || '--'}}</van-col>
               </van-row>
               <van-row>
                   <van-col span="8" class="info-label">认购开始时间</van-col>
@@ -88,7 +89,7 @@
               </van-row>
               <van-row>
                   <van-col span="8" class="info-label">项目简介</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.projectIntro}}</van-col>
+                  <van-col span="13" offset="2" class="info-value">{{baseInfo.projectIntro}}</van-col>
               </van-row>
           </view>
 
@@ -122,6 +123,14 @@
                 </block>
             </van-col>
         </van-row>
+    </view>
+
+    <view class="loupan_intro">
+      <text class="loupan_tit">楼盘简介</text>
+      <t-divider />
+      <van-row>
+        <van-col class="info-value">{{baseInfo.projectIntro|| "暂无"}}</van-col>
+      </van-row>
     </view>
 
     <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
@@ -164,6 +173,7 @@
                     </picker>
                 </view>
             </view>
+            
             <!-- 列表 -->
             <!-- 楼盘表列表 -->
             <view style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;" wx:if="{{showNoDataHint}}">没有找到符合条件的房源</view>

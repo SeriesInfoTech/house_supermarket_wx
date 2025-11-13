@@ -31,8 +31,7 @@ Page({
             { label: '项目公司：', value: 'projectCompany' },
             { label: '竣工时间：', value: 'completedTime' },
             { label: '交付时间：', value: 'deliveryTime' },
-            { label: '周边配套：', value: 'surroundingInfo' },
-            { label: '楼盘简介：', value: 'srInfo' }
+            { label: '周边配套：', value: 'surroundingInfo' }
         ],
         FloorInfo: {},
         showNoDataHint: false,
