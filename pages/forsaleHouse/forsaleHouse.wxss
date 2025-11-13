@@ -2,7 +2,6 @@
 /* 页面整体样式 */
 
 page {
-
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     padding: 0;
     margin: 0;
@@ -21,9 +20,6 @@ page {
     /* 可选：底部圆角 */
 }
 
-/* 其他样式保持不变 */
-
-
 /* 轮播图占位 */
 .img {
     width: 100%;
@@ -34,12 +30,23 @@ page {
     margin-left: 20rpx;
 }
 
+.ez-info,
+.loupan_details
+{
+  border: 1px solid #efefef;
+  border-radius: 27.9rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 30rpx;
+  margin: 20rpx 30rpx 30rpx 30rpx;
+}
+
+
+
 
 /* 房产信息 */
 .house-info {
-    padding: 30rpx;
+    padding: 0;
     padding-bottom: 20rpx;
-    border-bottom: 1rpx solid #eee;
 }
 
 /* 房产名称和图标的外层容器 */
@@ -57,11 +64,11 @@ page {
 
 /* 房产名称 */
 .name {
-    font-size: 36rpx;
-    font-weight: bold;
-    color: #333;
-    margin-top: -15rpx;
-    letter-spacing: 1rpx;
+  font-size: 45rpx;
+  font-weight: bold;
+  color: #333;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
 }
 
 /* 图标容器 */
@@ -95,43 +102,24 @@ page {
 }
 
 .house-code {
-    font-size: 20rpx;
-    color: #666;
-    margin-top: -15rpx;
-    letter-spacing: 1rpx;
+  font-size: 20rpx;
+  color: #666;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
 }
 
 .code-label {
     color: #999;
-    font-size: 20rpx;
+    font-size: 30rpx;
 }
 
 .code-value {
     color: #999;
+    font-size: 30rpx;
 }
-
-
-/* 价格和标签 */
-
-
-/* .tags {
-    display: flex;
-    gap: 16rpx;
-    margin-left: 30rpx;
-    margin-top: -10rpx;
-}
-
-.tags .tag {
-    padding: 8rpx 16rpx;
-    background-color: #e4edfd;
-    border-radius: 8rpx;
-    font-size: 12rpx;
-    color: #6a99f2;
-    margin-top: -10rpx;
-} */
 
 .container_price {
-    padding: 10rpx 110rpx 10rpx 30rpx;
+    padding: 10rpx 0rpx 10rpx 0rpx;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -144,34 +132,50 @@ page {
 
 .info-item_price .value {
     color: #F9A159;
-    font-size: 40rpx;
+    font-size: 36rpx;
     font-weight: 600;
 }
 
 .info-item_price .label {
-    font-size: 26rpx;
+    font-size: 28rpx;
     color: rgba(170, 170, 170, 1);
 }
 
 /* 详细信息 */
 .detail-info {
     letter-spacing: 1rpx;
-    padding: 0 30rpx;
+    padding: 0;
 }
 
+.custom-tag {
+  background-color: #97bcfc9f;
+  border-color: #1f6ced;
+  color: #1f6ced;      
+  font-size: 26rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
 
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  align-items: center;
+}
 
 .info-label {
-    font-size: 26rpx;
-    color: #AAAAAA;
+    font-size: 30rpx;
+    color: #777;
     display: block;
     margin-bottom: 8rpx;
     letter-spacing: 1rpx;
 }
 
 .info-value {
-    font-size: 26rpx;
-    color: #777777;
+    font-size: 30rpx;
+    color: black;
     display: block;
     letter-spacing: 1rpx;
 }
@@ -180,7 +184,7 @@ page {
 .address-info {
     display: flex;
     align-items: center;
-    padding: 0 30rpx 30rpx 30rpx;
+    padding: 0;
     margin-top: 20rpx;
 }
 
@@ -198,7 +202,7 @@ page {
 }
 
 .address-text {
-    font-size: 26rpx;
+    font-size: 30rpx;
     color: #777777;
 }
 
@@ -208,9 +212,9 @@ page {
 }
 
 .loupan_tit {
-    color: rgba(119, 119, 119, 1);
-    font-size: 30rpx;
-    font-weight: 700;
+  color: black;
+  font-size: 32rpx;
+  font-weight: 700;
 }
 
 /* 菜单1 */
@@ -1007,13 +1011,6 @@ page {
     font-weight: bold;
     color: #333;
   }
-  
-  /* .house-tag {
-    font-size: 20rpx;
-    padding: 4rpx 12rpx;
-    border-radius: 20rpx;
-    color: #fff;
-  } */
   
   .house-layout {
     font-size: 24rpx;

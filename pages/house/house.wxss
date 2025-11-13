@@ -207,13 +207,13 @@ page {
 
 /* 楼盘信息 */
 .loupan_details {
-    padding: 30rpx;
+  padding: 30rpx;
 }
 
 .loupan_tit {
-    color: black;
-    font-size: 32rpx;
-    font-weight: 700;
+  color: black;
+  font-size: 32rpx;
+  font-weight: 700;
 }
 
 /* 菜单1 */
