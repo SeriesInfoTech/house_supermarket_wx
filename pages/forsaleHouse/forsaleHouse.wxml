@@ -11,570 +11,631 @@
     <!-- 渐变背景部分 -->
     <view class="gradient-section">
         <!-- 轮播图占位 -->
-        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}" navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{houseImages}}">
+        <t-swiper current="{{current}}" autoplay="{{autoplay}}" duration="{{duration}}" interval="{{interval}}"
+            navigation="{{navigation}}" paginationPosition="{{paginationPosition}}" list="{{houseImages}}">
         </t-swiper>
 
         <view class="ez-info">
             <!-- 房产信息 -->
-          <view class="house-info">
-              <view class="house-name-container">
-                  <view class="house_tag">
-                      <text class="name">{{baseInfo.projectName || '暂无'}}</text>
-                      <t-tag class="margin-16" theme="success" style="background-color: #97bcfc9f;border-color: #1f6ced;color: #1f6ced; letter-spacing: 1.5rpx; height: 40rpx; font-size: 20rpx; text-align: center; line-height: 30rpx;">待售</t-tag>
-                  </view>
-              </view>
-
-              <view class="house-code">
-                  <text class="code-label">房源核验统一编码：</text>
-                  <text class="code-value">暂无</text>
-              </view>
-          </view>
-
-          <van-row>
-            <van-col class="info-value">
-                <view class="tag-container">
-                    <block wx:for="{{baseInfo.labels}}" wx:key="index">
-                        <t-tag class="custom-tag" theme="light-outline" size="small" style="margin-right: 10rpx; margin-bottom: 10rpx;  border-color: #1f6ced;">
-                            {{item}}
-                        </t-tag>
-                    </block>
+            <view class="house-info">
+                <view class="house-name-container">
+                    <view class="house_tag">
+                        <text class="name">{{baseInfo.projectName || '暂无'}}</text>
+                        <t-tag class="margin-16" theme="success"
+                            style="background-color: #97bcfc9f;border-color: #1f6ced;color: #1f6ced; letter-spacing: 1.5rpx; height: 40rpx; font-size: 20rpx; text-align: center; line-height: 30rpx;">待售</t-tag>
+                    </view>
                 </view>
-            </van-col>
-          </van-row>
-          <t-divider />
 
-          <view class="container_price">
-              <view class="info-item_price">
-                  <view class="value">{{baseInfo.sitePriceRange || "--"}}元/m²</view>
-                  <view class="label">案场价格</view>
-              </view>
+                <view class="house-code">
+                    <text class="code-label">房源核验统一编码：</text>
+                    <text class="code-value">暂无</text>
+                </view>
+            </view>
 
-              <view class="info-item_price">
-                  <view class="value">{{baseInfo.propertyType || '暂无'}}</view>
-                  <view class="label">物业类型</view>
-              </view>
+            <van-row>
+                <van-col class="info-value">
+                    <view class="tag-container">
+                        <block wx:for="{{baseInfo.labels}}" wx:key="index">
+                            <t-tag class="custom-tag" theme="light-outline" size="small"
+                                style="margin-right: 10rpx; margin-bottom: 10rpx;  border-color: #1f6ced;">
+                                {{item}}
+                            </t-tag>
+                        </block>
+                    </view>
+                </van-col>
+            </van-row>
+            <t-divider />
 
-              <view class="info-item_price">
-                  <view class="value">{{baseInfo.referencePrice || '--'}}元/m²</view>
-                  <view class="label">备案均价</view>
-              </view>
-          </view>
+            <view class="container_price">
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.sitePriceRange || "--"}}元/m²</view>
+                    <view class="label">案场价格</view>
+                </view>
 
-          <!-- 详细信息 -->
-          <view class="detail-info">
-              
-              <van-row>
-                  <van-col span="8" class="info-label">建筑类型</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.propertyType || '暂无'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">装修标准</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.decorationStandard || '暂无'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">开发商</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.developer || '暂无'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">所处区域</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.countyName || '--'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">认购开始时间</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.subscriptionStart || '暂无'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">参考价值</van-col>
-                  <van-col span="14" offset="2" class="info-value">{{baseInfo.referenceValue || '暂无'}}</van-col>
-              </van-row>
-              <van-row>
-                  <van-col span="8" class="info-label">项目简介</van-col>
-                  <van-col span="13" offset="2" class="info-value">{{baseInfo.projectIntro}}</van-col>
-              </van-row>
-          </view>
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.propertyType || '暂无'}}</view>
+                    <view class="label">物业类型</view>
+                </view>
 
-          <!-- 地址信息 -->
-          <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
-              <view class="location-icon">
-                  <image src="/images/tag_image/地址.svg" mode="" />
-              </view>
-              <text class="address-text">{{baseInfo.projectAddress || '暂无'}}</text>
-          </navigator> 
+                <view class="info-item_price">
+                    <view class="value">{{baseInfo.referencePrice || '--'}}元/m²</view>
+                    <view class="label">备案均价</view>
+                </view>
+            </view>
+
+            <!-- 详细信息 -->
+            <view class="detail-info">
+
+                <van-row>
+                    <van-col span="8" class="info-label">建筑类型</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.propertyType || '暂无'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">装修标准</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.decorationStandard || '暂无'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">开发商</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.developer || '暂无'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">所处区域</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.countyName || '--'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">认购开始时间</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.subscriptionStart || '暂无'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">参考价值</van-col>
+                    <van-col span="14" offset="2" class="info-value">{{baseInfo.referenceValue || '暂无'}}</van-col>
+                </van-row>
+                <van-row>
+                    <van-col span="8" class="info-label">项目简介</van-col>
+                    <van-col span="13" offset="2" class="info-value">{{baseInfo.projectIntro}}</van-col>
+                </van-row>
+            </view>
+
+            <!-- 地址信息 -->
+            <navigator class="address-info" url="/pages/maptest/maptest?house_id={{house_id}}">
+                <view class="location-icon">
+                    <image src="/images/tag_image/地址.svg" mode="" />
+                </view>
+                <text class="address-text">{{baseInfo.projectAddress || '暂无'}}</text>
+            </navigator>
         </view>
-       
+
 
     </view>
     <!-- 楼盘信息 -->
     <block wx:if="{{isShow === true}}">
         <view class="loupan_details">
-        <text class="loupan_tit">楼盘信息</text>
-        <t-divider />
-        <van-row wx:for="{{loupan_details}}" wx:key="label">
-            <van-col span="8" class="info-label">{{item.label}}</van-col>
-            <van-col span="14" offset="2" class="info-value">
-                <block wx:if="{{item.label === '房屋性质：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1? '出租' : CommercialFloorInfo[item.value] === 2? '二手' : '暂无'}}
-                </block>
-                <block wx:elif="{{item.label === '房屋类型：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1? '办公': CommercialFloorInfo[item.value] === 2? '商业': '暂无'}}
-                </block>
-                <block wx:else>
-                    {{CommercialFloorInfo[item.value] || '暂无'}}
-                </block>
-            </van-col>
-        </van-row>
-    </view>
+            <text class="loupan_tit">楼盘信息</text>
+            <t-divider />
+            <van-row wx:for="{{loupan_details}}" wx:key="label">
+                <van-col span="8" class="info-label">{{item.label}}</van-col>
+                <van-col span="14" offset="2" class="info-value">
+                    <block wx:if="{{item.label === '房屋性质：'}}">
+                        {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1? '出租' :
+                        CommercialFloorInfo[item.value] === 2? '二手' : '暂无'}}
+                    </block>
+                    <block wx:elif="{{item.label === '房屋类型：'}}">
+                        {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1? '办公':
+                        CommercialFloorInfo[item.value] === 2? '商业': '暂无'}}
+                    </block>
+                    <block wx:else>
+                        {{CommercialFloorInfo[item.value] || '暂无'}}
+                    </block>
+                </van-col>
+            </van-row>
+        </view>
 
-    <view class="loupan_intro">
-      <text class="loupan_tit">楼盘简介</text>
-      <t-divider />
-      <van-row>
-        <van-col class="info-value">{{baseInfo.projectIntro|| "暂无"}}</van-col>
-      </van-row>
-    </view>
+        <view class="loupan_intro">
+            <text class="loupan_tit">楼盘简介</text>
+            <t-divider />
+            <van-row>
+                <van-col class="info-value">{{baseInfo.projectIntro|| "暂无"}}</van-col>
+            </van-row>
+        </view>
 
-    <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
-
-
-        <van-tab title="楼盘表">
-            <view class="filter-section">
-                <view class="filter-row">
-                    <text class="filter-label">楼栋：</text>
-                    <picker mode="selector" range="{{ buildingsKeys }}" bindchange="handleBuildingChange" value="{{ buildingIndex }}">
-                        <view class="picker">{{ buildingIndex === -1 ? '请选择楼栋' : buildingsKeys[buildingIndex] }}</view>
-                    </picker>
-
-                    <text class="filter-label">单元：</text>
-                    <picker mode="selector" range="{{ units }}" bindchange="handleUnitChange" value="{{ unitIndex }}">
-                        <view class="picker">{{ unitIndex === -1 ? '请选择单元' : units[unitIndex] }}</view>
-                    </picker>
-
-                    <text class="filter-label">楼层：</text>
-                    <picker mode="selector" range="{{ floors }}" bindchange="handleFloorChange" value="{{ floorIndex }}">
-                        <view class="picker">{{ floorIndex === -1 ? '请选择楼层' : floors[floorIndex] }}</view>
-                    </picker>
+        <van-tabs active="{{ active }}" color="#3077EF" ellipsis="false" swipeable="true" lazy-render="false">
 
 
-                </view>
-                <view class="filter-row">
-                    <text class="filter-label">面积：</text>
-                    <picker mode="selector" range="{{ areas }}" bindchange="handleAreaChange" value="{{ areaIndex }}">
-                        <view class="picker">{{ areaIndex === -1 ? '请选择面积' : areas[areaIndex] }}</view>
-                    </picker>
-
-                    <text class="filter-label">性质：</text>
-                    <picker mode="selector" range="{{ natures }}" bindchange="handleNatureChange" value="{{ natureIndex }}">
-                        <view class="picker">{{ natureIndex === -1 ? '请选择性质' : natures[natureIndex] }}</view>
-                    </picker>
-
-                    <text class="filter-label">类型：</text>
-                    <picker mode="selector" range="{{ examples }}" bindchange="handleExampleChange" value="{{ exampleIndex }}">
-                        <view class="picker">{{ exampleIndex === -1 ? '请选择类型' : examples[exampleIndex] }}</view>
-                    </picker>
-                </view>
-            </view>
-            
-            <!-- 列表 -->
-            <!-- 楼盘表列表 -->
-            <view style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;" wx:if="{{showNoDataHint}}">没有找到符合条件的房源</view>
-
-            <view class="floors-container">
-                <!-- 遍历楼栋 -->
-                <block wx:for="{{FloorInfo}}" wx:key="buildingName" wx:for-item="units" wx:for-index="buildingName">
-                    <view class="building-container">
-                        <!-- 遍历单元 -->
-                        <block wx:for="{{units}}" wx:key="unitNum" wx:for-item="floors" wx:for-index="unitNum">
-                            <view class="unit-container">
-                                <view class="unit-title">{{buildingName}} - 单元{{unitNum}}</view>
-                                <!-- 遍历楼层 -->
-                                <view class="floors-wrapper">
-                                    <block wx:for="{{floors}}" wx:key="floorNum" wx:for-item="houses" wx:for-index="floorNum">
-                                        <view class="floors_item">
-                                            <view class="floors_num">第{{floorNum}}层</view>
-                                            <view class="floor_items">
-                                                <!-- 遍历该楼层所有房屋 -->
-                                                <block wx:for="{{houses}}" wx:key="id">
-                                                    <view class="floor_item">
-                                                        <view class="house-header">
-                                                            <view class="house-number">{{item.num}}</view>
-                                                            <t-tag class="margin-16" variant="light-outline" size="small" theme="{{item.nature === 0? 'warning': item.nature === 1? 'primary': item.nature === 2? 'success': 'info'}}">{{item.nature === 0? '商品': item.nature === 1? '出租': item.nature === 2? '二手': '其他'}}</t-tag>
-                                                        </view>
-                                                        <view class="house-layout">{{item.typeName || '--'}}</view>
-                                                        <view class="house-details">
-                                                            <view class="house-area">{{item.totalArea || '--'}}m²</view>
-                                                            <view class="house-price" wx:if="{{item.totalFee}}">
-                                                                <text class="price-value">{{item.totalFee}}</text>
-                                                                <text class="price-unit">万</text>
-                                                            </view>
-                                                            <view class="house-price" wx:else>--</view>
-                                                        </view>
-                                                        <view class="house-type" style="background-color: {{item.state === 1? '#FA5252' : item.state === 0 && item.example === 1? '#339AF0' : '#51CF66'}}">
-                                                            {{item.example === 1? '样板房' : item.example === 0? '实体房' : '其他'}}
-                                                        </view>
-                                                    </view>
-                                                </block>
-                                            </view>
-                                        </view>
-                                    </block>
-                                </view>
+            <van-tab title="楼盘表">
+                <view class="filter-section">
+                    <view class="filter-row">
+                        <text class="filter-label">楼栋：</text>
+                        <picker mode="selector" range="{{ buildingsKeys }}" bindchange="handleBuildingChange"
+                            value="{{ buildingIndex }}">
+                            <view class="picker">{{ buildingIndex === -1 ? '请选择楼栋' : buildingsKeys[buildingIndex] }}
                             </view>
-                        </block>
-                    </view>
-                </block>
-            </view>
+                        </picker>
 
+                        <text class="filter-label">单元：</text>
+                        <picker mode="selector" range="{{ units }}" bindchange="handleUnitChange"
+                            value="{{ unitIndex }}">
+                            <view class="picker">{{ unitIndex === -1 ? '请选择单元' : units[unitIndex] }}</view>
+                        </picker>
 
-        </van-tab>
-        <van-tab title="项目信息">
-            <view class="loupan_details">
-                <text class="loupan_tit">基本信息</text>
-                <van-row wx:for="{{proInfo}}" wx:key="label">
-                    <van-col span="9" class="info-label">{{item.label}}</van-col>
-                    <van-col span="14" offset="1" class="info-value">
-                        <block wx:if="{{item.label === '销售对象：'}}">
-                            {{proInfo_box[item.value]===1? '个人': proInfo_box[item.value]===2? '企业': '暂无'}}
-                        </block>
-                        <block wx:elif="{{item.label === '建筑面积：'}}">
-                            {{proInfo_box[item.value] || '--'}}㎡
-                        </block>
-                        <block wx:elif="{{item.label === '备案均价：'}}">
-                            {{proInfo_box[item.value] || '--'}}元/㎡
-                        </block>
-                        
-                        <block wx:else>
-                            {{proInfo_box[item.value] || '暂无'}}
-                        </block>
-                    </van-col>
-                </van-row>
-            </view>
-        </van-tab>
-        <van-tab title="销售信息">
-            <view class="gongsi">
-                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
-                    销售企业信息
-                </van-divider>
-                <van-row wx:for="{{xiaoshou}}" wx:key="label">
-                    <van-col span="9" class="info-label">{{item.label}}</van-col>
-                    <van-col span="14" offset="1" class="info-value">{{companyInfo[item.value] || "暂无"}}</van-col>
-                </van-row>
+                        <text class="filter-label">楼层：</text>
+                        <picker mode="selector" range="{{ floors }}" bindchange="handleFloorChange"
+                            value="{{ floorIndex }}">
+                            <view class="picker">{{ floorIndex === -1 ? '请选择楼层' : floors[floorIndex] }}</view>
+                        </picker>
 
-                <van-divider contentPosition="center" customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
-                    销售人员信息
-                </van-divider>
-                <view class="gongsi_people">
-                    <view class="people_row">
-                        <van-row wx:for="{{renyuan}}" wx:key="label">
-                            <van-col span="9" class="info-label">{{item.label}}</van-col>
-                            <van-col span="14" offset="1" class="info-value">
-                                <block wx:if="{{item.label === '状态'}}">
-                                    <t-tag class="margin-16" variant="light-outline" theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}" size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] === 1? '注销': brokerInfo[item.value] === 2? '冻结': '暂无'}}</t-tag>
-                                </block>
-                                <block wx:else>
-                                    {{brokerInfo[item.value] || '暂无'}}
-                                </block>
-                            </van-col>
-                        </van-row>
 
                     </view>
-                    <view class="people_img">
-                        <image src="{{brokerInfo.photoUrl}}" style="height: 100%;"/>
-                    </view>
-                </view>
-            </view>
-        </van-tab>
-        <van-tab title="项目动态">
-            <view class="block">
-                <t-steps layout="vertical" current="{{current}}" bind:change="onThirdChange">
-                    <t-step-item wx:for="{{1}}" wx:key="index" title="预售许可" content="2025-03-13">
+                    <view class="filter-row">
+                        <text class="filter-label">面积：</text>
+                        <picker mode="selector" range="{{ areas }}" bindchange="handleAreaChange"
+                            value="{{ areaIndex }}">
+                            <view class="picker">{{ areaIndex === -1 ? '请选择面积' : areas[areaIndex] }}</view>
+                        </picker>
 
-                        <view slot="extra">
-                            <t-row wx:for="{{beian}}" wx:key="index">
+                        <text class="filter-label">性质：</text>
+                        <picker mode="selector" range="{{ natures }}" bindchange="handleNatureChange"
+                            value="{{ natureIndex }}">
+                            <view class="picker">{{ natureIndex === -1 ? '请选择性质' : natures[natureIndex] }}</view>
+                        </picker>
 
-                                <t-col wx:if="{{index === 4}}" span='6' t-class="dark" class="text_label">{{item.label}}</t-col>
-
-                                <t-col wx:else span='4' t-class="dark" class="text_label">{{item.label}}</t-col>
-
-                                <t-col span="16" offset="2" t-class="light" class="text_value">{{item.value}}</t-col>
-                            </t-row>
-
-                        </view>
-
-                    </t-step-item>
-                    <t-step-item wx:for="{{3}}" wx:key="index" title="现售备案" content="2025-03-31">
-                        <view slot="extra">
-
-                        </view>
-
-
-                    </t-step-item>
-
-                </t-steps>
-            </view>
-        </van-tab>
-        <van-tab title="证书信息">
-            <view class="certificate-container">
-                <!-- 土地合同信息 -->
-                <view wx:if="{{showCerInfo}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">土地合同信息</view>
-                        <picker wx:if="{{cerInfo_box.length > 1}}" mode="selector" range="{{cerInfo_box}}" range-key="approvalAuthority" value="{{cerInfo_item}}" bindchange="handleCerInfoChange">
-                            <view class="picker">可选择证书</view>
+                        <text class="filter-label">类型：</text>
+                        <picker mode="selector" range="{{ examples }}" bindchange="handleExampleChange"
+                            value="{{ exampleIndex }}">
+                            <view class="picker">{{ exampleIndex === -1 ? '请选择类型' : examples[exampleIndex] }}</view>
                         </picker>
                     </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{cerInfoList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="8" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
-                    </view>
                 </view>
 
-                <!-- 建筑用地规划许可证 -->
-                <view wx:if="{{showUserPer}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑用地规划许可证</view>
-                        <picker wx:if="{{landUserPermitVO.length > 1}}" mode="selector" range="{{landUserPermitVO}}" range-key="issuingAuthority" value="{{landUserPermitVOList_item}}" bindchange="handleLandUserPermitChange">
-                            <view class="picker">可选择证书</view>
-                        </picker>
-                    </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{landUserPermitDisplayList}}" wx:key="label">
+                <!-- 列表 -->
+                <!-- 楼盘表列表 -->
+                <view
+                    style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;"
+                    wx:if="{{showNoDataHint}}">没有找到符合条件的房源</view>
 
-                            <van-row>
-                                <van-col span="8" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
-                    </view>
-                </view>
-
-                <!-- 建筑工程规划许可证 -->
-                <view wx:if="{{showbuiPlan}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑工程规划许可证</view>
-                        <picker wx:if="{{buildingPlanPermitVO.length > 1}}" mode="selector" range="{{buildingPlanPermitVO}}" range-key="issuingAuthority" value="{{buildingPlanPermitVOList_item}}" bindchange="handleBuildingPlanPermitChange">
-                            <view class="picker">可选择证书</view>
-                        </picker>
-                    </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{buildingPlanPermitDisplayList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="8" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
-                    </view>
-                </view>
-
-                <!-- 建筑施工许可证 -->
-                <view wx:if="{{showConster}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑施工许可证</view>
-                        <picker wx:if="{{constructionPermitVO.length > 1}}" mode="selector" range="{{constructionPermitVO}}" range-key="issuingAuthority" value="{{constructionPermitVOList_item}}" bindchange="handleConstructionPermitChange">
-                            <view class="picker">可选择证书</view>
-                        </picker>
-                    </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{constructionPermitDisplayList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="8" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
-                    </view>
-                </view>
-            </view>
-        </van-tab>
-        <van-tab title="户型图">
-            <view class="huxing_details">
-                <!-- 户型筛选标签 -->
-                <view class="huxing-tabs">
-                    <block wx:for="{{huxingTabs}}" wx:key="name">
-                        <view class="huxing-tab {{activeType === item.name ? 'active' : ''}}" bindtap="handleTabClick" data-name="{{item.name}}" data-roomnum="{{item.roomNum}}">
-                            {{item.label}}
+                <view class="floors-container">
+                    <!-- 遍历楼栋 -->
+                    <block wx:for="{{FloorInfo}}" wx:key="buildingName" wx:for-item="units" wx:for-index="buildingName">
+                        <view class="building-container">
+                            <!-- 遍历单元 -->
+                            <block wx:for="{{units}}" wx:key="unitNum" wx:for-item="floors" wx:for-index="unitNum">
+                                <view class="unit-container">
+                                    <view class="unit-title">{{buildingName}} - 单元{{unitNum}}</view>
+                                    <!-- 遍历楼层 -->
+                                    <view class="floors-wrapper">
+                                        <block wx:for="{{floors}}" wx:key="floorNum" wx:for-item="houses"
+                                            wx:for-index="floorNum">
+                                            <view class="floors_item">
+                                                <view class="floors_num">第{{floorNum}}层</view>
+                                                <view class="floor_items">
+                                                    <!-- 遍历该楼层所有房屋 -->
+                                                    <block wx:for="{{houses}}" wx:key="id">
+                                                        <view class="floor_item">
+                                                            <view class="house-header">
+                                                                <view class="house-number">{{item.num}}</view>
+                                                                <t-tag class="margin-16" variant="light-outline"
+                                                                    size="small"
+                                                                    theme="{{item.nature === 0? 'warning': item.nature === 1? 'primary': item.nature === 2? 'success': 'info'}}">{{item.nature
+                                                                    === 0? '商品': item.nature === 1? '出租': item.nature
+                                                                    === 2? '二手': '其他'}}</t-tag>
+                                                            </view>
+                                                            <view class="house-layout">{{item.typeName || '--'}}</view>
+                                                            <view class="house-details">
+                                                                <view class="house-area">{{item.totalArea || '--'}}m²
+                                                                </view>
+                                                                <view class="house-price" wx:if="{{item.totalFee}}">
+                                                                    <text class="price-value">{{item.totalFee}}</text>
+                                                                    <text class="price-unit">万</text>
+                                                                </view>
+                                                                <view class="house-price" wx:else>--</view>
+                                                            </view>
+                                                            <view class="house-type"
+                                                                style="background-color: {{item.state === 1? '#FA5252' : item.state === 0 && item.example === 1? '#339AF0' : '#51CF66'}}">
+                                                                {{item.example === 1? '样板房' : item.example === 0? '实体房'
+                                                                : '其他'}}
+                                                            </view>
+                                                        </view>
+                                                    </block>
+                                                </view>
+                                            </view>
+                                        </block>
+                                    </view>
+                                </view>
+                            </block>
                         </view>
                     </block>
                 </view>
-                <block wx:if="{{roomList_box && roomList_box.length>0}}">
-                    <t-swiper class="scale-card-theme" current="{{hx_current}}" autoplay="{{hx_autoplay}}" duration="{{hx_duration}}" interval="{{hx_interval}}" bindchange="hx_onChange" navigation="{{ { type: 'dots' } }}" list="{{roomList_box}}" image-props="{{ { shape: 'round' } }}" previousMargin="34px" nextMargin="34px" t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate" t-class-next-image="scale-candidate" bind:tap="h_onClick" />
-                <view class="house_type">
-                    <text>户型：{{currentHouseType || '暂无'}}</text><text>面积：{{currentHouseArea || '--'}}</text><text>朝向：{{currentHouseTowards || '暂无'}}</text>
+
+
+            </van-tab>
+            <van-tab title="项目信息">
+                <view class="loupan_details">
+                    <text class="loupan_tit">基本信息</text>
+                    <t-divider />
+                    <van-row wx:for="{{loupan_details}}" wx:key="label">
+                        <van-col span="8" class="info-label">{{item.label}}</van-col>
+                        <van-col span="14" offset="2" class="info-value">
+                            <block wx:if="{{item.label === '房屋性质：'}}">
+                                {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1?
+                                '出租' : CommercialFloorInfo[item.value] === 2? '二手' : '暂无'}}
+                            </block>
+                            <block wx:elif="{{item.label === '房屋类型：'}}">
+                                {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1?
+                                '办公': CommercialFloorInfo[item.value] === 2? '商业': '暂无'}}
+                            </block>
+                            <block wx:else>
+                                {{CommercialFloorInfo[item.value] || '暂无'}}
+                            </block>
+                        </van-col>
+                    </van-row>
                 </view>
-                </block>
-                <block wx:else>
-                    <view style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;">没有找到符合条件的户型</view>
-                </block>
-                
+            </van-tab>
+            <van-tab title="销售信息">
+                <view class="gongsi">
+                    <van-divider contentPosition="center"
+                        customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
+                        销售企业信息
+                    </van-divider>
+                    <van-row wx:for="{{xiaoshou}}" wx:key="label">
+                        <van-col span="9" class="info-label">{{item.label}}</van-col>
+                        <van-col span="14" offset="1" class="info-value">{{companyInfo[item.value] || "暂无"}}</van-col>
+                    </van-row>
 
-                <t-image-viewer deleteBtn="{{h_deleteBtn}}" closeBtn="{{h_closeBtn}}" showIndex="{{h_showIndex}}" visible="{{h_visible}}" images="{{roomList_box}}" bind:change="h_onChange" bind:delete="h_onDelete" bind:close="h_onClose"></t-image-viewer>
+                    <van-divider contentPosition="center"
+                        customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
+                        销售人员信息
+                    </van-divider>
+                    <view class="gongsi_people">
+                        <view class="people_row">
+                            <van-row wx:for="{{renyuan}}" wx:key="label">
+                                <van-col span="9" class="info-label">{{item.label}}</van-col>
+                                <van-col span="14" offset="1" class="info-value">
+                                    <block wx:if="{{item.label === '状态'}}">
+                                        <t-tag class="margin-16" variant="light-outline"
+                                            theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}"
+                                            size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] ===
+                                            1? '注销': brokerInfo[item.value] === 2? '冻结': '暂无'}}</t-tag>
+                                    </block>
+                                    <block wx:else>
+                                        {{brokerInfo[item.value] || '暂无'}}
+                                    </block>
+                                </van-col>
+                            </van-row>
 
-            </view>
-        </van-tab>
-        <!-- 样板房tab内容 -->
-        <!-- 样板房tab内容 - 独立样式 -->
-        <van-tab title="样板房">
-            <view class="yangban-page">
-                <!-- 动态生成的样板房标签 -->
-                <scroll-view class="yangban-tabs-scroll" scroll-x>
-                    <view class="yangban-tabs-container">
-                        <block wx:for="{{yangbanList}}" wx:key="index">
-                            <view class="yangban-tab {{currentYangbanIndex === index ? 'active' : ''}}" bindtap="switchYangban" data-index="{{index}}">
-                                样板房{{index + 1}}
+                        </view>
+                        <view class="people_img">
+                            <image src="{{brokerInfo.photoUrl}}" style="height: 100%;" />
+                        </view>
+                    </view>
+                </view>
+            </van-tab>
+            <van-tab title="项目动态">
+                <view class="block">
+                    <t-steps layout="vertical" current="{{current}}" bind:change="onThirdChange">
+                        <t-step-item wx:for="{{1}}" wx:key="index" title="预售许可" content="2025-03-13">
+
+                            <view slot="extra">
+                                <t-row wx:for="{{beian}}" wx:key="index">
+
+                                    <t-col wx:if="{{index === 4}}" span='6' t-class="dark"
+                                        class="text_label">{{item.label}}</t-col>
+
+                                    <t-col wx:else span='4' t-class="dark" class="text_label">{{item.label}}</t-col>
+
+                                    <t-col span="16" offset="2" t-class="light"
+                                        class="text_value">{{item.value}}</t-col>
+                                </t-row>
+
+                            </view>
+
+                        </t-step-item>
+                        <t-step-item wx:for="{{3}}" wx:key="index" title="现售备案" content="2025-03-31">
+                            <view slot="extra">
+
+                            </view>
+
+
+                        </t-step-item>
+
+                    </t-steps>
+                </view>
+            </van-tab>
+            <van-tab title="证书信息">
+                <view class="certificate-container">
+                    <!-- 土地合同信息 -->
+                    <view wx:if="{{showCerInfo}}" class="certificate">
+                        <view class="select">
+                            <view class="cer_tit">土地合同信息</view>
+                            <picker wx:if="{{cerInfo_box.length > 1}}" mode="selector" range="{{cerInfo_box}}"
+                                range-key="approvalAuthority" value="{{cerInfo_item}}" bindchange="handleCerInfoChange">
+                                <view class="picker">可选择证书</view>
+                            </picker>
+                        </view>
+                        <view class="divider"></view>
+                        <view class="cer_box">
+                            <block wx:for="{{cerInfoList}}" wx:key="label">
+                                <van-row>
+                                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                                    <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
+                                </van-row>
+                            </block>
+                        </view>
+                    </view>
+
+                    <!-- 建筑用地规划许可证 -->
+                    <view wx:if="{{showUserPer}}" class="certificate">
+                        <view class="select">
+                            <view class="cer_tit">建筑用地规划许可证</view>
+                            <picker wx:if="{{landUserPermitVO.length > 1}}" mode="selector" range="{{landUserPermitVO}}"
+                                range-key="issuingAuthority" value="{{landUserPermitVOList_item}}"
+                                bindchange="handleLandUserPermitChange">
+                                <view class="picker">可选择证书</view>
+                            </picker>
+                        </view>
+                        <view class="divider"></view>
+                        <view class="cer_box">
+                            <block wx:for="{{landUserPermitDisplayList}}" wx:key="label">
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                                    <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
+                                </van-row>
+                            </block>
+                        </view>
+                    </view>
+
+                    <!-- 建筑工程规划许可证 -->
+                    <view wx:if="{{showbuiPlan}}" class="certificate">
+                        <view class="select">
+                            <view class="cer_tit">建筑工程规划许可证</view>
+                            <picker wx:if="{{buildingPlanPermitVO.length > 1}}" mode="selector"
+                                range="{{buildingPlanPermitVO}}" range-key="issuingAuthority"
+                                value="{{buildingPlanPermitVOList_item}}" bindchange="handleBuildingPlanPermitChange">
+                                <view class="picker">可选择证书</view>
+                            </picker>
+                        </view>
+                        <view class="divider"></view>
+                        <view class="cer_box">
+                            <block wx:for="{{buildingPlanPermitDisplayList}}" wx:key="label">
+                                <van-row>
+                                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                                    <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
+                                </van-row>
+                            </block>
+                        </view>
+                    </view>
+
+                    <!-- 建筑施工许可证 -->
+                    <view wx:if="{{showConster}}" class="certificate">
+                        <view class="select">
+                            <view class="cer_tit">建筑施工许可证</view>
+                            <picker wx:if="{{constructionPermitVO.length > 1}}" mode="selector"
+                                range="{{constructionPermitVO}}" range-key="issuingAuthority"
+                                value="{{constructionPermitVOList_item}}" bindchange="handleConstructionPermitChange">
+                                <view class="picker">可选择证书</view>
+                            </picker>
+                        </view>
+                        <view class="divider"></view>
+                        <view class="cer_box">
+                            <block wx:for="{{constructionPermitDisplayList}}" wx:key="label">
+                                <van-row>
+                                    <van-col span="8" class="info-label">{{item.label}}</van-col>
+                                    <van-col span="14" offset="2" class="info-value">{{item.value || '暂无'}}</van-col>
+                                </van-row>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </van-tab>
+            <van-tab title="户型图">
+                <view class="huxing_details">
+                    <!-- 户型筛选标签 -->
+                    <view class="huxing-tabs">
+                        <block wx:for="{{huxingTabs}}" wx:key="name">
+                            <view class="huxing-tab {{activeType === item.name ? 'active' : ''}}"
+                                bindtap="handleTabClick" data-name="{{item.name}}" data-roomnum="{{item.roomNum}}">
+                                {{item.label}}
                             </view>
                         </block>
                     </view>
-                </scroll-view>
+                    <block wx:if="{{roomList_box && roomList_box.length>0}}">
+                        <t-swiper class="scale-card-theme" current="{{hx_current}}" autoplay="{{hx_autoplay}}"
+                            duration="{{hx_duration}}" interval="{{hx_interval}}" bindchange="hx_onChange"
+                            navigation="{{ { type: 'dots' } }}" list="{{roomList_box}}"
+                            image-props="{{ { shape: 'round' } }}" previousMargin="34px" nextMargin="34px"
+                            t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate"
+                            t-class-next-image="scale-candidate" bind:tap="h_onClick" />
+                        <view class="house_type">
+                            <text>户型：{{currentHouseType || '暂无'}}</text><text>面积：{{currentHouseArea ||
+                                '--'}}</text><text>朝向：{{currentHouseTowards || '暂无'}}</text>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view
+                            style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;">
+                            没有找到符合条件的户型</view>
+                    </block>
 
-                <!-- 样板房内容区 -->
-                <block wx:if="{{yangbanList.length > 0}}">
-                    <view class="yangban-content">
-                        <!-- 轮播图区域 -->
-                        <swiper class="yangban-swiper" current="{{currentYangbanIndex}}" interval="3000" duration="500" bindchange="onYangbanSwiperChange">
-                            <block wx:for="{{currentYangbanImages}}" wx:key="index">
-                                <swiper-item>
-                                    <image src="{{item}}" mode="aspectFill" class="yangban-image" bindtap="previewYangbanImage" data-index="{{index}}" />
-                                </swiper-item>
-                            </block>
-                        </swiper>
 
-                        <!-- 缩略图分类区域 -->
-                        <view class="yangban-thumbnails">
-                            <block wx:for="{{categoryList}}" wx:key="name">
-                                <view class="thumbnail-category {{currentCategory === item.name ? 'active' : ''}}" wx:if="{{currentYangban[item.field] && currentYangban[item.field].length > 0}}" bindtap="switchCategory" data-category="{{item.name}}">
-                                    <image src="{{currentYangban[item.field][0]}}" mode="aspectFill" />
-                                    <text>{{item.label}}</text>
+                    <t-image-viewer deleteBtn="{{h_deleteBtn}}" closeBtn="{{h_closeBtn}}" showIndex="{{h_showIndex}}"
+                        visible="{{h_visible}}" images="{{roomList_box}}" bind:change="h_onChange"
+                        bind:delete="h_onDelete" bind:close="h_onClose"></t-image-viewer>
+
+                </view>
+            </van-tab>
+            <!-- 样板房tab内容 -->
+            <!-- 样板房tab内容 - 独立样式 -->
+            <van-tab title="样板房">
+                <view class="yangban-page">
+                    <!-- 动态生成的样板房标签 -->
+                    <scroll-view class="yangban-tabs-scroll" scroll-x>
+                        <view class="yangban-tabs-container">
+                            <block wx:for="{{yangbanList}}" wx:key="index">
+                                <view class="yangban-tab {{currentYangbanIndex === index ? 'active' : ''}}"
+                                    bindtap="switchYangban" data-index="{{index}}">
+                                    样板房{{index + 1}}
                                 </view>
                             </block>
                         </view>
+                    </scroll-view>
 
-                        <!-- 样板房详细信息 -->
-                        <view class="yangban-info">
-                            <view class="yangban-title">样板房{{currentYangbanIndex + 1}}</view>
+                    <!-- 样板房内容区 -->
+                    <block wx:if="{{yangbanList.length > 0}}">
+                        <view class="yangban-content">
+                            <!-- 轮播图区域 -->
+                            <swiper class="yangban-swiper" current="{{currentYangbanIndex}}" interval="3000"
+                                duration="500" bindchange="onYangbanSwiperChange">
+                                <block wx:for="{{currentYangbanImages}}" wx:key="index">
+                                    <swiper-item>
+                                        <image src="{{item}}" mode="aspectFill" class="yangban-image"
+                                            bindtap="previewYangbanImage" data-index="{{index}}" />
+                                    </swiper-item>
+                                </block>
+                            </swiper>
 
-                            <van-row>
-                                <van-col span="8" class="info-label">户号:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.num || '暂无数据'}}
-                                </van-col>
-                            </van-row>
+                            <!-- 缩略图分类区域 -->
+                            <view class="yangban-thumbnails">
+                                <block wx:for="{{categoryList}}" wx:key="name">
+                                    <view class="thumbnail-category {{currentCategory === item.name ? 'active' : ''}}"
+                                        wx:if="{{currentYangban[item.field] && currentYangban[item.field].length > 0}}"
+                                        bindtap="switchCategory" data-category="{{item.name}}">
+                                        <image src="{{currentYangban[item.field][0]}}" mode="aspectFill" />
+                                        <text>{{item.label}}</text>
+                                    </view>
+                                </block>
+                            </view>
 
-                            <van-row>
-                                <van-col span="8" class="info-label">状态:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    <t-tag theme="{{currentYangban.areaPlotHouseDTO.state === 0? 'primary':currentYangban.areaPlotHouseDTO.state === 1? 'success': currentYangban.areaPlotHouseDTO.state === 2? 'danger': 'info'}}" size="small">
-                                        {{currentYangban.areaPlotHouseDTO.state === 0? '未售出': currentYangban.areaPlotHouseDTO.state === 1? '已售出': currentYangban.areaPlotHouseDTO.state === 2? '删除': '暂无'}}
-                                    </t-tag>
-                                </van-col>
-                            </van-row>
+                            <!-- 样板房详细信息 -->
+                            <view class="yangban-info">
+                                <view class="yangban-title">样板房{{currentYangbanIndex + 1}}</view>
 
+                                <van-row>
+                                    <van-col span="8" class="info-label">户号:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.num || '暂无数据'}}
+                                    </van-col>
+                                </van-row>
 
-
-                            <!-- 其他信息行... -->
-
-                            <van-row>
-                                <van-col span="8" class="info-label">房屋单价:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitHouse || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-                            <van-row>
-                                <van-col span="8" class="info-label">总面积:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.totalArea || '--'}}m²
-                                </van-col>
-                            </van-row>
-                            <van-row>
-                                <van-col span="8" class="info-label">房屋性质:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.nature === 0? '商品房': currentYangban.areaPlotHouseDTO.nature === 1? '出租': currentYangban.areaPlotHouseDTO.nature === 2? '二手': '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">房屋类型:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.example === 0? '样板房': currentYangban.areaPlotHouseDTO.example === 1? '实体房': '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">阁楼单价:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitAttic || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">地下室单价:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitBasement || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">总价:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.totalFee || '--'}}万元
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">装修标准:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.decorated || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">材质说明:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.materials || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">工艺说明:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.technology || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="8" class="info-label">详细说明:</van-col>
-                                <van-col span="14" offset="2" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.detail || '暂无'}}
-                                </van-col>
-                            </van-row>
+                                <van-row>
+                                    <van-col span="8" class="info-label">状态:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        <t-tag
+                                            theme="{{currentYangban.areaPlotHouseDTO.state === 0? 'primary':currentYangban.areaPlotHouseDTO.state === 1? 'success': currentYangban.areaPlotHouseDTO.state === 2? 'danger': 'info'}}"
+                                            size="small">
+                                            {{currentYangban.areaPlotHouseDTO.state === 0? '未售出':
+                                            currentYangban.areaPlotHouseDTO.state === 1? '已售出':
+                                            currentYangban.areaPlotHouseDTO.state === 2? '删除': '暂无'}}
+                                        </t-tag>
+                                    </van-col>
+                                </van-row>
 
 
 
+                                <!-- 其他信息行... -->
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">房屋单价:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.unitHouse || '--'}}元/m²
+                                    </van-col>
+                                </van-row>
+                                <van-row>
+                                    <van-col span="8" class="info-label">总面积:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.totalArea || '--'}}m²
+                                    </van-col>
+                                </van-row>
+                                <van-row>
+                                    <van-col span="8" class="info-label">房屋性质:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.nature === 0? '商品房':
+                                        currentYangban.areaPlotHouseDTO.nature === 1? '出租':
+                                        currentYangban.areaPlotHouseDTO.nature === 2? '二手': '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">房屋类型:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.example === 0? '样板房':
+                                        currentYangban.areaPlotHouseDTO.example === 1? '实体房': '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">阁楼单价:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.unitAttic || '--'}}元/m²
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">地下室单价:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.unitBasement || '--'}}元/m²
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">总价:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.totalFee || '--'}}万元
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">装修标准:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.decorated || '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">材质说明:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.materials || '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">工艺说明:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.technology || '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+                                <van-row>
+                                    <van-col span="8" class="info-label">详细说明:</van-col>
+                                    <van-col span="14" offset="2" class="info-value">
+                                        {{currentYangban.areaPlotHouseDTO.detail || '暂无'}}
+                                    </van-col>
+                                </van-row>
+
+
+
+                            </view>
                         </view>
-                    </view>
-                </block>
-                <block wx:else>
-                    <view class="yangban-empty">暂无样板房数据</view>
-                </block>
-            </view>
-        </van-tab>
+                    </block>
+                    <block wx:else>
+                        <view class="yangban-empty">暂无样板房数据</view>
+                    </block>
+                </view>
+            </van-tab>
 
-        <t-image-viewer showIndex="{{true}}" visible="{{previewVisible}}" images="{{previewImages}}" default-index="{{previewIndex}}" bind:close="onPreviewClose">
-        </t-image-viewer>
-    </van-tabs>
+            <t-image-viewer showIndex="{{true}}" visible="{{previewVisible}}" images="{{previewImages}}"
+                default-index="{{previewIndex}}" bind:close="onPreviewClose">
+            </t-image-viewer>
+        </van-tabs>
     </block>
-    
+
     <!-- 底部二维码 -->
     <view class="back_color">
         <view class="bom_details">
             <text class="bom_tit">新宜居</text>
             <text class="bom_val">扫码入群聊购房、谈市场、避大坑</text>
             <view class="bom_img">
-                <image src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df" mode="" />
+                <image
+                    src="https://img.js.design/assets/img/67dd5dddfa2b17b5f8cbce0b.png#23cba1d923716169d08b74dd4eb385df"
+                    mode="" />
             </view>
         </view>
     </view>

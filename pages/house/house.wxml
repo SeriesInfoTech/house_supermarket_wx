@@ -162,8 +162,6 @@
                         value="{{ floorIndex }}">
                         <view class="picker">{{ floorIndex === -1 ? '请选择楼层' : floors[floorIndex] }}</view>
                     </picker>
-
-
                 </view>
                 <view class="filter-row">
                     <text class="filter-label">面积：</text>
@@ -186,14 +184,14 @@
             </view>
 
             <!-- 楼盘表列表 -->
-            <view wx:if="{{showNoDataHint}}"
-                style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;">
-                没有找到符合条件的房源
+            <view wx:if="{{showNoDataHint}}" class="no-data-container">
+                <view class="no-data-icon">🏠</view>
+                <text class="no-data-text">没有找到符合条件的房源</text>
             </view>
 
             <view class="floors-container" wx:else>
                 <!-- 遍历楼栋 -->
-                <block wx:for="{{FloorInfo}}" wx:key="buildingName" wx:for-item="units" wx:for-index="buildingName">
+                <block wx:for="{{FloorInfo}}" wx:key="*this">
                     <view class="building-container">
                         <view class="unit-title">{{buildingName}}</view>
                         <!-- 遍历单元 -->
@@ -247,10 +245,14 @@
                         </block>
                     </view>
                 </block>
+
+                <!-- 数据量提示 -->
+                <view class="data-limit-hint" wx:if="{{!showNoDataHint}}">
+                    <text>为保证页面性能，部分数据未显示</text>
+                </view>
             </view>
-
-
         </van-tab>
+
         <van-tab title="项目信息">
             <view class="loupan_details">
                 <text class="loupan_tit">基本信息</text>

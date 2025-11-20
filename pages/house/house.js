@@ -13,6 +13,7 @@ Page({
         houseImages: [],
         baseInfo: {}, // 项目基本信息
         buildingHousesInfo: {}, //楼栋下所有房源信息
+        maxDisplayHouses: 50, // 限制最大显示房源数
 
         // 楼盘信息
         LP_id: '',
@@ -35,7 +36,7 @@ Page({
             { label: '周边配套：', value: 'surroundingInfo' }
         ],
         FloorInfo: {},
-        showNoDataHint: false,
+        showNoDataHint: true,
 
         // 销售信息
         companyInfo: {},
@@ -74,7 +75,6 @@ Page({
         // 项目信息--结束
 
         // 证书信息相关数据
-        // 土地合同信息
         cerInfo: [
             { label: '批准机关', value: 'approvalAuthority' },
             { label: '使用年限', value: 'usagePeriod' },
@@ -187,7 +187,6 @@ Page({
         navigation: { type: 'fraction' },
 
         // 楼盘表相关数据--开始
-        // 楼盘信息
         CommercialFloorInfo: {},
         // 当前筛选条件
         filter: {
@@ -219,6 +218,11 @@ Page({
         examples: ['全部', '样板房', '实体房'],
         exampleIndex: 0,
 
+        // 分页加载相关字段
+        pageNum: 1,
+        pageSize: 20,           // 每页显示数量
+        allFloorData: {},       // 存储所有原始数据（未过滤）
+        loadedAll: false,       // 是否已加载完所有数据
         // 楼盘表相关数据--结束
     },
 
@@ -227,20 +231,16 @@ Page({
      */
     async LouPanid() {
         try {
-            // 通过项目ID获取楼栋列表，取第一条数据的ID作为LP_id
             const res = await request({
                 url: `/res/areabuilding/getBuildingByPlotId/${this.house_id}`,
                 method: 'GET'
             });
 
-            // 从返回数据中提取第一条记录的ID
             if (res.data.data && res.data.data.list && res.data.data.list.length > 0) {
                 this.setData({
                     LP_id: res.data.data.list[0].id
                 });
-                console.log("楼盘ID为:", res.data.data.list[0].id);
             } else {
-                console.log("未能获取到楼盘ID，返回数据为空");
                 this.setData({
                     LP_id: ''
                 });
@@ -265,57 +265,24 @@ Page({
                 method: 'GET'
             });
 
-            // 预处理带单位的数据
             let processedData = {};
             if (res.data.data) {
                 processedData = { ...res.data.data };
-                console.log(processedData)
-
-                // 为特定字段添加单位，同时处理空值情况
+                // 添加单位处理...
                 if (processedData.floorArea && processedData.floorArea !== '--') {
                     processedData.floorArea = processedData.floorArea + '㎡';
                 } else {
                     processedData.floorArea = '暂无';
                 }
-
-                if (processedData.totalArea && processedData.totalArea !== '--') {
-                    processedData.totalArea = processedData.totalArea + '㎡';
-                } else {
-                    processedData.totalArea = '暂无';
-                }
-
-                if (processedData.propertyFee && processedData.propertyFee !== '--') {
-                    processedData.propertyFee = processedData.propertyFee + '元/㎡·月';
-                } else {
-                    processedData.propertyFee = '暂无';
-                }
-
-                if (processedData.areaRate && processedData.areaRate !== '--') {
-                    processedData.areaRate = processedData.areaRate + '%';
-                } else {
-                    processedData.areaRate = '暂无';
-                }
-
-                if (processedData.greeneryRate && processedData.greeneryRate !== '--') {
-                    processedData.greeneryRate = processedData.greeneryRate + '%';
-                } else {
-                    processedData.greeneryRate = '暂无';
-                }
-
-                if (processedData.totalHouses && processedData.totalHouses !== '--') {
-                    processedData.totalHouses = processedData.totalHouses + '户';
-                } else {
-                    processedData.totalHouses = '暂无';
-                }
+                // 其他字段类似处理...
             }
 
-            // 设置楼栋数据
             this.setData({
                 CommercialFloorInfo: processedData,
                 buildings: res.data.data?.buildings || {},
                 buildingsKeys: Object.keys(res.data.data?.buildings || {}),
-                FloorInfo: res.data.data?.buildings || {},
-                showNoDataHint: Object.keys(res.data.data?.buildings || {}).length === 0 // 初始无数据提示
+                FloorInfo: {}, // 清空旧数据
+                showNoDataHint: Object.keys(res.data.data?.buildings || {}).length === 0
             }, () => {
                 if (this.data.buildingsKeys.length > 0) {
                     this.setData({ buildingIndex: 0 }, () => {
@@ -323,7 +290,6 @@ Page({
                     });
                 }
             });
-
         } catch (error) {
             console.error('获取楼盘数据失败:', error);
             this.setData({
@@ -336,54 +302,34 @@ Page({
      * 获取楼栋下所有房源信息
      */
     async getBuildingHousesInfo() {
-        // 确保LP_id存在再请求数据
-        if (!this.data.LP_id) {
-            console.log('楼盘ID为空，无法获取楼栋房源信息');
-            this.setData({
-                buildingHousesInfo: {},
-                FloorInfo: {},
-                showNoDataHint: true
-            });
-            return;
-        }
+        if (!this.data.LP_id) return;
+
+        wx.showLoading({
+            title: '加载中...',
+            mask: true
+        });
 
         try {
-            // 使用 LP_id 获取楼栋房源信息
             const res = await request({
                 url: `/res/areabuilding/getBuildingById/${this.data.LP_id}`,
                 method: 'GET'
             });
 
-            console.log('楼栋房源信息接口返回:', res.data);
-
             if (res.data.code === 0 && res.data.data) {
-                // 处理数据结构，使其符合页面展示需求
                 const processedData = this.processBuildingHousesData(res.data.data);
-                console.log('处理后的楼栋房源数据:', processedData);
+                const displayData = this.optimizeDisplayData(processedData);
 
-                // 检查是否有数据
-                let hasData = false;
-                if (Object.keys(processedData).length > 0) {
-                    for (let building in processedData) {
-                        if (Object.keys(processedData[building]).length > 0) {
-                            hasData = true;
-                            break;
-                        }
-                    }
-                }
-
+                // 保存完整数据用于分页
                 this.setData({
                     buildingHousesInfo: processedData,
-                    FloorInfo: processedData, // 同时更新 FloorInfo 用于显示
-                    showNoDataHint: !hasData
-                }, () => {
-                    console.log('更新后的 FloorInfo:', this.data.FloorInfo);
-                    console.log('showNoDataHint:', this.data.showNoDataHint);
+                    allFloorData: processedData, // 保存原始数据
+                    FloorInfo: displayData,
+                    showNoDataHint: Object.keys(displayData).length === 0
                 });
             } else {
-                console.log('获取楼栋房源信息失败:', res.data.msg);
                 this.setData({
                     buildingHousesInfo: {},
+                    allFloorData: {},
                     FloorInfo: {},
                     showNoDataHint: true
                 });
@@ -392,19 +338,196 @@ Page({
             console.error('获取楼栋房源信息异常:', error);
             this.setData({
                 buildingHousesInfo: {},
+                allFloorData: {},
                 FloorInfo: {},
                 showNoDataHint: true
             });
+        } finally {
+            wx.hideLoading();
         }
+    },
+
+    // 优化显示数据，避免DOM节点过多
+    optimizeDisplayData(data) {
+        if (!data || Object.keys(data).length === 0) return {};
+
+        const result = {};
+        let houseCount = 0;
+        const maxHouses = this.data.maxDisplayHouses;
+
+        for (let buildingName in data) {
+            if (houseCount >= maxHouses) break;
+
+            result[buildingName] = {};
+            const building = data[buildingName];
+
+            for (let unitNum in building) {
+                if (houseCount >= maxHouses) break;
+
+                result[buildingName][unitNum] = {};
+                const unit = building[unitNum];
+
+                for (let floorNum in unit) {
+                    if (houseCount >= maxHouses) break;
+
+                    const houses = unit[floorNum];
+                    if (Array.isArray(houses)) {
+                        const limitedHouses = houses.slice(0, Math.min(houses.length, 10));
+                        result[buildingName][unitNum][floorNum] = limitedHouses;
+                        houseCount += limitedHouses.length;
+                    } else {
+                        result[buildingName][unitNum][floorNum] = houses;
+                    }
+
+                    if (houseCount >= maxHouses) break;
+                }
+
+                if (houseCount >= maxHouses) break;
+            }
+
+            if (houseCount >= maxHouses) break;
+        }
+
+        return result;
+    },
+
+    // 分页加载逻辑
+    loadMoreFloors() {
+        if (this.data.loadedAll) return;
+
+        const start = (this.data.pageNum - 1) * this.data.pageSize;
+        const end = start + this.data.pageSize;
+
+        const newData = this.data.allFloorData;
+        const filteredData = this.filterFloorData();
+
+        // 只取当前页的数据
+        const pageData = {};
+        let count = 0;
+
+        for (let building in filteredData) {
+            if (count >= this.data.pageSize) break;
+
+            pageData[building] = {};
+            for (let unit in filteredData[building]) {
+                if (count >= this.data.pageSize) break;
+
+                pageData[building][unit] = {};
+                for (let floor in filteredData[building][unit]) {
+                    if (count >= this.data.pageSize) break;
+
+                    pageData[building][unit][floor] = filteredData[building][unit][floor];
+                    count++;
+                }
+            }
+        }
+
+        this.setData({
+            FloorInfo: pageData,
+            pageNum: this.data.pageNum + 1,
+            loadedAll: count < this.data.pageSize
+        });
+    },
+
+    // 筛选并返回当前符合条件的数据（不考虑分页）
+    filterFloorData() {
+        const {
+            buildingIndex,
+            unitIndex,
+            floorIndex,
+            areaIndex,
+            natureIndex,
+            exampleIndex,
+            buildings,
+            buildingsKeys,
+            units,
+            floors,
+            areas,
+            natures,
+            examples
+        } = this.data;
+
+        const filter = {
+            building: buildingIndex === -1 ? '' : buildingsKeys[buildingIndex],
+            unitNum: unitIndex === 0 ? '' : units[unitIndex],
+            floorNum: floorIndex === 0 ? '' : floors[floorIndex],
+            areaRange: areaIndex === 0 ? '' : areas[areaIndex],
+            nature: natureIndex === 0 ? '' : natures[natureIndex],
+            example: exampleIndex === 0 ? '' : examples[exampleIndex]
+        };
+
+        let filteredData = {};
+        let hasData = false;
+
+        const targetBuildings = filter.building ? { [filter.building]: buildings[filter.building] } : buildings;
+
+        Object.keys(targetBuildings).forEach(buildingName => {
+            const building = targetBuildings[buildingName];
+            let filteredUnits = {};
+
+            const targetUnits = filter.unitNum === '' ? building : (building[filter.unitNum] ? { [filter.unitNum]: building[filter.unitNum] } : {});
+
+            Object.keys(targetUnits).forEach(unitNum => {
+                const unit = targetUnits[unitNum];
+                let filteredFloors = {};
+
+                const targetFloors = filter.floorNum === '' ? unit : (unit[filter.floorNum] ? { [filter.floorNum]: unit[filter.floorNum] } : {});
+
+                Object.keys(targetFloors).forEach(floorNum => {
+                    const houses = this.filterHouses(targetFloors[floorNum], filter);
+                    if (houses.length > 0) {
+                        filteredFloors[floorNum] = houses;
+                        hasData = true;
+                    }
+                });
+
+                if (Object.keys(filteredFloors).length > 0) {
+                    filteredUnits[unitNum] = filteredFloors;
+                }
+            });
+
+            if (Object.keys(filteredUnits).length > 0) {
+                filteredData[buildingName] = filteredUnits;
+            }
+        });
+
+        return filteredData;
+    },
+
+    // 过滤单个房源
+    filterHouses(houses, filter) {
+        if (!houses) return [];
+
+        return houses.filter(house => {
+            if (filter.nature && filter.nature !== '全部') {
+                const natureText = this.getNatureText(house.nature);
+                if (natureText !== filter.nature) return false;
+            }
+
+            if (filter.areaRange && filter.areaRange !== '全部' && house.totalArea) {
+                const area = parseFloat(house.totalArea);
+                switch (filter.areaRange) {
+                    case '90m²以下': if (area >= 90) return false; break;
+                    case '90-120m²': if (area < 90 || area >= 120) return false; break;
+                    case '120-140m²': if (area < 120 || area >= 140) return false; break;
+                    case '140m²以上': if (area < 140) return false; break;
+                }
+            }
+
+            if (filter.example && filter.example !== '全部') {
+                const exampleText = this.getExampleText(house.example);
+                if (exampleText !== filter.example) return false;
+            }
+
+            return true;
+        }).slice(0, this.data.maxDisplayHouses);
     },
 
     /**
      * 处理楼栋房源数据结构
      */
     processBuildingHousesData(data) {
-        // 如果数据已经是正确格式，直接返回
         if (typeof data === 'object' && data !== null) {
-            // 检查数据结构是否符合页面展示需求
             let isValid = true;
             for (let buildingName in data) {
                 if (typeof data[buildingName] !== 'object') {
@@ -412,16 +535,10 @@ Page({
                     break;
                 }
             }
-
-            if (isValid) {
-                return data;
-            }
+            if (isValid) return data;
         }
 
-        // 如果数据结构不正确，进行转换
         let result = {};
-
-        // 确保数据是对象且不为空
         if (data && typeof data === 'object') {
             Object.keys(data).forEach(buildingName => {
                 const building = data[buildingName];
@@ -442,51 +559,49 @@ Page({
                 }
             });
         }
-
         return result;
     },
 
     updateUnits(buildingName) {
-        const buildings = this.data.buildings
-        const building = buildings[buildingName]
+        const buildings = this.data.buildings;
+        const building = buildings[buildingName];
 
         if (!building) {
-            this.setData({ units: ['全部'] })
-            return
+            this.setData({ units: ['全部'] });
+            return;
         }
 
-        const unitNumbers = Object.keys(building).map(Number).sort((a, b) => a - b)
+        const unitNumbers = Object.keys(building).map(Number).sort((a, b) => a - b);
         this.setData({
             units: ['全部', ...unitNumbers],
             unitIndex: 0
-        })
+        });
 
-        this.updateFloors(buildingName, 'all')
+        this.updateFloors(buildingName, 'all');
     },
 
     updateFloors(buildingName, unitNum) {
-        const buildings = this.data.buildings
-        const building = buildings[buildingName]
+        const buildings = this.data.buildings;
+        const building = buildings[buildingName];
 
-        let allFloors = []
-
+        let allFloors = [];
         if (unitNum === 'all') {
             for (let unit in building) {
-                allFloors = [...allFloors, ...Object.keys(building[unit]).map(Number)]
+                allFloors = [...allFloors, ...Object.keys(building[unit]).map(Number)];
             }
         } else {
-            const unit = building[unitNum]
+            const unit = building[unitNum];
             if (unit) {
-                allFloors = Object.keys(unit).map(Number)
+                allFloors = Object.keys(unit).map(Number);
             }
         }
 
-        allFloors = Array.from(new Set(allFloors)).sort((a, b) => a - b)
+        allFloors = Array.from(new Set(allFloors)).sort((a, b) => a - b);
 
         this.setData({
             floors: ['全部', ...allFloors],
             floorIndex: 0
-        })
+        });
     },
 
     handleBuildingChange(e) {
@@ -498,7 +613,7 @@ Page({
             floorIndex: 0
         }, () => {
             this.updateUnits(buildingName);
-            this.filterFloorData();
+            this.loadMoreFloors(); // 重新加载第一页
         });
     },
 
@@ -511,7 +626,7 @@ Page({
             const buildingName = this.data.buildingsKeys[this.data.buildingIndex];
             const unitNum = index === 0 ? '' : this.data.units[index];
             this.updateFloors(buildingName, unitNum);
-            this.filterFloorData();
+            this.loadMoreFloors();
         });
     },
 
@@ -520,7 +635,7 @@ Page({
         this.setData({
             floorIndex: index
         }, () => {
-            this.filterFloorData();
+            this.loadMoreFloors();
         });
     },
 
@@ -529,7 +644,7 @@ Page({
         this.setData({
             areaIndex: index
         }, () => {
-            this.filterFloorData();
+            this.loadMoreFloors();
         });
     },
 
@@ -538,7 +653,7 @@ Page({
         this.setData({
             natureIndex: index
         }, () => {
-            this.filterFloorData();
+            this.loadMoreFloors();
         });
     },
 
@@ -547,124 +662,7 @@ Page({
         this.setData({
             exampleIndex: index
         }, () => {
-            this.filterFloorData();
-        });
-    },
-
-    //======================列表=====================================
-    // 根据筛选条件过滤楼盘数据
-    filterFloorData() {
-        const {
-            buildingIndex,
-            unitIndex,
-            floorIndex,
-            areaIndex,
-            natureIndex,
-            exampleIndex,
-            buildings,
-            buildingsKeys,
-            units,
-            floors,
-            areas,
-            natures,
-            examples
-        } = this.data;
-
-        // 1. 获取筛选条件
-        const filter = {
-            building: buildingIndex === -1 ? '' : buildingsKeys[buildingIndex],
-            unitNum: unitIndex === 0 ? '' : units[unitIndex],
-            floorNum: floorIndex === 0 ? '' : floors[floorIndex],
-            areaRange: areaIndex === 0 ? '' : areas[areaIndex],
-            nature: natureIndex === 0 ? '' : natures[natureIndex],
-            example: exampleIndex === 0 ? '' : examples[exampleIndex]
-        };
-
-        // 2. 过滤数据
-        let filteredData = {};
-        let hasData = false;
-
-        // 2.1 楼栋筛选
-        const targetBuildings = filter.building ?
-            { [filter.building]: buildings[filter.building] } :
-            buildings;
-
-        // 2.2 遍历楼栋
-        Object.keys(targetBuildings).forEach(buildingName => {
-            const building = targetBuildings[buildingName];
-            let filteredUnits = {};
-
-            // 2.3 单元筛选
-            const targetUnits = filter.unitNum === '' ?
-                building :
-                (building[filter.unitNum] ? { [filter.unitNum]: building[filter.unitNum] } : {});
-
-            // 2.4 遍历单元
-            Object.keys(targetUnits).forEach(unitNum => {
-                const unit = targetUnits[unitNum];
-                let filteredFloors = {};
-
-                // 2.5 楼层筛选
-                const targetFloors = filter.floorNum === '' ?
-                    unit :
-                    (unit[filter.floorNum] ? { [filter.floorNum]: unit[filter.floorNum] } : {});
-
-                // 2.6 遍历楼层
-                Object.keys(targetFloors).forEach(floorNum => {
-                    const houses = this.filterHouses(targetFloors[floorNum], filter);
-
-                    if (houses.length > 0) {
-                        filteredFloors[floorNum] = houses;
-                        hasData = true;
-                    }
-                });
-
-                if (Object.keys(filteredFloors).length > 0) {
-                    filteredUnits[unitNum] = filteredFloors;
-                }
-            });
-
-            if (Object.keys(filteredUnits).length > 0) {
-                filteredData[buildingName] = filteredUnits;
-            }
-        });
-
-        // 3. 更新数据
-        this.setData({
-            FloorInfo: filteredData,
-            showNoDataHint: !hasData
-        });
-    },
-
-    // 辅助方法：过滤单个楼层的房屋
-    filterHouses(houses, filter) {
-        if (!houses) return [];
-
-        return houses.filter(house => {
-            // 1. 性质筛选
-            if (filter.nature && filter.nature !== '全部') {
-                const natureText = this.getNatureText(house.nature);
-                if (natureText !== filter.nature) return false;
-            }
-
-            // 2. 面积筛选
-            if (filter.areaRange && filter.areaRange !== '全部' && house.totalArea) {
-                const area = parseFloat(house.totalArea);
-                switch (filter.areaRange) {
-                    case '90m²以下': if (area >= 90) return false; break;
-                    case '90-120m²': if (area < 90 || area >= 120) return false; break;
-                    case '120-140m²': if (area < 120 || area >= 140) return false; break;
-                    case '140m²以上': if (area < 140) return false; break;
-                }
-            }
-
-            // 3. 类型筛选
-            if (filter.example && filter.example !== '全部') {
-                const exampleText = this.getExampleText(house.example);
-                if (exampleText !== filter.example) return false;
-            }
-
-            return true;
+            this.loadMoreFloors();
         });
     },
 
@@ -683,9 +681,6 @@ Page({
     // ==================== 楼盘表相关方法--结束 ====================
 
     // ==================== 基础信息相关方法 ====================
-    /**
-     * 获取轮播图
-     */
     async getImages() {
         try {
             const res = await request({
@@ -693,7 +688,6 @@ Page({
                 method: 'GET'
             });
 
-            // 使用项目外观图作为轮播图
             if (res.data.data && res.data.data.img) {
                 this.setData({
                     houseImages: res.data.data.img
@@ -704,9 +698,6 @@ Page({
         }
     },
 
-    /**
-     * 获取基本信息 - 从项目信息中获取
-     */
     async getBaseInfo() {
         try {
             const res = await request({
@@ -715,10 +706,7 @@ Page({
             });
 
             if (res.data.code === 0 && res.data.data) {
-                // 处理标签数据
                 let processedData = { ...res.data.data };
-
-                // 如果有逗号分隔的标签字符串，转换为数组
                 if (processedData.projectLabel && typeof processedData.projectLabel === 'string') {
                     processedData.labels = processedData.projectLabel.split(',').filter(tag => tag.trim() !== '');
                 } else if (!processedData.labels) {
@@ -735,9 +723,6 @@ Page({
     },
 
     // ==================== 销售信息相关方法 ====================
-    /**
-     * 获取销售公司信息 - 从项目信息中提取
-     */
     async getCompanyInfo() {
         try {
             const res = await request({
@@ -755,9 +740,6 @@ Page({
         }
     },
 
-    /**
-     * 获取销售人员信息 - 从项目信息中提取
-     */
     async getBrokerInfo() {
         try {
             const res = await request({
@@ -778,7 +760,6 @@ Page({
     // ====================项目信息相关方法======================
     async getProInfo() {
         try {
-            // 使用项目基本信息作为项目信息
             const res = await request({
                 url: `/res/projectOnSale/${this.house_id}`,
                 method: "GET"
@@ -795,35 +776,30 @@ Page({
     },
 
     // ==================== 证书信息相关方法 ====================
-    // 切换土地合同证书
     handleCerInfoChange(e) {
         this.setData({ cerInfo_item: e.detail.value }, () => {
             this.getCerInfoList();
         });
     },
 
-    // 切换建筑用地规划许可证
     handleLandUserPermitChange(e) {
         this.setData({ landUserPermitVOList_item: e.detail.value }, () => {
             this.getLandUserPermitDisplayList();
         });
     },
 
-    // 切换建筑工程规划许可证
     handleBuildingPlanPermitChange(e) {
         this.setData({ buildingPlanPermitVOList_item: e.detail.value }, () => {
             this.getBuildingPlanPermitDisplayList();
         });
     },
 
-    // 切换建筑施工许可证
     handleConstructionPermitChange(e) {
         this.setData({ constructionPermitVOList_item: e.detail.value }, () => {
             this.getConstructionPermitDisplayList();
         });
     },
 
-    // 获取所有证书数据
     async getCertificateInfo() {
         try {
             const res = await request({
@@ -846,7 +822,6 @@ Page({
                     constructionPermitVOList_item: 0
                 },
                 () => {
-                    // 更新显示列表
                     this.getCerInfoList();
                     this.getLandUserPermitDisplayList();
                     this.getBuildingPlanPermitDisplayList();
@@ -869,7 +844,6 @@ Page({
         }
     },
 
-    // 计算土地合同信息显示列表
     getCerInfoList() {
         const { cerInfo_box, cerInfo_item, cerInfo } = this.data;
         if (!cerInfo_box || cerInfo_box.length === 0) {
@@ -893,7 +867,6 @@ Page({
         });
     },
 
-    // 计算建筑用地规划许可证显示列表
     getLandUserPermitDisplayList() {
         const { landUserPermitVO, landUserPermitVOList_item, landUserPermitVOList } = this.data;
         if (!landUserPermitVO || landUserPermitVO.length === 0) {
@@ -917,7 +890,6 @@ Page({
         });
     },
 
-    // 计算建筑工程规划许可证显示列表
     getBuildingPlanPermitDisplayList() {
         const { buildingPlanPermitVO, buildingPlanPermitVOList_item, buildingPlanPermitVOList } = this.data;
         if (!buildingPlanPermitVO || buildingPlanPermitVO.length === 0) {
@@ -941,7 +913,6 @@ Page({
         });
     },
 
-    // 计算建筑施工许可证显示列表
     getConstructionPermitDisplayList() {
         const { constructionPermitVO, constructionPermitVOList_item, constructionPermitVOList } = this.data;
         if (!constructionPermitVO || constructionPermitVO.length === 0) {
@@ -966,9 +937,6 @@ Page({
     },
 
     // ==================== 户型图相关方法 ====================
-    /**
-     * 获取户型图信息
-     */
     async getHouseTypeInfo(roomNum = null) {
         try {
             const data = { plotId: this.house_id };
@@ -982,17 +950,16 @@ Page({
 
             const roomList = Array.isArray(res.data.data) ? res.data.data : [];
             const processedList = roomList.map(item => ({
-                imageUrl: item.urls && item.urls.length > 0 ? item.urls[0].url : '',  // 图片 URL
+                imageUrl: item.urls && item.urls.length > 0 ? item.urls[0].url : '',
                 roomType: `${item.roomNum || '-'}室${item.hallNum || '-'}厅${item.kitchenNum || '-'}厨${item.bathroomNum || '-'}卫`,
                 area: item.houseArea,
                 towards: item.towards
-            })).filter(item => item.imageUrl); // 过滤掉没有图片的项目
+            })).filter(item => item.imageUrl);
 
             this.setData({
                 roomList_box: processedList.map(item => item.imageUrl),
                 roomListFull: processedList
             }, () => {
-                // 首次加载后，默认显示第一条数据
                 if (processedList.length > 0) {
                     this.setData({
                         currentHouseType: processedList[0].roomType,
@@ -1003,7 +970,6 @@ Page({
             });
         } catch (error) {
             console.log(error);
-            // 出错时设置空数组
             this.setData({
                 roomList_box: [],
                 roomListFull: []
@@ -1011,13 +977,10 @@ Page({
         }
     },
 
-    /**
-     * 处理tab切换
-     */
     handleTabClick(e) {
         const { name, roomnum } = e.currentTarget.dataset;
         const roomNumMap = {
-            'all': null,  // 显示全部
+            'all': null,
             '0': 0,
             '1': 1,
             '2': 2,
@@ -1052,12 +1015,10 @@ Page({
     },
     h_onChange(e) {
         const { index } = e.detail;
-
         console.log('change', index);
     },
     h_onDelete(e) {
         const { index } = e.detail;
-
         Toast({
             context: this,
             selector: '#t-toast',

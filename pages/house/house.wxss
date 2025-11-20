@@ -1,99 +1,97 @@
 /* 页面整体样式 */
 
 page {
-
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 /* 页面容器 */
 .page {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* 渐变背景样式 */
 .gradient-section {
-    /* background: linear-gradient(to bottom, #dce7fc, #f1f5fe); */
-    border-radius: 0 0 20rpx 20rpx;
-    /* 可选：底部圆角 */
+  /* background: linear-gradient(to bottom, #dce7fc, #f1f5fe); */
+  border-radius: 0 0 20rpx 20rpx;
+  /* 可选：底部圆角 */
 }
 
 /* 轮播图占位 */
 .img {
-    width: 100%;
-    height: 100%;
-  }
-.house_tag .margin-16 {
-    margin-bottom: 10rpx;
-    margin-left: 20rpx;
+  width: 100%;
+  height: 100%;
 }
-
+.house_tag .margin-16 {
+  margin-bottom: 10rpx;
+  margin-left: 20rpx;
+}
 
 /* 房产信息 */
 .house-info {
-    padding: 0;
-    margin-bottom: 20rpx;
+  padding: 0;
+  margin-bottom: 20rpx;
 }
 
 /* 房产名称和图标的外层容器 */
 .house-name-container {
-    display: flex;
-    /* 启用 flex 布局 */
-    justify-content: space-between;
-    /* 左右对齐 */
-    align-items: center;
-    /* 垂直居中对齐 */
-    padding: 0 30rpx 0 0;
-    /* 左右内边距，确保距离一致 */
-    margin-bottom: 20rpx;
+  display: flex;
+  /* 启用 flex 布局 */
+  justify-content: space-between;
+  /* 左右对齐 */
+  align-items: center;
+  /* 垂直居中对齐 */
+  padding: 0 30rpx 0 0;
+  /* 左右内边距，确保距离一致 */
+  margin-bottom: 20rpx;
 }
 
 /* 房产名称 */
 .house-name-container .name {
-    font-size: 45rpx;
-    font-weight: bold;
-    color: #333;
-    margin-top: -15rpx;
-    letter-spacing: 1rpx;
+  font-size: 45rpx;
+  font-weight: bold;
+  color: #333;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
 }
 
 /* 图标容器 */
 .action-icons {
-    display: flex;
-    /* 图标水平排列 */
-    align-items: center;
-    /* 垂直居中对齐 */
-    gap: 20rpx;
-    /* 图标之间的间距 */
+  display: flex;
+  /* 图标水平排列 */
+  align-items: center;
+  /* 垂直居中对齐 */
+  gap: 20rpx;
+  /* 图标之间的间距 */
 }
 
 /* 单个图标容器 */
 .icon-placeholder {
-    width: 40rpx;
-    /* 图标容器宽度 */
-    height: 40rpx;
-    /* 图标容器高度 */
-    display: flex;
-    /* 确保图标居中 */
-    align-items: center;
-    justify-content: center;
+  width: 40rpx;
+  /* 图标容器宽度 */
+  height: 40rpx;
+  /* 图标容器高度 */
+  display: flex;
+  /* 确保图标居中 */
+  align-items: center;
+  justify-content: center;
 }
 
 /* 图标 */
 .icon-placeholder image {
-    width: 36rpx;
-    /* 图标宽度 */
-    height: 36rpx;
-    /* 图标高度 */
+  width: 36rpx;
+  /* 图标宽度 */
+  height: 36rpx;
+  /* 图标高度 */
 }
 
 .house-code {
-    font-size: 20rpx;
-    color: #666;
-    margin-top: -15rpx;
-    letter-spacing: 1rpx;
+  font-size: 20rpx;
+  color: #666;
+  margin-top: -15rpx;
+  letter-spacing: 1rpx;
 }
 
 .code-label {
@@ -102,38 +100,37 @@ page {
 }
 
 .code-value {
-    color: #999;
+  color: #999;
 }
 
 .container_price {
-    padding: 0;
-    margin: 30rpx 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    letter-spacing: 1rpx;
+  padding: 0;
+  margin: 30rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 1rpx;
 }
 
 .info-item_price {
-    margin-top: -10rpx;
+  margin-top: -10rpx;
 }
 
 .info-item_price .value {
-    color: #F9A159;
-    font-size: 40rpx;
-    font-weight: 600;
+  color: #f9a159;
+  font-size: 40rpx;
+  font-weight: 600;
 }
 
 .info-item_price .label {
-    font-size: 30rpx;
-    color: rgba(170, 170, 170, 1);
+  font-size: 30rpx;
+  color: rgba(170, 170, 170, 1);
 }
 
 /* 详细信息 */
 .detail-info,
 .loupan_details,
-.loupan_intro
-{
+.loupan_intro {
   border: 1px solid #efefef;
   border-radius: 27.9rpx;
   box-shadow: 1rpx 1rpx 15rpx #ddd;
@@ -141,15 +138,15 @@ page {
   margin: 20rpx 30rpx 30rpx 30rpx;
 }
 
-.detail-info text{
+.detail-info text {
   color: #777777;
   font-size: 30rpx;
   font-weight: 700;
 }
 
 .custom-tag {
-  background-color: #c8ffdacb; 
-  color: #00aa36;          
+  background-color: #c8ffdacb;
+  color: #00aa36;
   font-size: 26rpx;
   padding: 8rpx 16rpx;
   border-radius: 12rpx;
@@ -165,43 +162,43 @@ page {
 }
 
 .info-label {
-    font-size: 30rpx;
-    color: #777;
-    display: block;
-    margin-bottom: 8rpx;
-    letter-spacing: 1rpx;
+  font-size: 30rpx;
+  color: #777;
+  display: block;
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
 }
 
 .info-value {
-    font-size: 30rpx;
-    color: black;
-    display: block;
-    letter-spacing: 1rpx;
+  font-size: 30rpx;
+  color: black;
+  display: block;
+  letter-spacing: 1rpx;
 }
 
 /* 地址信息 */
 .address-info {
-    display: flex;
-    align-items: center;
-    padding: 0;
-    margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin-top: 20rpx;
 }
 
 .location-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .location-icon image {
-    width: 30rpx;
-    height: 30rpx;
-    margin-right: 20rpx;
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 20rpx;
 }
 
 .address-text {
-    font-size: 26rpx;
-    color: #777777;
+  font-size: 26rpx;
+  color: #777777;
 }
 
 /* 楼盘信息 */
@@ -218,854 +215,875 @@ page {
 /* 菜单1 */
 /* 基础样式 */
 .mum_1 {
-    color: rgba(102, 102, 102, 1);
-    font-family: "思源黑体";
-    font-weight: 400;
-    font-size: 26rpx;
-    /* padding: 0 0 0 30rpx; */
+  color: rgba(102, 102, 102, 1);
+  font-family: '思源黑体';
+  font-weight: 400;
+  font-size: 26rpx;
+  /* padding: 0 0 0 30rpx; */
 }
 
 .mun_row {
-    text-align: center;
-    padding: 15rpx 0;
-    position: relative;
-    /* 让下划线可以绝对定位 */
+  text-align: center;
+  padding: 15rpx 0;
+  position: relative;
+  /* 让下划线可以绝对定位 */
 }
 
 /* 选中状态 */
 .mun_row.active {
-    font-size: 30rpx;
-    color: rgba(102, 102, 102, 1);
+  font-size: 30rpx;
+  color: rgba(102, 102, 102, 1);
 }
 
 /* 下划线样式 */
 .underline {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    /* 控制下划线宽度 */
-    height: 4rpx;
-    background-color: #007aff;
-    /* 蓝色下划线 */
-    border-radius: 2rpx;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  /* 控制下划线宽度 */
+  height: 4rpx;
+  background-color: #007aff;
+  /* 蓝色下划线 */
+  border-radius: 2rpx;
 }
 /* 楼盘表 */
 
-  .dark,
-  .light {
-    background-clip: content-box;
-    color: #fff;
-    font-size: 24rpx;
-    line-height: 40rpx;
-    margin-bottom: 20rpx;
-    text-align: center;
-    color: rgba(85, 85, 85, 1);
-    
-  }
-  .bac_red {
-      background-color: rgba(242, 91, 85, 1);
-  }
-  .bac_green {
-      background-color: rgba(132, 206, 119, 1);
-  }
-  .bac_blue {
-      background-color: rgba(72, 143, 234, 1);
-  }
-  .bac_park {
-      background-color: rgba(192, 143, 254, 1);
-  }
-  .bac_yellow {
-      background-color: rgba(255, 157, 109, 1);
-  }
-  .bac_juhuang {
-      background-color: rgba(255, 157, 109, 1);
-  }
-  .bac_blue,
-  .bac_green,
-  .bac_juhuang,
-  .bac_park,
-  .bac_red,
-  .bac_yellow {
-    width: 35rpx;
-    height: 26rpx;
-    border-radius: 9rpx;
-  }
-  .loupan_tags {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-  }
-  .loupan_tags text {
-      font-size: 22.32rpx;
-      color: rgba(102, 102, 102, 1);
-  }
-  .estate {
-      padding: 0 30rpx;
-  }
-  .estate .margin-16 {
-      font-size: 24rpx;
-      background-color: rgba(238, 238, 238, 1);
-      color: rgba(170, 170, 170, 1);
-  }
+.dark,
+.light {
+  background-clip: content-box;
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 40rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+  color: rgba(85, 85, 85, 1);
+}
+.bac_red {
+  background-color: rgba(242, 91, 85, 1);
+}
+.bac_green {
+  background-color: rgba(132, 206, 119, 1);
+}
+.bac_blue {
+  background-color: rgba(72, 143, 234, 1);
+}
+.bac_park {
+  background-color: rgba(192, 143, 254, 1);
+}
+.bac_yellow {
+  background-color: rgba(255, 157, 109, 1);
+}
+.bac_juhuang {
+  background-color: rgba(255, 157, 109, 1);
+}
+.bac_blue,
+.bac_green,
+.bac_juhuang,
+.bac_park,
+.bac_red,
+.bac_yellow {
+  width: 35rpx;
+  height: 26rpx;
+  border-radius: 9rpx;
+}
+.loupan_tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.loupan_tags text {
+  font-size: 22.32rpx;
+  color: rgba(102, 102, 102, 1);
+}
+.estate {
+  padding: 0 30rpx;
+}
+.estate .margin-16 {
+  font-size: 24rpx;
+  background-color: rgba(238, 238, 238, 1);
+  color: rgba(170, 170, 170, 1);
+}
 .loupan_item {
-    width: 262rpx;
-    height: 175rpx;
-    /* border: 1.86rpx solid rgba(255, 157, 109, 1); */
-    border-radius: 30rpx;
-    position: relative;
-    
+  width: 262rpx;
+  height: 175rpx;
+  /* border: 1.86rpx solid rgba(255, 157, 109, 1); */
+  border-radius: 30rpx;
+  position: relative;
 }
 .loupan_type {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    /* background-color: rgba(255, 157, 109, 1); */
-    width: 100%;
-    height: 41rpx;
-    border-radius: 0 0 30rpx 30rpx;
-    text-align: center;
-    line-height: 41rpx;
-    color: rgba(255, 255, 255, 1);
-    font-size: 26rpx;
-    letter-spacing: 5rpx;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  /* background-color: rgba(255, 157, 109, 1); */
+  width: 100%;
+  height: 41rpx;
+  border-radius: 0 0 30rpx 30rpx;
+  text-align: center;
+  line-height: 41rpx;
+  color: rgba(255, 255, 255, 1);
+  font-size: 26rpx;
+  letter-spacing: 5rpx;
 }
 
 .loupan_item_name {
-    position: absolute;
-    top: 9rpx;
-    left: 17rpx;
-    padding: 0;
-    position: relative;
+  position: absolute;
+  top: 9rpx;
+  left: 17rpx;
+  padding: 0;
+  position: relative;
 }
 .loupan_item_name text {
-    color: rgba(68, 68, 68, 1);
-    font-size: 26rpx;
-    position: absolute;
-    left: 0;
-    top: 4.25rpx;
+  color: rgba(68, 68, 68, 1);
+  font-size: 26rpx;
+  position: absolute;
+  left: 0;
+  top: 4.25rpx;
 }
 .loupan_item_name .margin-16 {
-    position: absolute;
-    right: 22rpx;
-    top: 13rpx;
-    
+  position: absolute;
+  right: 22rpx;
+  top: 13rpx;
 }
 .jushi {
-    color: rgba(102, 102, 102, 1);
-    font-size: 22.32rpx;
-    position: absolute;
-    left: 19rpx;
-    top: 52rpx;
-
+  color: rgba(102, 102, 102, 1);
+  font-size: 22.32rpx;
+  position: absolute;
+  left: 19rpx;
+  top: 52rpx;
 }
 .mianji {
-    color: rgba(102, 102, 102, 1);
-    font-size: 22.32rpx;
-    position: absolute;
-    left: 19rpx;
-    top: 89rpx;
+  color: rgba(102, 102, 102, 1);
+  font-size: 22.32rpx;
+  position: absolute;
+  left: 19rpx;
+  top: 89rpx;
 }
 
 .loupan_xinx {
-    display: flex;
+  display: flex;
 }
 .loupan_xinx .louceng {
-    width: 370rpx;
-    padding-top: 22rpx;
-    color: rgba(85, 85, 85, 1);
-    font-size: 26rpx;
-    
+  width: 370rpx;
+  padding-top: 22rpx;
+  color: rgba(85, 85, 85, 1);
+  font-size: 26rpx;
 }
 .loupan_right {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap:wrap;
-    gap: 26rpx
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26rpx;
 }
 .loupan_item {
-    
-    
 }
 /* 销售企业信息 */
 
 .gongsi {
-    padding: 0 30rpx;
+  padding: 0 30rpx;
 }
 
 .gongsi_people {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .people_row {
-    flex: 0.7;
+  flex: 0.7;
 }
 
 .people_img {
-    width: 137rpx;
-    height: 182rpx;
-    background-color: rgba(234, 234, 234, 1);
-    border-radius: 14rpx;
-    margin-right: 60rpx;
+  width: 137rpx;
+  height: 182rpx;
+  background-color: rgba(234, 234, 234, 1);
+  border-radius: 14rpx;
+  margin-right: 60rpx;
 }
 
 /* 项目动态 */
 
 .block {
-    background-color: var(--bg-color-demo);
-    padding: 32rpx;
-    margin: 32rpx 0 48rpx;
+  background-color: var(--bg-color-demo);
+  padding: 32rpx;
+  margin: 32rpx 0 48rpx;
 }
 .block .text_label {
-    font-size: 26rpx;
-    color: #999;
-    display: block;
-    margin-bottom: 8rpx;
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 8rpx;
 }
 .block .text_value {
-    font-size: 26rpx;
-    color: #999;
-    display: block;
+  font-size: 26rpx;
+  color: #999;
+  display: block;
 }
-
 
 /* 证书信息 */
 .zhengshu_details {
-    padding: 20rpx 30rpx;
+  padding: 20rpx 30rpx;
 }
 .zhengshu_top {
-    padding: 0 30rpx;
+  padding: 0 30rpx;
 }
 .zhengshu_item {
-    border: 1px solid #efefef;
-    border-radius: 8rpx;
-    box-shadow: 1rpx 1rpx 15rpx #ddd;
-    padding: 0 30rpx 30rpx 30rpx;
-    margin-top: 20rpx;
+  border: 1px solid #efefef;
+  border-radius: 8rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 0 30rpx 30rpx 30rpx;
+  margin-top: 20rpx;
 }
-
-
 
 /* 证书信息样式 */
 .certificate-container {
-    padding: 20rpx;
-  }
-  
-  .certificate {
-    margin-bottom: 30rpx;
-    background-color: #f9f9f9;
-    border-radius: 16rpx;
-    overflow: hidden;
-  }
-  
-  .select {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20rpx;
-  }
-  
-  .cer_tit {
-    color: #2a82e4;
-    font-size: 28rpx;
-    font-weight: 500;
-  }
-  
-  .picker {
-    color: #383838;
-    font-size: 26rpx;
-    padding: 10rpx 20rpx;
-    border: 1rpx solid #ddd;
-    border-radius: 8rpx;
-  }
-  
-  .divider {
-    height: 1rpx;
-    background-color: #dddddd;
-    margin: 0 20rpx;
-  }
-  
-  .cer_box {
-    padding: 20rpx;
-  }
-  
-  
-  
-  /* 中间两列证书布局 */
-  .cer_center {
-    display: flex;
-    justify-content: space-between;
-    gap: 20rpx;
-    margin-bottom: 30rpx;
-  }
-  
-  .cer_center .certificate {
-    flex: 1;
-    min-width: 48%;
-  }
+  padding: 20rpx;
+}
+
+.certificate {
+  margin-bottom: 30rpx;
+  background-color: #f9f9f9;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+}
+
+.cer_tit {
+  color: #2a82e4;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.picker {
+  color: #383838;
+  font-size: 26rpx;
+  padding: 10rpx 20rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #dddddd;
+  margin: 0 20rpx;
+}
+
+.cer_box {
+  padding: 20rpx;
+}
+
+/* 中间两列证书布局 */
+.cer_center {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.cer_center .certificate {
+  flex: 1;
+  min-width: 48%;
+}
 /* 户型图 */
 
 .huxing_details {
-    padding: 0 30rpx;
+  padding: 0 30rpx;
 }
 .margin-16 {
-    /* margin-right: 20rpx;
+  /* margin-right: 20rpx;
     margin-bottom: 30rpx; */
 }
 .card-theme {
-    width: 100%;
-    overflow: hidden;
-  }
-  
-  .custom-swiper {
-    width: 100%;
-    height: 170rpx; 
-  }
-  
-  .huxing_item {
-    width: 30%; 
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-  }
-  .huxing_item text {
-      color: rgba(102, 102, 102, 1);
-      font-size: 16rpx;
-  }
-  
-  .swiper-image {
-    width: 90%; 
-    height: 150rpx; 
-    border-radius: 16rpx; 
-    margin: 0 auto; 
-  }
-  .big-img {
-      margin-top: 10rpx;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 640rpx;
-      height: 480rpx;
-  }
-  .big-img image {
-      width: 100%;
-      height: 100%;
-  }
-  .house_type  {
-      padding: 0 30rpx;
-      color: #666666;
-      font-size: 28rpx;
-      display: flex;
-      justify-content: space-between;
-  }
+  width: 100%;
+  overflow: hidden;
+}
+
+.custom-swiper {
+  width: 100%;
+  height: 170rpx;
+}
+
+.huxing_item {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+.huxing_item text {
+  color: rgba(102, 102, 102, 1);
+  font-size: 16rpx;
+}
+
+.swiper-image {
+  width: 90%;
+  height: 150rpx;
+  border-radius: 16rpx;
+  margin: 0 auto;
+}
+.big-img {
+  margin-top: 10rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 640rpx;
+  height: 480rpx;
+}
+.big-img image {
+  width: 100%;
+  height: 100%;
+}
+.house_type {
+  padding: 0 30rpx;
+  color: #666666;
+  font-size: 28rpx;
+  display: flex;
+  justify-content: space-between;
+}
 
 /* 样板房 */
 .yangban {
-    padding: 0rpx 30rpx;
-    
+  padding: 0rpx 30rpx;
 }
 .yb_item {
-    width: 100%;
-    overflow: hidden;
-    border: 1px solid #efefef;
-    border-radius: 16rpx;
-    box-shadow: 1rpx 1rpx 16rpx #ddd;
-    padding: 20rpx 30rpx 30rpx 30rpx;
-    margin-bottom: 30rpx;
-    
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #efefef;
+  border-radius: 16rpx;
+  box-shadow: 1rpx 1rpx 16rpx #ddd;
+  padding: 20rpx 30rpx 30rpx 30rpx;
+  margin-bottom: 30rpx;
 }
 .yb-custom-swiper {
-    width: 100%;
-    height: 300rpx; 
+  width: 100%;
+  height: 300rpx;
 }
 
 .yb_img_item {
-    width: 60%;
+  width: 60%;
 }
 .yb-swiper-image {
-    width: 80%; 
-    height: 384rpx; 
-    border-radius: 32rpx; 
-    margin: 0 auto; 
+  width: 80%;
+  height: 384rpx;
+  border-radius: 32rpx;
+  margin: 0 auto;
 }
 .yb_js {
-    margin-top: 20rpx;
+  margin-top: 20rpx;
 }
 .yb_js text {
-    color: #666666;
-    font-size: 28rpx;
-    text-align: center;
-    line-height: 40rpx;
+  color: #666666;
+  font-size: 28rpx;
+  text-align: center;
+  line-height: 40rpx;
 }
 /* 底部 */
 .back_color {
-    background: linear-gradient(to right, #ffffff 0%, #e5f1ff 50%, #ffffff 100%);
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20rpx 0;
-    /* position: fixed;
+  background: linear-gradient(to right, #ffffff 0%, #e5f1ff 50%, #ffffff 100%);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  /* position: fixed;
     bottom: 0;
     left: 0; */
 }
 
 .bom_details {
-    color: rgba(102, 102, 102, 1);
-    font-weight: 400;
-    font-style: "花园明朝体";
-    font-size: 40rpx;
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    letter-spacing: 1rpx;
+  color: rgba(102, 102, 102, 1);
+  font-weight: 400;
+  font-style: '花园明朝体';
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  letter-spacing: 1rpx;
 }
 
 .bom_tit {
-    /* background-color: green; */
-    margin-right: 20rpx;
-    /* 添加右边距分隔元素 */
+  /* background-color: green; */
+  margin-right: 20rpx;
+  /* 添加右边距分隔元素 */
 }
 
 .bom_val {
-    color: rgba(153, 153, 153, 1);
-    font-weight: 400;
-    font-size: 20rpx;
-    line-height: 1;
-    /* 修改行高 */
-    /* background-color: hotpink; */
-    margin-right: 20rpx;
-    /* 添加右边距分隔元素 */
-    white-space: nowrap;
-    /* 防止文字换行 */
+  color: rgba(153, 153, 153, 1);
+  font-weight: 400;
+  font-size: 20rpx;
+  line-height: 1;
+  /* 修改行高 */
+  /* background-color: hotpink; */
+  margin-right: 20rpx;
+  /* 添加右边距分隔元素 */
+  white-space: nowrap;
+  /* 防止文字换行 */
 }
 
 .bom_img {
-    width: 60rpx;
-    height: 60rpx;
-    /* background-color: indigo; */
-    display: flex;
-    /* 使用flex使图片居中 */
-    align-items: center;
-    justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  /* background-color: indigo; */
+  display: flex;
+  /* 使用flex使图片居中 */
+  align-items: center;
+  justify-content: center;
 }
 
 .bom_img image {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 /* 户型图修改 */
 /* 户型图样式 */
 .huxing_details {
-    padding: 20rpx;
+  padding: 20rpx;
 }
 
 /* 户型筛选标签 */
 .huxing-tabs {
-    display: flex;
-    margin-bottom: 20rpx;
-    overflow-x: auto;
-    white-space: nowrap;
+  display: flex;
+  margin-bottom: 20rpx;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .huxing-tab {
-    padding: 10rpx 20rpx;
-    margin-right: 20rpx;
-    font-size: 28rpx;
-    color: #666;
-    border-radius: 30rpx;
-    background-color: #f5f5f5;
+  padding: 10rpx 20rpx;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 30rpx;
+  background-color: #f5f5f5;
 }
 
 .huxing-tab.active {
-    background-color: #eef3ff;
-    color: #457be9;
+  background-color: #eef3ff;
+  color: #457be9;
 }
-
-
 
 /* 样板房修改 */
 /* 样板房页面 - 独立样式 */
 .yangban-page {
-    padding: 20rpx;
-    background: #fff;
-    min-height: 100vh;
-    box-sizing: border-box;
-  }
-  
-  /* 标签栏样式 */
-  .yangban-tabs-scroll {
-    width: 100%;
-    white-space: nowrap;
-    margin-bottom: 20rpx;
-  }
-  
-  .yangban-tabs-container {
-    display: inline-block;
-  }
-  
-  .yangban-tab {
-    display: inline-block;
-    padding: 12rpx 30rpx;
-    margin-right: 20rpx;
-    font-size: 28rpx;
-    color: #666;
-    border-radius: 30rpx;
-    background: #f5f5f5;
-  }
-  
-  .yangban-tab.active {
-    background: #eef3ff;
-    color: #457be9;
-    font-weight: 500;
-  }
-  
-  /* 轮播图样式 */
-  .yangban-swiper {
-    width: 100%;
-    height: 500rpx;
-    border-radius: 16rpx;
-    overflow: hidden;
-    margin-bottom: 20rpx;
-  }
-  
-  .yangban-image {
-    width: 100%;
-    height: 100%;
-  }
-  
-  /* 缩略图区域 */
-  .yangban-thumbnails {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 30rpx;
-  }
-  
-  .thumbnail-category {
-    width: 160rpx;
-    height: 120rpx;
-    border-radius: 8rpx;
-    overflow: hidden;
-    position: relative;
-    border: 2rpx solid transparent;
-  }
-  
-  .thumbnail-category.active {
-    border-color: #457be9;
-  }
-  
-  .thumbnail-category image {
-    width: 100%;
-    height: 100%;
-  }
-  
-  .thumbnail-category text {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0,0,0,0.5);
-    color: #fff;
-    font-size: 22rpx;
-    text-align: center;
-    padding: 6rpx 0;
-  }
-  
-  /* 信息区域 */
-  .yangban-info {
-    padding: 20rpx;
-    background: #f9f9f9;
-    border-radius: 16rpx;
-  }
-  
-  .yangban-title {
-    font-size: 32rpx;
-    font-weight: bold;
-    margin-bottom: 20rpx;
-    text-align: center;
-  }
-  
-  
-  
-  
-  
-  
-  /* 空状态 */
-  .yangban-empty {
-    text-align: center;
-    padding: 100rpx 0;
-    color: #999;
-    font-size: 28rpx;
-  }
+  padding: 20rpx;
+  background: #fff;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
 
-  /* 新楼盘表 */
-  /* 新楼盘表样式 */
+/* 标签栏样式 */
+.yangban-tabs-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+}
+
+.yangban-tabs-container {
+  display: inline-block;
+}
+
+.yangban-tab {
+  display: inline-block;
+  padding: 12rpx 30rpx;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 30rpx;
+  background: #f5f5f5;
+}
+
+.yangban-tab.active {
+  background: #eef3ff;
+  color: #457be9;
+  font-weight: 500;
+}
+
+/* 轮播图样式 */
+.yangban-swiper {
+  width: 100%;
+  height: 500rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.yangban-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 缩略图区域 */
+.yangban-thumbnails {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.thumbnail-category {
+  width: 160rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  position: relative;
+  border: 2rpx solid transparent;
+}
+
+.thumbnail-category.active {
+  border-color: #457be9;
+}
+
+.thumbnail-category image {
+  width: 100%;
+  height: 100%;
+}
+
+.thumbnail-category text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 22rpx;
+  text-align: center;
+  padding: 6rpx 0;
+}
+
+/* 信息区域 */
+.yangban-info {
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 16rpx;
+}
+
+.yangban-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+/* 空状态 */
+.yangban-empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 新楼盘表 */
+/* 新楼盘表样式 */
 .filter-section {
-    padding: 20rpx 30rpx;
-    background-color: #f9fafc;
-    border-bottom: 1rpx solid #eee;
-    display: flex;
-    flex-direction: column;
-
+  padding: 20rpx 30rpx;
+  background-color: #f9fafc;
+  border-bottom: 1rpx solid #eee;
+  display: flex;
+  flex-direction: column;
 }
 
 .filter-row {
-    
-    display: flex;
-    align-items: center;
-    margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
 }
 
 .filter-label {
-    font-size: 26rpx;
-    color: #666;
-    margin-right: 10rpx;
-    white-space: nowrap;
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 10rpx;
+  white-space: nowrap;
 }
 
 .picker {
-    font-size: 26rpx;
-    color: #333;
-    background-color: #fff;
-    border: 1rpx solid #ddd;
-    border-radius: 8rpx;
-    padding: 10rpx 20rpx;
-    margin-right: 20rpx;
-    margin-bottom: 10rpx;
-    min-width: 150rpx;
-    text-align: center;
+  font-size: 26rpx;
+  color: #333;
+  background-color: #fff;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 10rpx 20rpx;
+  margin-right: 20rpx;
+  margin-bottom: 10rpx;
+  min-width: 150rpx;
+  text-align: center;
 }
 
 /* 楼栋表格容器 */
 .building-table {
-    padding: 20rpx;
-    overflow-x: auto;
+  padding: 20rpx;
+  overflow-x: auto;
 }
 
 /* 表格样式 */
 .floor-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20rpx;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20rpx;
 }
 
 .floor-table th {
-    background-color: #f5f7fa;
-    color: #666;
-    font-size: 24rpx;
-    font-weight: normal;
-    padding: 12rpx 8rpx;
-    text-align: center;
-    border: 1rpx solid #e6e6e6;
+  background-color: #f5f7fa;
+  color: #666;
+  font-size: 24rpx;
+  font-weight: normal;
+  padding: 12rpx 8rpx;
+  text-align: center;
+  border: 1rpx solid #e6e6e6;
 }
 
 .floor-table td {
-    padding: 16rpx 8rpx;
-    text-align: center;
-    font-size: 26rpx;
-    color: #333;
-    border: 1rpx solid #e6e6e6;
+  padding: 16rpx 8rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #333;
+  border: 1rpx solid #e6e6e6;
 }
 
 /* 房屋状态标签 */
 .house-status {
-    display: inline-block;
-    padding: 4rpx 12rpx;
-    border-radius: 4rpx;
-    font-size: 22rpx;
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
 }
 
 /* 不同状态的背景色 */
 .status-available {
-    background-color: #e6f7e6;
-    color: #67c23a;
+  background-color: #e6f7e6;
+  color: #67c23a;
 }
 
 .status-sold {
-    background-color: #fef0f0;
-    color: #f56c6c;
+  background-color: #fef0f0;
+  color: #f56c6c;
 }
 
 .status-reserved {
-    background-color: #fdf6ec;
-    color: #e6a23c;
+  background-color: #fdf6ec;
+  color: #e6a23c;
 }
 
 /* 响应式调整 */
 @media (max-width: 480px) {
-    .filter-row {
-        justify-content: space-between;
-    }
-    
-    .picker {
-        margin-right: 0;
-        flex: 1;
-        min-width: auto;
-    }
-    
-    .floor-table {
-        font-size: 24rpx;
-    }
-    
-    .floor-table th, 
-    .floor-table td {
-        padding: 10rpx 4rpx;
-    }
+  .filter-row {
+    justify-content: space-between;
+  }
+
+  .picker {
+    margin-right: 0;
+    flex: 1;
+    min-width: auto;
+  }
+
+  .floor-table {
+    font-size: 24rpx;
+  }
+
+  .floor-table th,
+  .floor-table td {
+    padding: 10rpx 4rpx;
+  }
 }
 
 /* 空状态提示 */
 .empty-table {
-    text-align: center;
-    padding: 60rpx 0;
-    color: #999;
-    font-size: 28rpx;
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
 }
 
 /* 表格交互效果 */
 .floor-table tr:active {
-    background-color: #f5f7fa;
+  background-color: #f5f7fa;
 }
 
 .floor-table td:active {
-    background-color: #ebf2ff;
+  background-color: #ebf2ff;
 }
 
 /* 楼盘表列表样式 */
 .floors-container {
-    padding: 20rpx;
-  }
-  
-  .building-container {
-    margin-bottom: 40rpx;
-    background-color: #fff;
-    border-radius: 16rpx;
-    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-  }
-  
-  .unit-container {
-    margin-bottom: 30rpx;
-    border: 1rpx solid #eee;
-    border-radius: 12rpx;
-    overflow: hidden;
-  }
-  
-  .unit-title {
-    padding: 16rpx 20rpx;
-    background-color: #f5f7fa;
-    color: #333;
-    font-size: 28rpx;
-    font-weight: bold;
-    border-bottom: 1rpx solid #eee;
-  }
-  
-  .floors-wrapper {
-    padding: 0 20rpx;
-  }
-  
-  .floors_item {
-    margin-bottom: 20rpx;
-    border-bottom: 1rpx dashed #eee;
-    padding-bottom: 20rpx;
-  }
-  
-  .floors_num {
-    font-size: 26rpx;
-    color: #666;
-    margin-bottom: 16rpx;
-    padding-left: 10rpx;
-  }
-  
-  .floor_items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20rpx;
-  }
-  
-  .floor_item {
-    width: 200rpx;
-    padding: 16rpx;
-    background-color: #fff;
-    border: 1rpx solid #eee;
-    border-radius: 12rpx;
-    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
-  }
-  
-  .house-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12rpx;
-  }
-  
-  .house-number {
-    font-size: 28rpx;
-    font-weight: bold;
-    color: #333;
-  }
-  
-  /* .house-tag {
+  padding: 20rpx;
+}
+
+.building-container {
+  margin-bottom: 40rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.unit-container {
+  margin-bottom: 30rpx;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.unit-title {
+  padding: 16rpx 20rpx;
+  background-color: #f5f7fa;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-bottom: 1rpx solid #eee;
+}
+
+.floors-wrapper {
+  padding: 0 20rpx;
+}
+
+.floors_item {
+  margin-bottom: 20rpx;
+  border-bottom: 1rpx dashed #eee;
+  padding-bottom: 20rpx;
+}
+
+.floors_num {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  padding-left: 10rpx;
+}
+
+.floor_items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.floor_item {
+  width: 200rpx;
+  padding: 16rpx;
+  background-color: #fff;
+  border: 1rpx solid #eee;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.house-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.house-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* .house-tag {
     font-size: 20rpx;
     padding: 4rpx 12rpx;
     border-radius: 20rpx;
     color: #fff;
   } */
-  
-  .house-layout {
-    font-size: 24rpx;
-    color: #666;
-    margin-bottom: 12rpx;
-  }
-  
-  .house-details {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12rpx;
-  }
-  
-  .house-area {
-    font-size: 22rpx;
-    color: #999;
-  }
-  
-  .house-price {
-    font-size: 22rpx;
-    color: #f56c6c;
-  }
-  
-  .price-value {
-    font-weight: bold;
-  }
-  
-  .price-unit {
-    margin-left: 4rpx;
-  }
-  
-  .house-type {
-    font-size: 20rpx;
-    padding: 4rpx 8rpx;
-    border-radius: 4rpx;
-    text-align: center;
-    color: #fff;
-    background-color: #409eff;
-  }
-  
-  /* 不同房屋状态的背景色 */
-  .house-status-0 { background-color: #67c23a; } /* 可售 */
-  .house-status-1 { background-color: #f56c6c; } /* 已售 */
-  .house-status-2 { background-color: #e6a23c; } /* 预定 */
-  .house-status-3 { background-color: #909399; } /* 不可售 */
-  
-  /* 不同房屋类型的背景色 */
-  .house-type-0 { background-color: #409eff; } /* 住宅 */
-  .house-type-1 { background-color: #f56c6c; } /* 商业 */
-  .house-type-2 { background-color: #e6a23c; } /* 办公 */
-  .house-type-3 { background-color: #67c23a; } /* 车位 */
 
+.house-layout {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
 
+.house-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.house-area {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.house-price {
+  font-size: 22rpx;
+  color: #f56c6c;
+}
+
+.price-value {
+  font-weight: bold;
+}
+
+.price-unit {
+  margin-left: 4rpx;
+}
+
+.house-type {
+  font-size: 20rpx;
+  padding: 4rpx 8rpx;
+  border-radius: 4rpx;
+  text-align: center;
+  color: #fff;
+  background-color: #409eff;
+}
+
+/* 无数据提示样式 */
+.no-data-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.no-data-icon {
+  font-size: 100rpx;
+  margin-bottom: 30rpx;
+}
+
+.no-data-text {
+  font-size: 32rpx;
+  color: #999;
+}
+
+/* 数据限制提示 */
+.data-limit-hint {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+  font-size: 26rpx;
+  background-color: #f9f9f9;
+  border-radius: 10rpx;
+  margin: 20rpx;
+}
+
+/* 不同房屋状态的背景色 */
+.house-status-0 {
+  background-color: #67c23a;
+} /* 可售 */
+.house-status-1 {
+  background-color: #f56c6c;
+} /* 已售 */
+.house-status-2 {
+  background-color: #e6a23c;
+} /* 预定 */
+.house-status-3 {
+  background-color: #909399;
+} /* 不可售 */
+
+/* 不同房屋类型的背景色 */
+.house-type-0 {
+  background-color: #409eff;
+} /* 住宅 */
+.house-type-1 {
+  background-color: #f56c6c;
+} /* 商业 */
+.house-type-2 {
+  background-color: #e6a23c;
+} /* 办公 */
+.house-type-3 {
+  background-color: #67c23a;
+} /* 车位 */
