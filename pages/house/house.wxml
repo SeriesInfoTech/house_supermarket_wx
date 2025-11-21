@@ -118,15 +118,19 @@
             <van-col span="6" class="info-label">{{item.label}}</van-col>
             <van-col span="14" offset="2" class="info-value">
                 <block wx:if="{{item.label === '房屋性质：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '商品' : CommercialFloorInfo[item.value] === 1? '出租' :
-                    CommercialFloorInfo[item.value] === 2? '二手' : '暂无'}}
+                    <block wx:if="{{loupanInfo[item.value] === 0}}">商品</block>
+                    <block wx:elif="{{loupanInfo[item.value] === 1}}">出租</block>
+                    <block wx:elif="{{loupanInfo[item.value] === 2}}">二手</block>
+                    <block wx:else>{{loupanInfo[item.value] || '暂无'}}</block>
                 </block>
                 <block wx:elif="{{item.label === '房屋类型：'}}">
-                    {{CommercialFloorInfo[item.value] === 0? '住宅': CommercialFloorInfo[item.value] === 1? '办公':
-                    CommercialFloorInfo[item.value] === 2? '商业': '暂无'}}
+                    <block wx:if="{{loupanInfo[item.value] === 0}}">住宅</block>
+                    <block wx:elif="{{loupanInfo[item.value] === 1}}">办公</block>
+                    <block wx:elif="{{loupanInfo[item.value] === 2}}">商业</block>
+                    <block wx:else>{{loupanInfo[item.value] || '暂无'}}</block>
                 </block>
                 <block wx:else>
-                    {{CommercialFloorInfo[item.value] || '暂无'}}
+                    {{loupanInfo[item.value] || '暂无'}}
                 </block>
             </van-col>
         </van-row>

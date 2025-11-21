@@ -12,6 +12,7 @@ Page({
         isCollect: true,
         houseImages: [],
         baseInfo: {}, // 项目基本信息
+        loupanInfo: {},
         buildingHousesInfo: {}, //楼栋下所有房源信息
         maxDisplayHouses: 50, // 限制最大显示房源数
 
@@ -43,7 +44,7 @@ Page({
         brokerInfo: {},
         xiaoshou: [
             { label: '机构全名：', value: 'projectCompany' },
-            { label: '售楼电话：', value: 'salesPhone' },
+            { label: '售楼电话：', value: 'phoneConsultation' },
             { label: '项目地址：', value: 'projectAddress' }
         ],
         renyuan: [
@@ -56,21 +57,21 @@ Page({
             { label: '开发商：', value: 'projectCompany' },
             { label: '售楼电话：', value: 'salesPhone' },
             { label: '项目地址：', value: 'projectAddress' },
-            { label: '备案均价：', value: 'referencePrice' },
+            { label: '备案均价：', value: 'referenceValue' },
             { label: '最新开盘：', value: 'latestOpening' },
             { label: '主力户型：', value: 'mainHouseType' },
             { label: '物业类型：', value: 'propertyType' },
             { label: '装修标准：', value: 'decorationStandard' },
-            { label: '容积率：', value: 'plotRatio' },
+            { label: '容积率：', value: 'areaRate' },
             { label: '绿化率：', value: 'greeneryRate' },
-            { label: '占地面积：', value: 'floorSpace' },
-            { label: '总建筑面积：', value: 'totalConstructionArea' },
-            { label: '总户数：', value: 'totalHouseholds' },
+            { label: '占地面积：', value: 'floorArea' },
+            { label: '总建筑面积：', value: 'totalArea' },
+            { label: '总户数：', value: 'totalHouses' },
             { label: '车位数：', value: 'parkingSpaces' },
             { label: '物业公司：', value: 'propertyCompany' },
             { label: '物业费：', value: 'propertyFee' },
-            { label: '竣工年份：', value: 'completionYear' },
-            { label: '预计交付：', value: 'expectedDelivery' }
+            { label: '竣工时间：', value: 'completedTime' },
+            { label: '预计交付：', value: 'deliveryTime' }
         ],
         // 项目信息--结束
 
@@ -240,6 +241,22 @@ Page({
     },
 
     // ==================== 楼盘表相关方法--开始 ====================
+    async getLoupanInfo() {
+        try {
+            const res = await request({
+                url: `/res/projectOnSale/${this.house_id}`,
+                method: "GET"
+            });
+
+            if (res.data.code === 0 && res.data.data) {
+                this.setData({
+                    loupanInfo: res.data.data
+                });
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    },
 
     /**
      * 获取楼栋列表
@@ -1315,6 +1332,7 @@ Page({
             this.getHouseTypeInfo(),
             this.getScreedInfo(),
             this.getProInfo(),
+            this.getLoupanInfo(), // 添加这一行
             this.getBuildingList() // 使用新的获取楼栋列表方法
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
