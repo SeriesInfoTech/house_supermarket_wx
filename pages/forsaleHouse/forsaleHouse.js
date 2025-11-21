@@ -33,7 +33,7 @@ Page({
             { label: '周边配套：', value: 'surroundingInfo' }
         ],
         FloorInfo: {},
-        showNoDataHint: false,
+        showNoDataHint: true,
 
         // 销售信息
         companyInfo: {},

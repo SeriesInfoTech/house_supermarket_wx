@@ -188,59 +188,67 @@
 
                 <!-- 列表 -->
                 <!-- 楼盘表列表 -->
-                <view
-                    style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;"
-                    wx:if="{{showNoDataHint}}">没有找到符合条件的房源</view>
+                <view wx:if="{{showNoDataHint}}" class="no-data-container">
+                    <view class="no-data-icon">🏠</view>
+                    <text class="no-data-text">没有找到符合条件的房源</text>
+                </view>
 
-                <view class="floors-container">
-                    <!-- 遍历楼栋 -->
-                    <block wx:for="{{FloorInfo}}" wx:key="buildingName" wx:for-item="units" wx:for-index="buildingName">
-                        <view class="building-container">
-                            <!-- 遍历单元 -->
-                            <block wx:for="{{units}}" wx:key="unitNum" wx:for-item="floors" wx:for-index="unitNum">
-                                <view class="unit-container">
-                                    <view class="unit-title">{{buildingName}} - 单元{{unitNum}}</view>
-                                    <!-- 遍历楼层 -->
-                                    <view class="floors-wrapper">
-                                        <block wx:for="{{floors}}" wx:key="floorNum" wx:for-item="houses"
-                                            wx:for-index="floorNum">
-                                            <view class="floors_item">
-                                                <view class="floors_num">第{{floorNum}}层</view>
-                                                <view class="floor_items">
-                                                    <!-- 遍历该楼层所有房屋 -->
-                                                    <block wx:for="{{houses}}" wx:key="id">
-                                                        <view class="floor_item">
-                                                            <view class="house-header">
-                                                                <view class="house-number">{{item.num}}</view>
-                                                                <t-tag class="margin-16" variant="light-outline"
-                                                                    size="small"
-                                                                    theme="{{item.nature === 0? 'warning': item.nature === 1? 'primary': item.nature === 2? 'success': 'info'}}">{{item.nature
-                                                                    === 0? '商品': item.nature === 1? '出租': item.nature
-                                                                    === 2? '二手': '其他'}}</t-tag>
-                                                            </view>
-                                                            <view class="house-layout">{{item.typeName || '--'}}</view>
-                                                            <view class="house-details">
-                                                                <view class="house-area">{{item.totalArea || '--'}}m²
-                                                                </view>
-                                                                <view class="house-price" wx:if="{{item.totalFee}}">
-                                                                    <text class="price-value">{{item.totalFee}}</text>
-                                                                    <text class="price-unit">万</text>
-                                                                </view>
-                                                                <view class="house-price" wx:else>--</view>
-                                                            </view>
-                                                            <view class="house-type"
-                                                                style="background-color: {{item.state === 1? '#FA5252' : item.state === 0 && item.example === 1? '#339AF0' : '#51CF66'}}">
-                                                                {{item.example === 1? '样板房' : item.example === 0? '实体房'
-                                                                : '其他'}}
-                                                            </view>
+                <view class="floors-container" wx:else>
+                    <!-- 状态说明图例 -->
+                    <view class="status-legend">
+                        <view class="legend-item">
+                            <view class="legend-color available"></view>
+                            <text>未售</text>
+                        </view>
+                        <view class="legend-item">
+                            <view class="legend-color sold"></view>
+                            <text>已售</text>
+                        </view>
+                    </view>
+
+                    <!-- 遍历单元数据 -->
+                    <block wx:for="{{FloorInfo}}" wx:for-item="unitData" wx:for-index="unitNum">
+                        <view class="unit-container">
+                            <view class="unit-header">
+                                <text class="unit-title">单元{{unitNum}}</text>
+                            </view>
+                            <!-- 遍历楼层 -->
+                            <view class="floors-wrapper">
+                                <block wx:for="{{unitData}}" wx:for-item="floors" wx:for-index="floorNum">
+                                    <view class="floors_item">
+                                        <view class="floors_num">第{{floorNum}}层</view>
+                                        <view class="floor_items">
+                                            <!-- 遍历该楼层所有房屋 -->
+                                            <block wx:for="{{floors}}" wx:key="id">
+                                                <view class="floor_item">
+                                                    <view class="house-header">
+                                                        <view class="house-number">{{item.num}}</view>
+                                                        <t-tag class="margin-16" variant="light-outline" size="small"
+                                                            theme="{{item.nature === 0? 'warning': item.nature === 1? 'primary': item.nature === 2? 'success': 'info'}}">{{item.nature
+                                                            === 0? '商品': item.nature === 1? '出租': item.nature
+                                                            === 2? '二手': '其他'}}</t-tag>
+                                                    </view>
+                                                    <view class="house-layout">{{item.typeName || '--'}}</view>
+                                                    <view class="house-details">
+                                                        <view class="house-area">{{item.totalArea || '--'}}m²
                                                         </view>
-                                                    </block>
+                                                        <view class="house-price" wx:if="{{item.totalFee}}">
+                                                            <text class="price-value">{{item.totalFee}}</text>
+                                                            <text class="price-unit">万</text>
+                                                        </view>
+                                                        <view class="house-price" wx:else>--</view>
+                                                    </view>
+                                                    <view class="house-type"
+                                                        style="background-color: {{item.state === 1? '#FA5252' : item.state === 0 && item.example === 1? '#339AF0' : '#51CF66'}}">
+                                                        {{item.example === 1? '样板房' : item.example === 0? '实体房'
+                                                        : '其他'}}
+                                                    </view>
                                                 </view>
-                                            </view>
-                                        </block>
+                                            </block>
+                                        </view>
                                     </view>
-                                </view>
-                            </block>
+                                </block>
+                            </view>
                         </view>
                     </block>
                 </view>

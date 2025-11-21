@@ -954,6 +954,7 @@ page {
 .floor_items {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 40rpx;
 }
 
