@@ -167,11 +167,7 @@ Page({
         // 当前筛选条件
         filter: {
             building: '',   // 楼栋名称
-            unitNum: '',    // 单元号
-            floorNum: '',   // 楼层
-            totalArea: '',  // 面积区间
-            nature: '',     // 性质
-            example: ''     // 类型
+            unitNum: '',   // 单元号
         },
 
         // 下拉框选项
@@ -181,18 +177,6 @@ Page({
 
         units: ['全部'],        // 单元列表
         unitIndex: 0,           // 单元选中索引
-
-        floors: ['全部'],       // 楼层列表
-        floorIndex: 0,          // 楼层选中索引
-
-        areas: ['全部', '90m²以下', '90-120m²', '120-140m²', '140m²以上'],
-        areaIndex: 0,
-
-        natures: ['全部', '商品', '出租', '二手'],
-        natureIndex: 0,
-
-        examples: ['全部', '样板房', '实体房'],
-        exampleIndex: 0,
 
         // 楼盘表相关数据--结束
     },

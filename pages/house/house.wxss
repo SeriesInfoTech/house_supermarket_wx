@@ -779,7 +779,6 @@ page {
   font-size: 28rpx;
 }
 
-/* 新楼盘表 */
 /* 新楼盘表样式 */
 .filter-section {
   padding: 20rpx 30rpx;

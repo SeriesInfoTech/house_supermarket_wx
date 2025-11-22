@@ -781,7 +781,6 @@ page {
   font-size: 28rpx;
 }
 
-/* 新楼盘表 */
 /* 新楼盘表样式 */
 .filter-section {
   padding: 20rpx 30rpx;
@@ -792,17 +791,18 @@ page {
 }
 
 .filter-row {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20rpx;
+  display:flex;
+  align-items:baseline;
+  gap:20rpx;
+  margin-bottom:10rpx;
 }
 
 .filter-label {
   font-size: 26rpx;
   color: #666;
-  margin-right: 10rpx;
   white-space: nowrap;
 }
+
 
 .picker {
   font-size: 26rpx;
@@ -874,9 +874,6 @@ page {
 
 /* 响应式调整 */
 @media (max-width: 480px) {
-  .filter-row {
-    justify-content: space-between;
-  }
 
   .picker {
     margin-right: 0;

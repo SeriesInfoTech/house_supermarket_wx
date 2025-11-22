@@ -142,49 +142,22 @@
 
 
             <van-tab title="楼盘表">
-                <view class="filter-section">
-                    <view class="filter-row">
-                        <text class="filter-label">楼栋：</text>
-                        <picker mode="selector" range="{{ buildingsKeys }}" bindchange="handleBuildingChange"
-                            value="{{ buildingIndex }}">
-                            <view class="picker">{{ buildingIndex === -1 ? '请选择楼栋' : buildingsKeys[buildingIndex] }}
-                            </view>
-                        </picker>
+              <view class="filter-section">
+                <view class="filter-row">
+                    <text class="filter-label">楼栋：</text>
+                    <picker mode="selector" range="{{buildings}}" range-key="presaleNum"
+                        bindchange="handleBuildingChange" value="{{buildingIndex}}">
+                        <view class="picker">{{ buildingIndex === -1 ? '请选择楼栋' : buildings[buildingIndex].presaleNum }}
+                        </view>
+                    </picker>
 
-                        <text class="filter-label">单元：</text>
-                        <picker mode="selector" range="{{ units }}" bindchange="handleUnitChange"
-                            value="{{ unitIndex }}">
-                            <view class="picker">{{ unitIndex === -1 ? '请选择单元' : units[unitIndex] }}</view>
-                        </picker>
-
-                        <text class="filter-label">楼层：</text>
-                        <picker mode="selector" range="{{ floors }}" bindchange="handleFloorChange"
-                            value="{{ floorIndex }}">
-                            <view class="picker">{{ floorIndex === -1 ? '请选择楼层' : floors[floorIndex] }}</view>
-                        </picker>
-
-
-                    </view>
-                    <view class="filter-row">
-                        <text class="filter-label">面积：</text>
-                        <picker mode="selector" range="{{ areas }}" bindchange="handleAreaChange"
-                            value="{{ areaIndex }}">
-                            <view class="picker">{{ areaIndex === -1 ? '请选择面积' : areas[areaIndex] }}</view>
-                        </picker>
-
-                        <text class="filter-label">性质：</text>
-                        <picker mode="selector" range="{{ natures }}" bindchange="handleNatureChange"
-                            value="{{ natureIndex }}">
-                            <view class="picker">{{ natureIndex === -1 ? '请选择性质' : natures[natureIndex] }}</view>
-                        </picker>
-
-                        <text class="filter-label">类型：</text>
-                        <picker mode="selector" range="{{ examples }}" bindchange="handleExampleChange"
-                            value="{{ exampleIndex }}">
-                            <view class="picker">{{ exampleIndex === -1 ? '请选择类型' : examples[exampleIndex] }}</view>
-                        </picker>
-                    </view>
+                    <text class="filter-label">单元：</text>
+                    <picker mode="selector" range="{{units}}" range-key="unitNum" bindchange="handleUnitChange"
+                        value="{{unitIndex}}">
+                        <view class="picker">{{ unitIndex === 0 ? '请选择单元' : '单元' + units[unitIndex].unitNum }}</view>
+                    </picker>
                 </view>
+            </view>
 
                 <!-- 列表 -->
                 <!-- 楼盘表列表 -->
