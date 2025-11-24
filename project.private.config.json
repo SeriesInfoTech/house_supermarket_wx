@@ -53,7 +53,7 @@
           "scene": null
         },
         {
-          "name": "商品房详情",
+          "name": "新房详情",
           "pathName": "pages/house/house",
           "query": "house_id=1",
           "launchMode": "default",
@@ -88,7 +88,7 @@
           "scene": null
         },
         {
-          "name": "待售商品房",
+          "name": "待售新房",
           "pathName": "pages/houseNotSold/houseNotSold",
           "query": "",
           "launchMode": "default",

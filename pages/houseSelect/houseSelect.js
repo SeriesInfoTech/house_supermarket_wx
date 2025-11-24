@@ -3,13 +3,13 @@ Page({
   data: {
     serviceList: [
       {
-        imageUrl: "/images/houseSelect/PreSale.png", // 商品房待售图片
-        title: "商品房待售",
+        imageUrl: "/images/houseSelect/PreSale.png", // 新房待售图片
+        title: "新房待售",
         path: "/pages/houseNotSold/houseNotSold"
       },
       {
-        imageUrl: "/images/houseSelect/OnSale.png", // 商品房在售图片
-        title: "商品房在售",
+        imageUrl: "/images/houseSelect/OnSale.png", // 新房在售图片
+        title: "新房在售",
         path: "/pages/houseSold/houseSold"
       },
       {
@@ -44,7 +44,7 @@ Page({
    */
   onReady() {
     wx.setNavigationBarTitle({
-      title: '商品房',
+      title: '新房',
     })
     wx.setNavigationBarColor({
       frontColor: 'rgba(85, 85, 85, 1)',

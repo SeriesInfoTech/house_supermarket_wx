@@ -528,7 +528,7 @@
                                 <van-row>
                                     <van-col span="8" class="info-label">房屋性质:</van-col>
                                     <van-col span="14" offset="2" class="info-value">
-                                        {{currentYangban.areaPlotHouseDTO.nature === 0? '商品房':
+                                        {{currentYangban.areaPlotHouseDTO.nature === 0? '新房':
                                         currentYangban.areaPlotHouseDTO.nature === 1? '出租':
                                         currentYangban.areaPlotHouseDTO.nature === 2? '二手': '暂无'}}
                                     </van-col>

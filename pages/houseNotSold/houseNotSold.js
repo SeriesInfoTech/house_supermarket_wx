@@ -186,7 +186,7 @@ async loadHouseData() {
    */
   onReady() {
     wx.setNavigationBarTitle({
-      title: '商品房',
+      title: '新房',
     })
   },
 

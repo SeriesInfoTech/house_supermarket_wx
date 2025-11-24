@@ -19,7 +19,7 @@
         "van-tabs": "@vant/weapp/tabs/index",
         "van-action-sheet": "@vant/weapp/action-sheet/index"
     },
-    "navigationBarTitleText": "商品房",
+    "navigationBarTitleText": "新房",
     "navigationBarBackgroundColor": "#1F6CED",
     "navigationBarTextStyle": "white",
     "styleIsolation": "apply-shared"

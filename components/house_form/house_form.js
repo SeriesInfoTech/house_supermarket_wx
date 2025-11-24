@@ -24,7 +24,7 @@ Component({
     tabActive: 'new',
     tabs: [
       { id:1,value: 'new', form: '配售房' },
-      { id:2,value: 'commercial', form: '商品房' }
+      { id:2,value: 'commercial', form: '新房' }
     ],
     itemList: [
       {

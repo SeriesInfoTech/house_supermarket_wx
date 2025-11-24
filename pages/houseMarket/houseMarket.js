@@ -9,7 +9,7 @@ Page({
     tabActive: 'new',
     tabs: [
       { value: 'new', label: '新房' },
-      { value: 'commercial', label: '商品房' }
+      { value: 'commercial', label: '新房' }
     ],
     activeIndex: 1,
     activeFilter: null,
