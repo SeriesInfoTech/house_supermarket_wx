@@ -9,6 +9,7 @@ Page({
     data: {
         // 基础信息
         house_id: '',
+        qrCodeImage: '',
         isCollect: true,
         houseImages: [],
         baseInfo: {}, // 项目基本信息
@@ -374,6 +375,7 @@ Page({
             });
         }
     },
+
     /**
      * 更新楼层选项
      */
@@ -561,6 +563,47 @@ Page({
             this.setData({
                 showNoDataHint: true
             });
+        }
+    },
+
+    // 获取咨询电话数据
+    async getUserPageInfo() {
+        try {
+            const res = await request({
+                url: '/res/projectOnSale/userPage',
+                method: 'GET',
+                data: {
+                    // 如果需要传递参数，可以在这里添加
+                    id: this.house_id // 或者其他需要的参数
+                }
+            });
+
+            if (res.data.code === 0) {
+                // 假设返回的数据结构中包含列表
+                const list = res.data.data?.list || [];
+                // 找到当前楼盘的数据
+                const currentHouse = list.find(item => item.id == this.house_id);
+
+                if (currentHouse) {
+                    this.setData({
+                        phoneConsultation: currentHouse.phoneConsultation || '暂无'
+                    });
+                }
+            }
+        } catch (error) {
+            console.log('获取用户页面信息失败:', error);
+        }
+    },
+    // 获取二维码的方法
+    async getQrCode() {
+        try {
+            const res = await request({
+                url: `/res/sema/code/generate/1/${this.house_id}`,
+                method: 'GET'
+            });
+            qrCodeImage.value = `${baseURL}/res/sema/code/generate/1/${this.house_id}`;
+        } catch (error) {
+            console.log('获取二维码失败:', error);
         }
     },
 
@@ -1513,7 +1556,8 @@ Page({
             this.getScreedInfo(),
             this.getProInfo(),
             this.getLoupanInfo(),
-            this.getBuildingList() // 使用新的获取楼栋列表方法
+            this.getBuildingList(),
+            this.getUserPageInfo()
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
         });

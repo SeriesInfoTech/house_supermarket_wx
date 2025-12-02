@@ -1,37 +1,201 @@
-<!--pages/contact/contact.wxml-->
-<view class="home-theme">
-  <!-- 用户信息区域 -->
-  <view class="user-info">
-    <view class="avatar"></view>
-    <view class="user-name" style="color: rgba(85, 85, 85, 1);">用户93sajdg527cas</view>
-    <view class="user-signature" style="color:rgba(119, 119, 119, 1);font-size: 18rpx;margin-top: 20rpx;">今天是个好天气~</view>
-  </view>
-</view>
-
-<view style="display: flex;justify-content: center;">
-  <view class="function-buttons">
-    <block wx:for="{{itemList}}" wx:key="index">
-      <view class="function-item">
-        <view class="function-item_icon">
-          <!-- <image src="{{item.image}}" mode=""/> -->
-          <text class="iconfont {{item.icon}}"></text>
+<!-- personal.wxml -->
+<view class="page">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-info flex items-center p-4 relative">
+      <!-- 背景装饰 -->
+      <view class="bg-decor1"></view>
+      <view class="bg-decor2"></view>
+      
+      <view class="avatar-info">
+        <!-- 用户头像 -->
+        <view class="avatar-container relative mr-4">
+          <image src="{{userInfo.avatarUrl || '/images/contact/avatar.webp'}}" mode="aspectFill" class="avatar"></image>
+          <view class="online-indicator"></view>
         </view>
-        <view class="function-item_title">{{item.name}}</view>
+        
+        <!-- 用户信息 -->
+        <view class="flex-1">
+          <view class="flex items-center">
+            <text class="user-name">{{userInfo.nickName || 'chancys'}}</text>
+          </view>
+          <text class="user-id">ID: {{userId}}</text>
+        </view>        
       </view>
-    </block>
-    
-  </view>
-</view>
 
-<view class="setting-group" style="margin: auto">
-  <!-- 单元格列表区域 -->
-  <view wx:for="{{settingList}}" wx:key="index">  
-    <view class="setting-item">
-      <view style="display: flex;justify-content: flex-start;margin-left: 30rpx;">
-        <text class="iconfont {{item.icon}}"></text>
-        <text style="margin-left: 20rpx;color: #777777;">{{item.title}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷功能区 -->
+  <view class="quick-functions">
+    <view class="section-title flex items-center">
+      <text class="title-icon">⭐</text>
+      <text class="title-text">快捷功能</text>
+    </view>
+    <view class="function-grid">
+      <view class="function-item" bindtap="navigateToHouses">
+        <view class="function-icon gradient-bg">
+          <text class="icon-text">🏠</text>
+        </view>
+        <text class="function-name">我的房产</text>
       </view>
-      <text class="iconfont icon-xiangyoujiantou"></text>
+      <view class="function-item" bindtap="navigateToCertificates">
+        <view class="function-icon gradient-bg">
+          <text class="icon-text">📄</text>
+        </view>
+        <text class="function-name">证件办理</text>
+      </view>
+      <view class="function-item" bindtap="navigateToNotifications">
+        <view class="function-icon gradient-bg">
+          <text class="icon-text">🔔</text>
+        </view>
+        <text class="function-name">消息通知</text>
+        <view class="notification-badge" wx:if="{{notificationCount > 0}}">{{notificationCount}}</view>
+      </view>
+      <view class="function-item" bindtap="navigateToFavorites">
+        <view class="function-icon gradient-bg">
+          <text class="icon-text">❤️</text>
+        </view>
+        <text class="function-name">我的收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 服务模块区 -->
+  <view class="services-section">
+    <view class="section-title flex items-center">
+      <text class="title-icon">📋</text>
+      <text class="title-text">我的服务</text>
+    </view>
+    <view class="services-card card">
+      <view class="service-item" bindtap="navigateToPropertyRecord">
+        <view class="flex items-center">
+          <view class="service-icon">
+            <text class="icon-text">🏢</text>
+          </view>
+          <view class="text-left">
+            <text class="service-name">房产备案</text>
+            <text class="service-desc">已完成备案 {{propertyCount}} 处房产</text>
+          </view>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="service-item" bindtap="navigateToCertificateApplication">
+        <view class="flex items-center">
+          <view class="service-icon">
+            <text class="icon-text">🪪</text>
+          </view>
+          <view class="text-left">
+            <text class="service-name">证件办理</text>
+            <text class="service-desc">房产证办理进度查询</text>
+          </view>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="service-item" bindtap="navigateToContractManagement">
+        <view class="flex items-center">
+          <view class="service-icon">
+            <text class="icon-text">📝</text>
+          </view>
+          <view class="text-left">
+            <text class="service-name">合同管理</text>
+            <text class="service-desc">已保存 {{contractCount}} 份电子合同</text>
+          </view>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="service-item" bindtap="navigateToConsultation">
+        <view class="flex items-center">
+          <view class="service-icon">
+            <text class="icon-text">❓</text>
+          </view>
+          <view class="text-left">
+            <text class="service-name">咨询服务</text>
+            <text class="service-desc">在线咨询房产政策</text>
+          </view>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置与帮助 -->
+  <view class="settings-section">
+    <view class="section-title flex items-center">
+      <text class="title-icon">⚙️</text>
+      <text class="title-text">设置与帮助</text>
+    </view>
+    <view class="settings-card card">
+      <view class="setting-item" bindtap="navigateToProfile">
+        <view class="flex items-center">
+          <view class="setting-icon">
+            <text class="icon-text">👤</text>
+          </view>
+          <text class="setting-name">个人资料</text>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="navigateToSecurity">
+        <view class="flex items-center">
+          <view class="setting-icon">
+            <text class="icon-text">🔒</text>
+          </view>
+          <text class="setting-name">账号安全</text>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="navigateToNotificationsSettings">
+        <view class="flex items-center">
+          <view class="setting-icon">
+            <text class="icon-text">🔔</text>
+          </view>
+          <text class="setting-name">通知设置</text>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="navigateToHelpCenter">
+        <view class="flex items-center">
+          <view class="setting-icon">
+            <text class="icon-text">❓</text>
+          </view>
+          <text class="setting-name">帮助中心</text>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="navigateToAbout">
+        <view class="flex items-center">
+          <view class="setting-icon">
+            <text class="icon-text">ℹ️</text>
+          </view>
+          <text class="setting-name">关于我们</text>
+        </view>
+        <view class="arrow-right">
+          <text>›</text>
+        </view>
+      </view>
     </view>
   </view>
 </view>

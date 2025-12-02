@@ -3,12 +3,12 @@ Page({
   data: {
     serviceList: [
       {
-        imageUrl: "/images/houseSelect/PreSale.png", // 新房待售图片
+        imageUrl: "	https://3wt.img.zhangtiandi.cn/2025/11-28/39b92361ecc34bc98a6c8e14a2a4f2533wcn734264.jpeg", // 新房待售图片
         title: "新房待售",
         path: "/pages/houseNotSold/houseNotSold"
       },
       {
-        imageUrl: "/images/houseSelect/OnSale.png", // 新房在售图片
+        imageUrl: "https://3wt.img.zhangtiandi.cn/2025/11-28/da93fefda0a047d7bfd541f6da3917ec3wcn712992.jpeg", // 新房在售图片
         title: "新房在售",
         path: "/pages/houseSold/houseSold"
       },
@@ -18,7 +18,7 @@ Page({
         path: "/pages/contractAsk/contractAsk"
       },
       {
-        imageUrl: "/images/houseSelect/real.png", // 房源验真图片
+        imageUrl: "https://3wt.img.zhangtiandi.cn/2025/11-28/14129420cdd34197bd0b2fae658fb3293wcn734264.jpeg", // 房源验真图片
         title: "房源验真",
         path: "/pages/houseTrue/houseTrue"
       }

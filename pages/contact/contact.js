@@ -1,80 +1,179 @@
-// pages/contact/contact.js
+// personal.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-    itemList:[
-      {id:1,icon:'icon-shoucang',name:'收藏'},
-      {id:2,icon:'icon-icon-',name:'浏览'},
-      {id:3,icon:'icon-wodejiaoyi',name:'我的交易'}
-    ],
-    settingList:[
-      { icon: 'icon-yijianfankui', title: '意见反馈' },
-      { icon: 'icon-xitongshezhi', title: '系统设置' }, 
-      { icon: 'icon-guanyuwomen', title: '关于我们' }  
-    ]
+    userInfo: {},
+    userId: '10086753',
+    memberProgress: 68,
+    notificationCount: 3,
+    propertyCount: 2,
+    contractCount: 3
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-
+  onLoad: function() {
+    // 获取用户信息
+    this.getUserInfo();
+    
+    // 获取用户数据
+    this.getUserData();
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-    wx.setNavigationBarTitle({
-      title: '我的',
-    })
-    wx.setNavigationBarColor({
-      frontColor:'#333'
-    })
+  // 获取用户信息
+  getUserInfo: function() {
+    const app = getApp();
+    if (app.globalData.userInfo) {
+      this.setData({
+        userInfo: app.globalData.userInfo
+      });
+    } else {
+      // 等待用户信息回调
+      app.userInfoReadyCallback = res => {
+        this.setData({
+          userInfo: res.userInfo
+        });
+      };
+    }
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
+  // 获取用户数据
+  getUserData: function() {
+    // 这里应该是从服务器获取数据的逻辑
+    // 现在使用模拟数据
+    wx.showLoading({
+      title: '加载中',
+    });
 
+    // 模拟网络请求延迟
+    setTimeout(() => {
+      // 假设从服务器获取到的数据
+      const userData = {
+        userId: '10086753',
+        memberProgress: 68,
+        notificationCount: 3,
+        propertyCount: 2,
+        contractCount: 3
+      };
+
+      this.setData(userData);
+      wx.hideLoading();
+    }, 500);
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
+  // 升级会员
+  upgradeMember: function() {
+    wx.showModal({
+      title: '升级会员',
+      content: '升级会员可享受更多特权服务，是否继续？',
+      success: res => {
+        if (res.confirm) {
+          // 跳转到会员升级页面
+          wx.navigateTo({
+            url: '/pages/memberUpgrade/memberUpgrade'
+          });
+        }
+      }
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-
+  // 导航到我的房产
+  navigateToHouses: function() {
+    wx.navigateTo({
+      url: '/pages/myHouses/myHouses'
+    });
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
+  // 导航到证件办理
+  navigateToCertificates: function() {
+    wx.navigateTo({
+      url: '/pages/certificates/certificates'
+    });
   },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
+  // 导航到消息通知
+  navigateToNotifications: function() {
+    wx.navigateTo({
+      url: '/pages/notifications/notifications'
+    });
+    // 清除未读消息数
+    this.setData({
+      notificationCount: 0
+    });
   },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
+  // 导航到我的收藏
+  navigateToFavorites: function() {
+    wx.navigateTo({
+      url: '/pages/favorites/favorites'
+    });
+  },
 
+  // 导航到房产备案
+  navigateToPropertyRecord: function() {
+    wx.navigateTo({
+      url: '/pages/propertyRecord/propertyRecord'
+    });
+  },
+
+  // 导航到证件办理进度
+  navigateToCertificateApplication: function() {
+    wx.navigateTo({
+      url: '/pages/certificateApplication/certificateApplication'
+    });
+  },
+
+  // 导航到合同管理
+  navigateToContractManagement: function() {
+    wx.navigateTo({
+      url: '/pages/contractManagement/contractManagement'
+    });
+  },
+
+  // 导航到咨询服务
+  navigateToConsultation: function() {
+    wx.navigateTo({
+      url: '/pages/consultation/consultation'
+    });
+  },
+
+  // 导航到个人资料
+  navigateToProfile: function() {
+    wx.navigateTo({
+      url: '/pages/profile/profile'
+    });
+  },
+
+  // 导航到账号安全
+  navigateToSecurity: function() {
+    wx.navigateTo({
+      url: '/pages/security/security'
+    });
+  },
+
+  // 导航到通知设置
+  navigateToNotificationsSettings: function() {
+    wx.navigateTo({
+      url: '/pages/notificationSettings/notificationSettings'
+    });
+  },
+
+  // 导航到帮助中心
+  navigateToHelpCenter: function() {
+    wx.navigateTo({
+      url: '/pages/helpCenter/helpCenter'
+    });
+  },
+
+  // 导航到关于我们
+  navigateToAbout: function() {
+    wx.navigateTo({
+      url: '/pages/about/about'
+    });
+  },
+
+  // 下拉刷新
+  onPullDownRefresh: function() {
+    // 重新获取用户数据
+    this.getUserData();
+    // 停止下拉刷新
+    wx.stopPullDownRefresh();
   }
-})
+});
