@@ -1,7 +1,6 @@
 // pages/twohand/twohand.js
 import { Toast } from 'tdesign-miniprogram';
-import { request } from "../../request/index"
-import ActionSheet, { ActionSheetTheme } from 'tdesign-miniprogram/action-sheet/index';
+import { request } from "../../request/index";
 
 Page({
     /**
@@ -28,9 +27,11 @@ Page({
         // 户型信息
         houseTypeInfo: {},
         houseTypeImages: [],
-        roomtype: ''
+        roomtype: '',
+        // 二维码
+        qrCodeImage: ''
     },
-    
+
     // 获取二手房信息
     async getTwoInfo() {
         try {
@@ -54,7 +55,7 @@ Page({
             });
         }
     },
-    
+
     // 获取户型图
     async getImage() {
         try {
@@ -87,6 +88,23 @@ Page({
         }
     },
 
+    // 获取二维码的方法
+    async getQrCode() {
+        try {
+            // 构造二维码图片的URL
+            const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/2/${this.house_id}`;
+
+            // 使用setData更新页面数据
+            this.setData({
+                qrCodeImage: qrCodeUrl
+            });
+
+            console.log('二维码URL:', qrCodeUrl);
+        } catch (error) {
+            console.log('获取二维码失败:', error);
+        }
+    },
+
     // 图片预览
     onClick() {
         if (this.data.houseTypeImages.length > 0) {
@@ -97,7 +115,7 @@ Page({
             });
         }
     },
-    
+
     onChange(e) {
         const { index } = e.detail;
         this.setData({
@@ -133,7 +151,7 @@ Page({
             message: '请在右上角分享',
         });
     },
-    
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -141,6 +159,7 @@ Page({
         this.house_id = options.house_id || ""
         this.getTwoInfo()
         this.getImage()
+        this.getQrCode()
     },
 
     /**

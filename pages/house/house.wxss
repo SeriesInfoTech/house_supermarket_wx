@@ -32,7 +32,7 @@ page {
 /* 房产信息 */
 .house-info {
   padding: 0;
-  margin-bottom: 20rpx;
+  margin: 0;
 }
 
 /* 房产名称和图标的外层容器 */
@@ -174,6 +174,7 @@ page {
   color: black;
   display: block;
   letter-spacing: 1rpx;
+  margin-top: 20rpx;
 }
 
 /* 地址信息 */
@@ -789,10 +790,10 @@ page {
 }
 
 .filter-row {
-  display:flex;
-  align-items:baseline;
-  gap:20rpx;
-  margin-bottom:10rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 20rpx;
+  margin-bottom: 10rpx;
 }
 
 .filter-label {
@@ -867,6 +868,10 @@ page {
 .status-reserved {
   background-color: #fdf6ec;
   color: #e6a23c;
+}
+
+.code-info{
+  display: flex;
 }
 
 /* 响应式调整 */
@@ -1070,6 +1075,47 @@ page {
   color: #999;
 }
 
+.house-info-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.house-info-main {
+  flex: 1;
+  padding-right: 20rpx;
+}
+/* 二维码相关样式 */
+.detail-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-content {
+  flex: 1;
+  padding-right: 20rpx;
+}
+
+.qrcode-section {
+  width: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+  margin-left: 80rpx;
+}
+
+.qrcode-image {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 10rpx;
+}
+
+.qrcode-text {
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}
+
 /* 不同房屋状态的背景色 */
 .house-status-0 {
   background-color: #67c23a;
@@ -1097,3 +1143,18 @@ page {
 .house-type-3 {
   background-color: #67c23a;
 } /* 车位 */
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .detail-info {
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding-right: 0;
+  }
+
+  .qrcode-section {
+    align-self: flex-end;
+  }
+}

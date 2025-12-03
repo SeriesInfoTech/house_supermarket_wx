@@ -16,6 +16,7 @@
 
         <!-- 详细信息 -->
         <view class="detail-info">
+          <view class="code-info">
             <!-- 房产信息 -->
             <view class="house-info">
                 <view class="house-name-container">
@@ -30,20 +31,29 @@
                     <text class="code-label">房源核验统一编码：</text>
                     <text class="code-value">暂无</text>
                 </view>
-            </view>
+                
 
             <van-row>
-                <van-col class="info-value">
-                    <view class="tag-container">
-                        <block wx:for="{{baseInfo.labels}}" wx:key="index">
-                            <t-tag class="custom-tag" theme="light-outline" size="small"
-                                style="margin-right: 10rpx; margin-bottom: 10rpx; border-color: #00aa36;    ">
-                                {{item}}
-                            </t-tag>
-                        </block>
-                    </view>
-                </van-col>
-            </van-row>
+              <van-col class="info-value">
+                  <view class="tag-container">
+                      <block wx:for="{{baseInfo.labels}}" wx:key="index">
+                          <t-tag class="custom-tag" theme="light-outline" size="small"
+                              style="margin-right: 10rpx; margin-bottom: 10rpx; border-color: #00aa36;    ">
+                              {{item}}
+                          </t-tag>
+                      </block>
+                  </view>
+              </van-col>
+          </van-row>
+            </view>
+
+            <!-- 二维码区域 -->
+            <view class="qrcode-section" wx:if="{{qrCodeImage}}">
+                <image class="qrcode-image" src="{{qrCodeImage}}" mode="aspectFit"></image>
+                <text class="qrcode-text">扫码核验</text>
+            </view>            
+          </view>
+
             <t-divider />
 
             <view class="container_price">

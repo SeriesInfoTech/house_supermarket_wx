@@ -596,15 +596,19 @@ Page({
     },
     // 获取二维码的方法
     async getQrCode() {
-        try {
-            const res = await request({
-                url: `/res/sema/code/generate/1/${this.house_id}`,
-                method: 'GET'
-            });
-            qrCodeImage.value = `${baseURL}/res/sema/code/generate/1/${this.house_id}`;
-        } catch (error) {
-            console.log('获取二维码失败:', error);
-        }
+      try {
+          // 构造二维码图片的URL
+          const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/1/${this.house_id}`;
+          
+          // 使用setData更新页面数据
+          this.setData({
+              qrCodeImage: qrCodeUrl
+          });
+          
+          console.log('二维码URL:', qrCodeUrl);
+      } catch (error) {
+          console.log('获取二维码失败:', error);
+      }
     },
 
 
@@ -1544,7 +1548,6 @@ Page({
 
         // 先获取楼盘ID
         await this.LouPanid();
-
         // 并行执行其他请求
         await Promise.all([
             this.getImages(),
@@ -1557,7 +1560,8 @@ Page({
             this.getProInfo(),
             this.getLoupanInfo(),
             this.getBuildingList(),
-            this.getUserPageInfo()
+            this.getUserPageInfo(),
+            this.getQrCode()
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
         });
