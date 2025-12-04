@@ -174,7 +174,6 @@ page {
   color: black;
   display: block;
   letter-spacing: 1rpx;
-  margin-top: 20rpx;
 }
 
 /* 地址信息 */
@@ -769,36 +768,277 @@ page {
   height: 100%;
 }
 
-/* 户型图修改 */
 /* 户型图样式 */
-.huxing_details {
-  padding: 20rpx;
+.house_type_container {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  min-height: 1000rpx;
 }
 
-/* 户型筛选标签 */
-.huxing-tabs {
-  display: flex;
-  margin-bottom: 20rpx;
-  overflow-x: auto;
+/* 户型标签页样式 */
+.house-type-tabs {
+  margin-bottom: 30rpx;
+  border-bottom: 1rpx solid #e4e7ed;
+}
+
+.tabs-scroll {
   white-space: nowrap;
+  padding: 20rpx 0;
 }
 
-.huxing-tab {
-  padding: 10rpx 20rpx;
+.tabs-container {
+  display: inline-block;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 20rpx 30rpx;
   margin-right: 20rpx;
-  font-size: 28rpx;
+  background: #f5f7fa;
+  border-radius: 8rpx;
   color: #666;
-  border-radius: 30rpx;
-  background-color: #f5f5f5;
+  font-size: 28rpx;
+  border: 1rpx solid #e4e7ed;
 }
 
-.huxing-tab.active {
-  background-color: #eef3ff;
-  color: #457be9;
+.tab-item .active {
+  background: #409eff;
+  color: #fff;
+  border-color: #409eff;
 }
 
+/* 户型详情卡片 */
+.house-detail-card {
+  display: flex;
+  width: 100%;
+  border: 1rpx solid #ebeef5;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  min-height: 500rpx;
+}
+
+/* 户型图片区域 */
+.house-image-section {
+  width:  100%;
+  height: 300rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.image-container {
+  flex: 1;
+  position: relative;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  height: 700rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7fa;
+}
+
+.house-image {
+  width: 700rpx;
+  height: 700rpx;
+  display: block;
+}
+
+.image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #909399;
+  background: #f5f7fa;
+}
+
+.placeholder-text {
+  font-size: 28rpx;
+}
+
+/* 户型信息区域 */
+.house-info-section {
+  width: 40%;
+  padding: 30rpx;
+  background: #fafafa;
+}
+
+.house-title {
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  color: #2c3e50;
+  font-weight: 600;
+  margin: 0;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #e4e7ed;
+  margin: 20rpx 0;
+}
+
+.house-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #e4e7ed;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #666;
+  font-weight: 500;
+  min-width: 120rpx;
+  margin-right: 10rpx;
+  font-size: 26rpx;
+}
+
+.value {
+  color: #333;
+  flex: 1;
+  word-break: break-all;
+  font-size: 26rpx;
+}
+
+/* 加载状态 */
+.loading-section {
+  height: 500rpx;
+  position: relative;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #909399;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #409eff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15rpx;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  margin: 0;
+}
+
+/* 无数据状态 */
+.no-data-section {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #909399;
+}
+
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .house_type_container {
+    padding: 20rpx 25rpx;
+  }
+
+  .house-detail-card {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .house-image-section {
+    width: 100%;
+    margin-bottom: 30rpx;
+  }
+
+  .house-info-section {
+    width: 100%;
+    padding: 20rpx;
+  }
+
+  .title-text {
+    font-size: 28rpx;
+  }
+
+  .image-container {
+    height: 350rpx;
+  }
+
+  .house-image {
+    height: 350rpx;
+  }
+}
+
+@media (max-width: 480px) {
+  .house_type_container {
+    padding: 15rpx 20rpx;
+  }
+
+  .house-info-section {
+    padding: 15rpx;
+  }
+
+  .label {
+    min-width: 100rpx;
+    font-size: 24rpx;
+  }
+
+  .value {
+    font-size: 24rpx;
+  }
+
+  .image-container {
+    height: 280rpx;
+  }
+
+  .house-image {
+    height: 280rpx;
+  }
+
+  .tab-item {
+    padding: 15rpx 20rpx;
+    font-size: 24rpx;
+    margin-right: 15rpx;
+  }
+}
 /* 样板房修改 */
-/* 样板房页面 - 独立样式 */
 .yangban-page {
   padding: 20rpx;
   background: #fff;

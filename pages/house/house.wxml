@@ -433,8 +433,7 @@
                 <view class="certificate-card">
                     <view class="card-header">
                         <text class="card-title">建设用地规划许可证</text>
-                        <picker wx:if="{{certificates.landUse.list.length > 0}}" 
-                          mode="selector"
+                        <picker wx:if="{{certificates.landUse.list.length > 0}}" mode="selector"
                             range="{{certificates.landUse.list}}" range-key="landPermitNumber"
                             value="{{certificates.landUse.selectedIndex}}" bindchange="onLandUseChange">
                             <view class="cert-select">
@@ -457,43 +456,99 @@
             </view>
         </van-tab>
         <van-tab title="户型图">
-            <view class="huxing_details">
-                <!-- 户型筛选标签 -->
-                <view class="huxing-tabs">
-                    <block wx:for="{{huxingTabs}}" wx:key="name">
-                        <view class="huxing-tab {{activeType === item.name ? 'active' : ''}}" bindtap="handleTabClick"
-                            data-name="{{item.name}}" data-roomnum="{{item.roomNum}}">
-                            {{item.label}}
+            <view class="house_type_container">
+                <!-- 户型列表 -->
+                <view class="house-type-tabs" wx:if="{{houseTypeList.length > 0}}">
+                    <scroll-view class="tabs-scroll" scroll-x>
+                        <view class="tabs-container">
+                            <block wx:for="{{houseTypeList}}" wx:key="id">
+                                <view class="tab-item {{activeHouseTypeId == item.id ? 'active' : ''}}"
+                                    bindtap="switchHouseType" data-id="{{item.id}}">
+                                    {{item.name || '户型' + item.id}}
+                                </view>
+                            </block>
                         </view>
-                    </block>
+                    </scroll-view>
                 </view>
-                <block wx:if="{{roomList_box && roomList_box.length>0}}">
-                    <t-swiper class="scale-card-theme" current="{{hx_current}}" autoplay="{{hx_autoplay}}"
-                        duration="{{hx_duration}}" interval="{{hx_interval}}" bindchange="hx_onChange"
-                        navigation="{{ { type: 'dots' } }}" list="{{roomList_box}}"
-                        image-props="{{ { shape: 'round' } }}" previousMargin="34px" nextMargin="34px"
-                        t-class-nav="card-theme-nav" t-class-prev-image="scale-candidate"
-                        t-class-next-image="scale-candidate" bind:tap="h_onClick" />
-                    <view class="house_type">
-                        <text>户型：{{currentHouseType || '暂无'}}</text><text>面积：{{currentHouseArea ||
-                            '--'}}</text><text>朝向：{{currentHouseTowards || '暂无'}}</text>
+
+                <!-- 户型详情展示 -->
+                <view class="house-detail-card" wx:if="{{currentHouseTypeDetail && !houseTypeLoading}}">
+                    <!-- 户型图片展示区域 -->
+                    <view class="house-image-section" wx:if="{{currentHouseTypeDetail.img}}">
+                        <view class="image-container">
+                            <image class="house-image" src="{{currentHouseTypeDetail.img}}" mode="aspectFit"
+                                bindtap="previewHouseImage" data-url="{{currentHouseTypeDetail.img}}" />
+                            <view class="image-placeholder" wx:if="{{!currentHouseTypeDetail.img}}">
+                                <text class="placeholder-text">图片加载失败</text>
+                            </view>
+                        </view>
                     </view>
-                </block>
-                <block wx:else>
-                    <view
-                        style="width: 100%; height: 500rpx; text-align: center; line-height: 500rpx; color: #666; font-weight: 700;">
-                        没有找到符合条件的户型</view>
-                </block>
 
+                    <!-- 户型信息展示 -->
+                    <view class="house-info-section">
+                        <view class="house-title">
+                            <text class="title-text">{{currentHouseTypeDetail.name || '户型信息'}}</text>
+                        </view>
 
-                <t-image-viewer deleteBtn="{{h_deleteBtn}}" closeBtn="{{h_closeBtn}}" showIndex="{{h_showIndex}}"
-                    visible="{{h_visible}}" images="{{roomList_box}}" bind:change="h_onChange" bind:delete="h_onDelete"
-                    bind:close="h_onClose"></t-image-viewer>
+                        <view class="divider"></view>
 
+                        <view class="house-info">
+                            <view class="info-item">
+                                <text class="label">户型名称：</text>
+                                <text class="value">{{currentHouseTypeDetail.name || '暂无'}}</text>
+                            </view>
+
+                            <view class="info-item">
+                                <text class="label">户型配置：</text>
+                                <text
+                                    class="value">{{currentHouseTypeDetail.roomNum||"--"}}室{{currentHouseTypeDetail.hallNum
+                                    ||"--"}}厅{{currentHouseTypeDetail.kitchenNum
+                                    ||"--"}}厨{{currentHouseTypeDetail.bathroomNum ||"--"}}卫</text>
+                            </view>
+
+                            <view class="info-item">
+                                <text class="label">房屋面积：</text>
+                                <text class="value">{{currentHouseTypeDetail.houseArea || '--'}}㎡
+                                </text>
+                            </view>
+
+                            <view class="info-item">
+                                <text class="label">朝向：</text>
+                                <text class="value">{{currentHouseTypeDetail.towards || '暂无'}}</text>
+                            </view>
+
+                            <view class="info-item"
+                                wx:if="{{currentHouseTypeDetail.atticArea && currentHouseTypeDetail.atticArea !== '0'}}">
+                                <text class="label">阁楼面积：</text>
+                                <text class="value">{{currentHouseTypeDetail.atticArea || "--"}}㎡</text>
+                            </view>
+
+                            <view class="info-item"
+                                wx:if="{{currentHouseTypeDetail.basementArea && currentHouseTypeDetail.basementArea !== '0'}}">
+                                <text class="label">地下室面积：</text>
+                                <text class="value">{{currentHouseTypeDetail.basementArea}}㎡</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 加载状态 -->
+                <view class="loading-section" wx:elif="{{houseTypeLoading}}">
+                    <view class="loading-container">
+                        <view class="loading-spinner"></view>
+                        <text class="loading-text">加载中...</text>
+                    </view>
+                </view>
+
+                <!-- 无数据状态 -->
+                <view class="no-data-section" wx:elif="{{houseTypeList.length === 0 && !houseTypeLoading}}">
+                    <view class="empty-container">
+                        <text class="empty-text">暂无户型数据</text>
+                    </view>
+                </view>
             </view>
         </van-tab>
         <!-- 样板房tab内容 -->
-        <!-- 样板房tab内容 - 独立样式 -->
         <van-tab title="样板房">
             <view class="yangban-page">
                 <!-- 动态生成的样板房标签 -->

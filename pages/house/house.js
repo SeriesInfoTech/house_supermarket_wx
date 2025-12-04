@@ -1,5 +1,4 @@
 // pages/house/house.js
-import { Toast } from 'tdesign-miniprogram';
 import { request } from "../../request/index";
 
 Page({
@@ -204,33 +203,10 @@ Page({
         showConster: false,
 
         // 户型图相关数据
-        huxingTabs: [
-            { label: "全部", name: "all", roomNum: null },
-            { label: "0室", name: "0", roomNum: 0 },
-            { label: "1室", name: "1", roomNum: 1 },
-            { label: "2室", name: "2", roomNum: 2 },
-            { label: "3室", name: "3", roomNum: 3 },
-            { label: "4室", name: "4", roomNum: 4 }
-        ],
-        activeType: "all",
-        roomList_box: [],
-        proCurrentIndex: 0,
-        roomListFull: [],          // 完整户型信息列表
-        currentHouseType: "",      // 当前户型（如"3室1厅"）
-        currentHouseArea: "",      // 当前面积
-        currentHouseTowards: "",    // 当前朝向
-
-        // 展示
-        hx_current: 0,
-        hx_autoplay: false,
-        hx_duration: 500,
-        hx_interval: 5000,
-        // 预览
-        h_visible: false,
-        h_showIndex: false,
-        h_closeBtn: false,
-        h_deleteBtn: false,
-        h_index: 0,
+        houseTypeList: [],             // 户型列表
+        currentHouseTypeDetail: null,  // 当前户型详情
+        activeHouseTypeId: '',         // 当前激活的户型ID
+        houseTypeLoading: false,       // 加载状态
 
         // 样板房相关数据
         yangbanList: [],
@@ -1474,101 +1450,151 @@ Page({
         }
     },
     // ==================== 户型图相关方法 ====================
-    async getHouseTypeInfo(roomNum = null) {
+    /**
+     * 获取户型列表
+     */
+    async getHouseTypeList() {
         try {
-            const data = { plotId: this.house_id };
-            if (roomNum !== null) data.roomNum = roomNum;
+            this.setData({
+                houseTypeLoading: true
+            });
 
             const res = await request({
-                url: '/res/areaplottype/getTypesByPlotId',
+                url: `/res/areaplottype/TypeidAndName/${this.house_id}`,
                 method: 'GET',
-                data: data
             });
 
-            const roomList = Array.isArray(res.data.data) ? res.data.data : [];
-            const processedList = roomList.map(item => ({
-                imageUrl: item.urls && item.urls.length > 0 ? item.urls[0].url : '',
-                roomType: `${item.roomNum || '-'}室${item.hallNum || '-'}厅${item.kitchenNum || '-'}厨${item.bathroomNum || '-'}卫`,
-                area: item.houseArea,
-                towards: item.towards
-            })).filter(item => item.imageUrl);
+            if (res.data.code === 0 && res.data.data) {
+                let houseTypeList = [];
 
-            this.setData({
-                roomList_box: processedList.map(item => item.imageUrl),
-                roomListFull: processedList
-            }, () => {
-                if (processedList.length > 0) {
-                    this.setData({
-                        currentHouseType: processedList[0].roomType,
-                        currentHouseArea: processedList[0].area,
-                        currentHouseTowards: processedList[0].towards
-                    });
+                // 确保数据是数组类型
+                const data = res.data.data;
+                if (Array.isArray(data)) {
+                    houseTypeList = data;
+                } else if (data && typeof data === 'object') {
+                    // 如果返回的是单个对象，包装成数组
+                    houseTypeList = [data];
+                } else {
+                    houseTypeList = [];
                 }
-            });
+
+                this.setData({
+                    houseTypeList: houseTypeList
+                });
+
+                // 如果有数据，默认选中第一个
+                if (houseTypeList.length > 0) {
+                    const firstTypeId = String(houseTypeList[0].id);
+                    this.setData({
+                        activeHouseTypeId: firstTypeId
+                    });
+                    // 获取第一个户型的详情
+                    await this.getHouseTypeDetail(firstTypeId);
+                }
+            } else {
+                this.setData({
+                    houseTypeList: []
+                });
+            }
         } catch (error) {
-            console.log(error);
+            console.error('获取户型列表失败:', error);
             this.setData({
-                roomList_box: [],
-                roomListFull: []
+                houseTypeList: []
+            });
+        } finally {
+            this.setData({
+                houseTypeLoading: false
             });
         }
     },
 
-    handleTabClick(e) {
-        const { name, roomnum } = e.currentTarget.dataset;
-        const roomNumMap = {
-            'all': null,
-            '0': 0,
-            '1': 1,
-            '2': 2,
-            '3': 3,
-            '4': 4
-        };
-        this.setData({
-            activeType: name
-        });
-        this.getHouseTypeInfo(roomNumMap[name]);
-    },
-    hx_onChange(e) {
-        const { current } = e.detail;
-        const { roomListFull } = this.data;
-
-        if (roomListFull && roomListFull[current]) {
-            const currentHouse = roomListFull[current];
+    /**
+     * 获取户型详情
+     */
+    async getHouseTypeDetail(typeId) {
+        try {
             this.setData({
-                h_index: current,
-                currentHouseType: currentHouse.roomType || "暂无",
-                currentHouseArea: currentHouse.area || "暂无",
-                currentHouseTowards: currentHouse.towards || "暂无"
+                houseTypeLoading: true
+            });
+
+            const res = await request({
+                url: `/res/areaplottype/${typeId}`,
+                method: 'GET',
+            });
+
+            if (res.data.code === 0 && res.data.data) {
+                this.setData({
+                    currentHouseTypeDetail: res.data.data
+                });
+            } else {
+                this.setData({
+                    currentHouseTypeDetail: null
+                });
+            }
+        } catch (error) {
+            console.error('获取户型详情失败:', error);
+            this.setData({
+                currentHouseTypeDetail: null
+            });
+        } finally {
+            this.setData({
+                houseTypeLoading: false
             });
         }
     },
 
-    h_onClick() {
-        this.setData({
-            h_showIndex: true,
-            h_visible: true,
-        });
-    },
-    h_onChange(e) {
-        const { index } = e.detail;
-        console.log('change', index);
-    },
-    h_onDelete(e) {
-        const { index } = e.detail;
-        Toast({
-            context: this,
-            selector: '#t-toast',
-            message: `删除第${index + 1}个`,
-        });
+    /**
+     * 处理户型切换
+     */
+    onHouseTypeChange(e) {
+        const index = e.detail.current;
+        const houseTypeList = this.data.houseTypeList;
+
+        if (houseTypeList && houseTypeList[index]) {
+            const typeId = String(houseTypeList[index].id);
+            this.setData({
+                activeHouseTypeId: typeId
+            });
+            this.getHouseTypeDetail(typeId);
+        }
     },
 
-    h_onClose(e) {
-        const { trigger } = e.detail;
-        console.log(trigger);
-        this.setData({
-            h_visible: false,
-        });
+    /**
+     * 格式化房间信息
+     */
+    formatRoomInfo(item) {
+        if (!item) return '户型信息';
+
+        const parts = [];
+        if (item.roomNum !== undefined && item.roomNum !== null) parts.push(`${item.roomNum}室`);
+        if (item.hallNum !== undefined && item.hallNum !== null) parts.push(`${item.hallNum}厅`);
+        if (item.kitchenNum !== undefined && item.kitchenNum !== null) parts.push(`${item.kitchenNum}厨`);
+        if (item.bathroomNum !== undefined && item.bathroomNum !== null) parts.push(`${item.bathroomNum}卫`);
+        return parts.length > 0 ? parts.join('') : '户型信息';
+    },
+    /**
+ * 切换户型
+ */
+    switchHouseType(e) {
+        const typeId = e.currentTarget.dataset.id;
+        if (typeId) {
+            this.setData({
+                activeHouseTypeId: typeId  // 保持为数字或字符串都可以
+            });
+            this.getHouseTypeDetail(String(typeId));  // 确保传给API的是字符串
+        }
+    },
+
+    /**
+     * 预览户型图片
+     */
+    previewHouseImage(e) {
+        const url = e.currentTarget.dataset.url;
+        if (url) {
+            wx.previewImage({
+                urls: [url]
+            });
+        }
     },
 
     // ==================== 样板房相关方法 ====================
@@ -1826,7 +1852,7 @@ Page({
             this.getCompanyInfo(),
             this.getBrokerInfo(),
             this.getCertificates(),
-            this.getHouseTypeInfo(),
+            this.getHouseTypeList(),
             this.getScreedInfo(),
             this.getProInfo(),
             this.getLoupanInfo(),
