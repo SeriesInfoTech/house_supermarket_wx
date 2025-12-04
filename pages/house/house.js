@@ -16,6 +16,9 @@ Page({
         loupanInfo: {},
         buildingHousesInfo: {}, //楼栋下所有房源信息
         maxDisplayHouses: 50, // 限制最大显示房源数
+        // 项目动态相关数据
+        dynamicList: [],       // 项目动态列表
+        dynamicLoading: false, // 加载状态
 
         // 楼盘信息
         LP_id: '',
@@ -48,6 +51,7 @@ Page({
             { label: '售楼电话：', value: 'phoneConsultation' },
             { label: '项目地址：', value: 'projectAddress' }
         ],
+        salesInfo: {},
         renyuan: [
             // 销售人员信息从项目信息中提取
         ],
@@ -56,7 +60,7 @@ Page({
         proInfo: [
             { label: '项目名称：', value: 'projectName' },
             { label: '开发商：', value: 'projectCompany' },
-            { label: '售楼电话：', value: 'salesPhone' },
+            { label: '售楼电话：', value: 'phoneConsultation' },
             { label: '项目地址：', value: 'projectAddress' },
             { label: '备案均价：', value: 'referenceValue' },
             { label: '最新开盘：', value: 'latestOpening' },
@@ -77,12 +81,79 @@ Page({
         // 项目信息--结束
 
         // 证书信息相关数据
-        cerInfo: [
-            { label: '批准机关', value: 'approvalAuthority' },
-            { label: '使用年限', value: 'usagePeriod' },
-            { label: '土地用途', value: 'landPurpose' },
-            { label: '宗地面积', value: 'parcelArea' },
-        ],
+        certificates: {
+            // 建筑施工许可证
+            construction: {
+                list: [],
+                selectedIndex: 0,
+                selectedText: '请选择许可证编号',
+                info: null,
+                fields: [
+                    { label: '许可证编号', value: 'constructionPermitNumber' },
+                    { label: '项目名称', value: 'projectName' },
+                    { label: '开工日期', value: 'startDate' },
+                    { label: '竣工日期', value: 'completionDate' },
+                    { label: '发证日期', value: 'issueDate' },
+                    { label: '建设规模', value: 'constructionScale' },
+                    { label: '施工单位', value: 'contractor' },
+                    { label: '设计单位', value: 'designer' },
+                    { label: '监管单位', value: 'supervisor' },
+                    { label: '发证机关', value: 'issuingAuthority' }
+                ]
+            },
+
+            // 建筑工程规划许可证
+            buildingPlan: {
+                list: [],
+                selectedIndex: 0,
+                selectedText: '请选择许可证编号',
+                info: null,
+                fields: [
+                    { label: '许可证编号', value: 'constructionPlanPermitNumber' },
+                    { label: '项目名称', value: 'projectName' },
+                    { label: '单位名称', value: 'companyName' },
+                    { label: '发证机关', value: 'issuingAuthority' },
+                    { label: '发证日期', value: 'issueDate' },
+                    { label: '用地位置', value: 'usageLocation' }
+                ]
+            },
+
+            // 土地合同信息
+            landContract: {
+                list: [],
+                selectedIndex: 0,
+                selectedText: '请选择合同编号',
+                info: null,
+                fields: [
+                    { label: '土地合同号', value: 'contractNumber' },
+                    { label: '受让日期', value: 'transferDate' },
+                    { label: '批准机关', value: 'approvalAuthority' },
+                    { label: '使用年限', value: 'usagePeriod' },
+                    { label: '土地等级', value: 'landGrade' },
+                    { label: '建筑面积', value: 'constructionArea' },
+                    { label: '权属来源', value: 'ownershipSource' },
+                    { label: '补充协议', value: 'supplementaryAgreement' },
+                    { label: '宗地号', value: 'parcelNumber' },
+                    { label: '土地用途', value: 'landPurpose' },
+                    { label: '宗地面积(㎡)', value: 'parcelArea' }
+                ]
+            },
+
+            // 建设用地规划许可证
+            landUse: {
+                list: [],
+                selectedIndex: 0,
+                selectedText: '请选择许可证编号',
+                info: null,
+                fields: [
+                    { label: '许可证编号', value: 'landPermitNumber' },
+                    { label: '单位名称', value: 'compantName' },
+                    { label: '发证机关', value: 'issuingAuthority' },
+                    { label: '发证日期', value: 'issueDate' },
+                    { label: '项目名称', value: 'projectName' }
+                ]
+            }
+        },
         cerInfo_box: [],
         cerInfo_item: 0,
         cerInfoList: [],
@@ -586,7 +657,11 @@ Page({
 
                 if (currentHouse) {
                     this.setData({
-                        phoneConsultation: currentHouse.phoneConsultation || '暂无'
+                        phoneConsultation: currentHouse.phoneConsultation || '暂无',
+                        salesInfo: {
+                            ...this.data.salesInfo,
+                            phoneConsultation: currentHouse.phoneConsultation || '暂无'
+                        }
                     });
                 }
             }
@@ -596,19 +671,20 @@ Page({
     },
     // 获取二维码的方法
     async getQrCode() {
-      try {
-          // 构造二维码图片的URL
-          const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/1/${this.house_id}`;
-          
-          // 使用setData更新页面数据
-          this.setData({
-              qrCodeImage: qrCodeUrl
-          });
-          
-          console.log('二维码URL:', qrCodeUrl);
-      } catch (error) {
-          console.log('获取二维码失败:', error);
-      }
+        try {
+            // 构造二维码图片的URL
+            const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/1/${this.house_id}`;
+            // const qrCodeUrl = `http://10.102.197.97:8080/res/sema/code/generate/1/${this.house_id}`;
+
+            // 使用setData更新页面数据
+            this.setData({
+                qrCodeImage: qrCodeUrl
+            });
+
+            console.log('二维码URL:', qrCodeUrl);
+        } catch (error) {
+            console.log('获取二维码失败:', error);
+        }
     },
 
 
@@ -989,6 +1065,7 @@ Page({
     },
 
     // ==================== 销售信息相关方法 ====================
+    // ==================== 销售信息相关方法 ====================
     async getCompanyInfo() {
         try {
             const res = await request({
@@ -998,7 +1075,12 @@ Page({
 
             if (res.data.code === 0 && res.data.data) {
                 this.setData({
-                    companyInfo: res.data.data
+                    companyInfo: res.data.data,
+                    // 确保销售信息中的电话也同步更新
+                    salesInfo: {
+                        ...this.data.salesInfo,
+                        phoneConsultation: res.data.data.phoneConsultation || '暂无'
+                    }
                 });
             }
         } catch (error) {
@@ -1023,6 +1105,71 @@ Page({
         }
     },
 
+    // ==================== 项目动态相关方法 ====================
+    /**
+     * 获取项目动态信息
+     */
+    async getProjectDynamic() {
+        this.setData({
+            dynamicLoading: true
+        });
+
+        try {
+            const res = await request({
+                url: '/res/projectActivity/page',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id,
+                    pageNum: 1,
+                    pageSize: 50
+                }
+            });
+
+            if (res.data?.code === 0 && res.data?.data?.list) {
+                // 按创建时间降序排列
+                const sortedList = res.data.data.list.sort((a, b) => {
+                    return new Date(b.createDate) - new Date(a.createDate);
+                });
+
+                this.setData({
+                    dynamicList: sortedList
+                });
+            } else {
+                this.setData({
+                    dynamicList: []
+                });
+            }
+        } catch (error) {
+            console.error('获取项目动态失败:', error);
+            this.setData({
+                dynamicList: []
+            });
+        } finally {
+            this.setData({
+                dynamicLoading: false
+            });
+        }
+    },
+    /**
+     * 格式化日期
+     */
+    formatDate(dateString, type) {
+        if (!dateString) return '';
+
+        const date = new Date(dateString);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const year = date.getFullYear();
+
+        if (type === 'month') {
+            return `${month}-${day}`;
+        } else if (type === 'year') {
+            return year;
+        }
+
+        return `${year}-${month}-${day}`;
+    },
+
     // ====================项目信息相关方法======================
     async getProInfo() {
         try {
@@ -1033,7 +1180,12 @@ Page({
 
             if (res.data.code === 0 && res.data.data) {
                 this.setData({
-                    proInfo_box: res.data.data
+                    proInfo_box: res.data.data,
+                    // 同时更新销售信息中的电话字段
+                    salesInfo: {
+                        ...this.data.salesInfo,
+                        phoneConsultation: res.data.data.phoneConsultation || '暂无'
+                    }
                 });
             }
         } catch (error) {
@@ -1042,166 +1194,285 @@ Page({
     },
 
     // ==================== 证书信息相关方法 ====================
-    handleCerInfoChange(e) {
-        this.setData({ cerInfo_item: e.detail.value }, () => {
-            this.getCerInfoList();
-        });
-    },
-
-    handleLandUserPermitChange(e) {
-        this.setData({ landUserPermitVOList_item: e.detail.value }, () => {
-            this.getLandUserPermitDisplayList();
-        });
-    },
-
-    handleBuildingPlanPermitChange(e) {
-        this.setData({ buildingPlanPermitVOList_item: e.detail.value }, () => {
-            this.getBuildingPlanPermitDisplayList();
-        });
-    },
-
-    handleConstructionPermitChange(e) {
-        this.setData({ constructionPermitVOList_item: e.detail.value }, () => {
-            this.getConstructionPermitDisplayList();
-        });
-    },
-
-    async getCertificateInfo() {
+    /**
+     * 获取所有证书信息
+     */
+    async getCertificates() {
         try {
-            const res = await request({
-                url: '/res/certificate/getAllCertificate',
-                method: 'GET',
-                data: {
-                    poapId: this.house_id
-                }
-            });
-
-            this.setData(
-                {
-                    cerInfo_box: res.data.data?.landContractInfoVOList || [],
-                    cerInfo_item: 0,
-                    landUserPermitVO: res.data.data?.landUserPermitVOList || [],
-                    landUserPermitVOList_item: 0,
-                    buildingPlanPermitVO: res.data.data?.buildingPlanPermitVOList || [],
-                    buildingPlanPermitVOList_item: 0,
-                    constructionPermitVO: res.data.data?.constructionPermitVOList || [],
-                    constructionPermitVOList_item: 0
-                },
-                () => {
-                    this.getCerInfoList();
-                    this.getLandUserPermitDisplayList();
-                    this.getBuildingPlanPermitDisplayList();
-                    this.getConstructionPermitDisplayList();
-                }
-            );
+            // 并行获取所有证书信息
+            await Promise.all([
+                this.getConstructionPermits(),
+                this.getBuildingPlanPermits(),
+                this.getLandContracts(),
+                this.getLandUsePermits()
+            ]);
         } catch (error) {
             console.log('获取证书信息失败:', error);
-            this.setData({
-                cerInfo_box: [],
-                landUserPermitVO: [],
-                buildingPlanPermitVO: [],
-                constructionPermitVO: []
-            }, () => {
-                this.getCerInfoList();
-                this.getLandUserPermitDisplayList();
-                this.getBuildingPlanPermitDisplayList();
-                this.getConstructionPermitDisplayList();
-            });
         }
     },
 
-    getCerInfoList() {
-        const { cerInfo_box, cerInfo_item, cerInfo } = this.data;
-        if (!cerInfo_box || cerInfo_box.length === 0) {
-            this.setData({
-                showCerInfo: false,
-                cerInfoList: cerInfo.map(item => ({
-                    label: item.label,
-                    value: "暂无"
-                }))
+    /**
+ * 获取建筑施工许可证
+ */
+    async getConstructionPermits() {
+        try {
+            const res = await request({
+                url: '/res/projectBuildingCstPermit/getIdAndNumByProjectId',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id
+                }
             });
-            return;
-        }
 
-        const currentData = cerInfo_box[cerInfo_item] || {};
-        this.setData({
-            showCerInfo: true,
-            cerInfoList: cerInfo.map(item => ({
-                label: item.label,
-                value: currentData[item.value] || "暂无"
-            }))
-        });
+            const list = res.data.data || [];
+            this.setData({
+                'certificates.construction.list': list
+            });
+
+            // 如果有数据，默认选择第一条并获取详情
+            if (list.length > 0) {
+                const firstId = list[0].id;
+                this.setData({
+                    'certificates.construction.selectedIndex': 0,
+                    'certificates.construction.selectedText': list[0].constructionPermitNumber
+                });
+                await this.getConstructionPermitDetail(firstId);
+            }
+        } catch (error) {
+            console.log('获取建筑施工许可证失败:', error);
+        }
     },
 
-    getLandUserPermitDisplayList() {
-        const { landUserPermitVO, landUserPermitVOList_item, landUserPermitVOList } = this.data;
-        if (!landUserPermitVO || landUserPermitVO.length === 0) {
-            this.setData({
-                showUserPer: false,
-                landUserPermitDisplayList: landUserPermitVOList.map(item => ({
-                    label: item.label,
-                    value: "暂无"
-                }))
+    /**
+     * 获取建筑工程规划许可证
+     */
+    async getBuildingPlanPermits() {
+        try {
+            const res = await request({
+                url: '/res/projectBuildingPlanPermit/getIdAndNumByProjectId',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id
+                }
             });
-            return;
-        }
 
-        const currentData = landUserPermitVO[landUserPermitVOList_item] || {};
-        this.setData({
-            showUserPer: true,
-            landUserPermitDisplayList: landUserPermitVOList.map(item => ({
-                label: item.label,
-                value: currentData[item.value] || "暂无"
-            }))
-        });
+            const list = res.data.data || [];
+            this.setData({
+                'certificates.buildingPlan.list': list
+            });
+
+            // 如果有数据，默认选择第一条并获取详情
+            if (list.length > 0) {
+                const firstId = list[0].id;
+                this.setData({
+                    'certificates.buildingPlan.selectedIndex': 0,
+                    'certificates.buildingPlan.selectedText': list[0].constructionPlanPermitNumber
+                });
+                await this.getBuildingPlanPermitDetail(firstId);
+            }
+        } catch (error) {
+            console.log('获取建筑工程规划许可证失败:', error);
+        }
     },
 
-    getBuildingPlanPermitDisplayList() {
-        const { buildingPlanPermitVO, buildingPlanPermitVOList_item, buildingPlanPermitVOList } = this.data;
-        if (!buildingPlanPermitVO || buildingPlanPermitVO.length === 0) {
-            this.setData({
-                showbuiPlan: false,
-                buildingPlanPermitDisplayList: buildingPlanPermitVOList.map(item => ({
-                    label: item.label,
-                    value: "暂无"
-                }))
+    /**
+     * 获取土地合同信息
+     */
+    async getLandContracts() {
+        try {
+            const res = await request({
+                url: '/res/landContractInfo/getIdAndNumByProjectId',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id
+                }
             });
-            return;
-        }
 
-        const currentData = buildingPlanPermitVO[buildingPlanPermitVOList_item] || {};
-        this.setData({
-            showbuiPlan: true,
-            buildingPlanPermitDisplayList: buildingPlanPermitVOList.map(item => ({
-                label: item.label,
-                value: currentData[item.value] || "暂无"
-            }))
-        });
+            const list = res.data.data || [];
+            this.setData({
+                'certificates.landContract.list': list
+            });
+
+            // 如果有数据，默认选择第一条并获取详情
+            if (list.length > 0) {
+                const firstId = list[0].id;
+                this.setData({
+                    'certificates.landContract.selectedIndex': 0,
+                    'certificates.landContract.selectedText': list[0].contractNumber
+                });
+                await this.getLandContractDetail(firstId);
+            }
+        } catch (error) {
+            console.log('获取土地合同信息失败:', error);
+        }
     },
 
-    getConstructionPermitDisplayList() {
-        const { constructionPermitVO, constructionPermitVOList_item, constructionPermitVOList } = this.data;
-        if (!constructionPermitVO || constructionPermitVO.length === 0) {
-            this.setData({
-                showConster: false,
-                constructionPermitDisplayList: constructionPermitVOList.map(item => ({
-                    label: item.label,
-                    value: "暂无"
-                }))
+    /**
+     * 获取建设用地规划许可证
+     */
+    async getLandUsePermits() {
+        try {
+            const res = await request({
+                url: '/res/projectLandUsePermit/getIdAndNumByProjectId',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id
+                }
             });
-            return;
-        }
 
-        const currentData = constructionPermitVO[constructionPermitVOList_item] || {};
-        this.setData({
-            showConster: true,
-            constructionPermitDisplayList: constructionPermitVOList.map(item => ({
-                label: item.label,
-                value: currentData[item.value] || "暂无"
-            }))
-        });
+            const list = res.data.data || [];
+            this.setData({
+                'certificates.landUse.list': list
+            });
+
+            // 如果有数据，默认选择第一条并获取详情
+            if (list.length > 0) {
+                const firstId = list[0].id;
+                this.setData({
+                    'certificates.landUse.selectedIndex': 0,
+                    'certificates.landUse.selectedText': list[0].landPermitNumber
+                });
+                await this.getLandUsePermitDetail(firstId);
+            }
+        } catch (error) {
+            console.log('获取建设用地规划许可证失败:', error);
+        }
     },
 
+    /**
+     * 建筑施工许可证选择变化
+     */
+    onConstructionChange(e) {
+        const index = e.detail.value;
+        const list = this.data.certificates.construction.list;
+        if (list && list[index]) {
+            const id = list[index].id;
+            this.setData({
+                'certificates.construction.selectedIndex': index,
+                'certificates.construction.selectedText': list[index].constructionPermitNumber
+            });
+            this.getConstructionPermitDetail(id);
+        }
+    },
+
+    /**
+     * 建筑工程规划许可证选择变化
+     */
+    onBuildingPlanChange(e) {
+        const index = e.detail.value;
+        const list = this.data.certificates.buildingPlan.list;
+        if (list && list[index]) {
+            const id = list[index].id;
+            this.setData({
+                'certificates.buildingPlan.selectedIndex': index,
+                'certificates.buildingPlan.selectedText': list[index].constructionPlanPermitNumber
+            });
+            this.getBuildingPlanPermitDetail(id);
+        }
+    },
+
+    /**
+     * 土地合同信息选择变化
+     */
+    onLandContractChange(e) {
+        const index = e.detail.value;
+        const list = this.data.certificates.landContract.list;
+        if (list && list[index]) {
+            const id = list[index].id;
+            this.setData({
+                'certificates.landContract.selectedIndex': index,
+                'certificates.landContract.selectedText': list[index].contractNumber
+            });
+            this.getLandContractDetail(id);
+        }
+    },
+
+    /**
+     * 建设用地规划许可证选择变化
+     */
+    onLandUseChange(e) {
+        const index = e.detail.value;
+        const list = this.data.certificates.landUse.list;
+        if (list && list[index]) {
+            const id = list[index].id;
+            this.setData({
+                'certificates.landUse.selectedIndex': index,
+                'certificates.landUse.selectedText': list[index].landPermitNumber
+            });
+            this.getLandUsePermitDetail(id);
+        }
+    },
+    /**
+ * 获取建筑施工许可证详情
+ */
+    async getConstructionPermitDetail(id) {
+        try {
+            const res = await request({
+                url: `/res/projectBuildingCstPermit/${id}`,
+                method: 'GET'
+            });
+
+            this.setData({
+                'certificates.construction.info': res.data.data
+            });
+        } catch (error) {
+            console.log('获取建筑施工许可证详情失败:', error);
+        }
+    },
+
+    /**
+     * 获取建筑工程规划许可证详情
+     */
+    async getBuildingPlanPermitDetail(id) {
+        try {
+            const res = await request({
+                url: `/res/projectBuildingPlanPermit/${id}`,
+                method: 'GET'
+            });
+
+            this.setData({
+                'certificates.buildingPlan.info': res.data.data
+            });
+        } catch (error) {
+            console.log('获取建筑工程规划许可证详情失败:', error);
+        }
+    },
+
+    /**
+     * 获取土地合同信息详情
+     */
+    async getLandContractDetail(id) {
+        try {
+            const res = await request({
+                url: `/res/landContractInfo/${id}`,
+                method: 'GET'
+            });
+
+            this.setData({
+                'certificates.landContract.info': res.data.data
+            });
+        } catch (error) {
+            console.log('获取土地合同信息详情失败:', error);
+        }
+    },
+
+    /**
+     * 获取建设用地规划许可证详情
+     */
+    async getLandUsePermitDetail(id) {
+        try {
+            const res = await request({
+                url: `/res/projectLandUsePermit/${id}`,
+                method: 'GET'
+            });
+
+            this.setData({
+                'certificates.landUse.info': res.data.data
+            });
+        } catch (error) {
+            console.log('获取建设用地规划许可证详情失败:', error);
+        }
+    },
     // ==================== 户型图相关方法 ====================
     async getHouseTypeInfo(roomNum = null) {
         try {
@@ -1554,14 +1825,15 @@ Page({
             this.getBaseInfo(),
             this.getCompanyInfo(),
             this.getBrokerInfo(),
-            this.getCertificateInfo(),
+            this.getCertificates(),
             this.getHouseTypeInfo(),
             this.getScreedInfo(),
             this.getProInfo(),
             this.getLoupanInfo(),
             this.getBuildingList(),
             this.getUserPageInfo(),
-            this.getQrCode()
+            this.getQrCode(),
+            this.getProjectDynamic()
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
         });

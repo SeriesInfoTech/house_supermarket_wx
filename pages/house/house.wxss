@@ -423,74 +423,200 @@ page {
 }
 
 /* 证书信息 */
-.zhengshu_details {
-  padding: 20rpx 30rpx;
-}
-.zhengshu_top {
-  padding: 0 30rpx;
-}
-.zhengshu_item {
-  border: 1px solid #efefef;
-  border-radius: 8rpx;
-  box-shadow: 1rpx 1rpx 15rpx #ddd;
-  padding: 0 30rpx 30rpx 30rpx;
-  margin-top: 20rpx;
-}
-
-/* 证书信息样式 */
 .certificate-container {
-  padding: 20rpx;
+  padding: 32rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32rpx;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #f8fafb;
 }
 
-.certificate {
-  margin-bottom: 30rpx;
-  background-color: #f9f9f9;
+.certificate-card {
+  background: #ffffff;
   border-radius: 16rpx;
+  border: 1px solid #d0d7de;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+  transition: box-shadow 0.2s ease;
 }
 
-.select {
+.certificate-card:hover {
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.15);
+}
+
+.card-header {
+  padding: 24rpx 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #1e3a8a;
+  position: relative;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: black;
+  text-shadow: none;
+  font-family: '微软雅黑', 'Microsoft YaHei', Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+.cert-select {
+  width: 30rpx;
+  border: 1px solid #d0d7de;
+  border-radius: 8rpx;
+  background: #ffffff;
+  font-size: 14px;
+  color: #374151;
+  position: relative;
+}
+
+.cert-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 10rpx;
+  width: 0;
+  height: 0;
+  border: 6rpx solid transparent;
+  border-top-color: #999;
+  margin-top: -3rpx;
+  pointer-events: none;
+}
+
+.select-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre-wrap;
+}
+
+.card-content {
+  padding: 32rpx;
+  background: #ffffff;
+}
+
+.info-grid {
+  display: grid;
+  gap: 20rpx;
+}
+
+.info-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item:hover {
+  background-color: #f9fafb;
+  margin: 0 -16rpx;
+  padding-left: 16rpx;
+  padding-right: 16rpx;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+  text-align: right;
+  padding-right: 16rpx;
+  font-family: '微软雅黑', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+.info-value {
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-all;
+  font-family: '微软雅黑', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+.no-data {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 20rpx;
-}
-
-.cer_tit {
-  color: #2a82e4;
-  font-size: 28rpx;
+  justify-content: center;
+  height: 200rpx;
+  color: #6b7280;
+  font-size: 16px;
   font-weight: 500;
-}
-
-.picker {
-  color: #383838;
-  font-size: 26rpx;
-  padding: 10rpx 20rpx;
-  border: 1rpx solid #ddd;
+  background: #f9fafb;
+  border: 2px dashed #d1d5db;
   border-radius: 8rpx;
+  font-family: '微软雅黑', 'Microsoft YaHei', Arial, sans-serif;
 }
 
-.divider {
-  height: 1rpx;
-  background-color: #dddddd;
-  margin: 0 20rpx;
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .certificate-container {
+    grid-template-columns: 1fr;
+    gap: 24rpx;
+    padding: 24rpx;
+  }
 }
 
-.cer_box {
-  padding: 20rpx;
-}
+@media (max-width: 768px) {
+  .certificate-container {
+    padding: 16rpx;
+  }
 
-/* 中间两列证书布局 */
-.cer_center {
-  display: flex;
-  justify-content: space-between;
-  gap: 20rpx;
-  margin-bottom: 30rpx;
-}
+  .card-header {
+    flex-direction: column;
+    gap: 16rpx;
+    align-items: stretch;
+    padding: 20rpx 24rpx;
+  }
 
-.cer_center .certificate {
-  flex: 1;
-  min-width: 48%;
+  .card-title {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .cert-select {
+    width: 100%;
+  }
+
+  .card-content {
+    padding: 24rpx 20rpx;
+  }
+
+  .info-item {
+    grid-template-columns: 1fr;
+    gap: 8rpx;
+    padding: 12rpx 0;
+  }
+
+  .info-label {
+    text-align: left;
+    padding-right: 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .info-value {
+    font-size: 14px;
+  }
 }
 /* 户型图 */
 
@@ -870,7 +996,7 @@ page {
   color: #e6a23c;
 }
 
-.code-info{
+.code-info {
   display: flex;
 }
 
@@ -1144,8 +1270,221 @@ page {
   background-color: #67c23a;
 } /* 车位 */
 
+/* 项目动态样式 */
+.dynamic-container {
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.dynamic-timeline {
+  position: relative;
+}
+
+.dynamic-item {
+  display: flex;
+  margin-bottom: 40rpx;
+  position: relative;
+}
+
+.timeline-date {
+  flex-shrink: 0;
+  width: 100rpx;
+  text-align: center;
+  margin-right: 24rpx;
+  position: relative;
+}
+
+.date {
+  width: 180rpx;
+  border: 5rpx solid #007aff;
+  border-radius: 10rpx;
+}
+
+.date-month {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6b35;
+  background: #fff;
+  border: 2px solid #ff6b35;
+  border-radius: 8rpx;
+  padding: 8rpx 12rpx;
+  margin-bottom: 8rpx;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+}
+
+.date-year {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.timeline-connector {
+  position: absolute;
+  left: 40rpx;
+  top: 80rpx;
+  width: 2px;
+  height: 80rpx;
+  background: linear-gradient(to bottom, #ff6b35, #e0e6ed);
+  z-index: 1;
+}
+
+.dynamic-content {
+  flex: 1;
+  background: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.dynamic-content:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.dynamic-content::before {
+  content: '';
+  position: absolute;
+  left: -12rpx;
+  top: 20rpx;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8rpx 12rpx 8rpx 0;
+  border-color: transparent #fff transparent transparent;
+  filter: drop-shadow(-1px 0px 1px rgba(0, 0, 0, 0.1));
+}
+
+.content-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.user-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 12rpx;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-default {
+  width: 100%;
+  height: 100%;
+  background: #1890ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.user-info {
+  margin-right: 12rpx;
+}
+
+.content-title {
+  margin-bottom: 16rpx;
+}
+
+.title-text {
+  color: #262626;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.user-tag {
+  background: #1890ff;
+  color: #fff;
+  font-size: 12px;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.content-body {
+  margin-bottom: 16rpx;
+}
+
+.content-text {
+  color: #262626;
+  line-height: 1.6;
+  font-size: 14px;
+  word-break: break-word;
+  margin: 0;
+}
+
+.content-footer {
+  padding-top: 12rpx;
+  border-top: 1px solid #f0f0f0;
+}
+
+.date-text {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.loading,
+.no-data {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300rpx;
+}
+
+.loading-content,
+.empty-content {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
+  .dynamic-container {
+    padding: 16rpx;
+  }
+
+  .dynamic-item {
+    flex-direction: column;
+    margin-bottom: 30rpx;
+  }
+
+  .timeline-date {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .date-month {
+    margin-right: 12rpx;
+    margin-bottom: 0;
+  }
+
+  .timeline-connector {
+    display: none;
+  }
+
+  .dynamic-content::before {
+    display: none;
+  }
   .detail-info {
     flex-direction: column;
   }

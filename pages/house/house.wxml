@@ -16,43 +16,43 @@
 
         <!-- 详细信息 -->
         <view class="detail-info">
-          <view class="code-info">
-            <!-- 房产信息 -->
-            <view class="house-info">
-                <view class="house-name-container">
-                    <view class="house_tag">
-                        <text class="name">{{baseInfo.projectName || '暂无'}}</text>
-                        <t-tag class="margin-16" theme="success"
-                            style="background-color: #c8ffdacb;border-color: #00aa36;color: #00aa36; letter-spacing: 1.5rpx; height: 40rpx; font-size: 22rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
+            <view class="code-info">
+                <!-- 房产信息 -->
+                <view class="house-info">
+                    <view class="house-name-container">
+                        <view class="house_tag">
+                            <text class="name">{{baseInfo.projectName || '暂无'}}</text>
+                            <t-tag class="margin-16" theme="success"
+                                style="background-color: #c8ffdacb;border-color: #00aa36;color: #00aa36; letter-spacing: 1.5rpx; height: 40rpx; font-size: 22rpx; text-align: center; line-height: 25rpx;">在售</t-tag>
+                        </view>
                     </view>
+
+                    <view class="house-code">
+                        <text class="code-label">房源核验统一编码：</text>
+                        <text class="code-value">暂无</text>
+                    </view>
+
+
+                    <van-row>
+                        <van-col class="info-value">
+                            <view class="tag-container">
+                                <block wx:for="{{baseInfo.labels}}" wx:key="index">
+                                    <t-tag class="custom-tag" theme="light-outline" size="small"
+                                        style="margin-right: 10rpx; margin-bottom: 10rpx; border-color: #00aa36;    ">
+                                        {{item}}
+                                    </t-tag>
+                                </block>
+                            </view>
+                        </van-col>
+                    </van-row>
                 </view>
 
-                <view class="house-code">
-                    <text class="code-label">房源核验统一编码：</text>
-                    <text class="code-value">暂无</text>
+                <!-- 二维码区域 -->
+                <view class="qrcode-section" wx:if="{{qrCodeImage}}">
+                    <image class="qrcode-image" src="{{qrCodeImage}}" mode="aspectFit"></image>
+                    <text class="qrcode-text">扫码核验</text>
                 </view>
-                
-
-            <van-row>
-              <van-col class="info-value">
-                  <view class="tag-container">
-                      <block wx:for="{{baseInfo.labels}}" wx:key="index">
-                          <t-tag class="custom-tag" theme="light-outline" size="small"
-                              style="margin-right: 10rpx; margin-bottom: 10rpx; border-color: #00aa36;    ">
-                              {{item}}
-                          </t-tag>
-                      </block>
-                  </view>
-              </van-col>
-          </van-row>
             </view>
-
-            <!-- 二维码区域 -->
-            <view class="qrcode-section" wx:if="{{qrCodeImage}}">
-                <image class="qrcode-image" src="{{qrCodeImage}}" mode="aspectFit"></image>
-                <text class="qrcode-text">扫码核验</text>
-            </view>            
-          </view>
 
             <t-divider />
 
@@ -263,7 +263,16 @@
                 </van-divider>
                 <van-row wx:for="{{xiaoshou}}" wx:key="label">
                     <van-col span="9" class="info-label">{{item.label}}</van-col>
-                    <van-col span="14" offset="1" class="info-value">{{companyInfo[item.value] || "暂无"}}</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        <!-- 特别处理售楼电话字段 -->
+                        <block wx:if="{{item.value === 'phoneConsultation'}}">
+                            {{phoneConsultation ||
+                            "暂无"}}
+                        </block>
+                        <block wx:else>
+                            {{companyInfo[item.value] || "暂无"}}
+                        </block>
+                    </van-col>
                 </van-row>
 
                 <van-divider contentPosition="center"
@@ -295,118 +304,154 @@
             </view>
         </van-tab>
         <van-tab title="项目动态">
-            <view class="block">
-                <t-steps layout="vertical" current="{{current}}" bind:change="onThirdChange">
-                    <t-step-item wx:for="{{1}}" wx:key="index" title="预售许可" content="2025-03-13">
+            <view class="dynamic-container">
+                <!-- 加载状态 -->
+                <view class="loading" wx:if="{{dynamicLoading}}">
+                    <view class="loading-content">
+                        <text>加载中...</text>
+                    </view>
+                </view>
 
-                        <view slot="extra">
-                            <t-row wx:for="{{beian}}" wx:key="index">
+                <!-- 动态列表 -->
+                <view class="dynamic-timeline" wx:elif="{{dynamicList.length > 0}}">
+                    <block wx:for="{{dynamicList}}" wx:key="id">
+                        <view class="dynamic-item">
+                            <view class="timeline-date">
+                                <view class="date">{{item.createDate}}</view>
+                            </view>
 
-                                <t-col wx:if="{{index === 4}}" span='6' t-class="dark"
-                                    class="text_label">{{item.label}}</t-col>
+                            <!-- 时间轴连接线 -->
+                            <view class="timeline-connector" wx:if="{{index < dynamicList.length - 1}}"></view>
 
-                                <t-col wx:else span='4' t-class="dark" class="text_label">{{item.label}}</t-col>
+                            <view class="dynamic-content">
+                                <view class="content-header">
+                                    <view class="user-avatar">
+                                        <image class="avatar-icon" src="/images/contact/avatar.webp" mode="aspectFit" />
+                                    </view>
+                                    <view class="user-info">
+                                        <text class="user-tag">新宜居</text>
+                                    </view>
+                                    <view class="content-title">
+                                        <text class="title-text">标题：{{item.title || '项目动态测试'}}</text>
+                                    </view>
+                                </view>
 
-                                <t-col span="16" offset="2" t-class="light" class="text_value">{{item.value}}</t-col>
-                            </t-row>
-
+                                <view class="content-body">
+                                    <view class="content-text">正文：{{item.content}}</view>
+                                </view>
+                            </view>
                         </view>
+                    </block>
+                </view>
 
-                    </t-step-item>
-                    <t-step-item wx:for="{{3}}" wx:key="index" title="现售备案" content="2025-03-31">
-                        <view slot="extra">
-
-                        </view>
-
-
-                    </t-step-item>
-
-                </t-steps>
+                <!-- 空状态 -->
+                <view class="no-data" wx:else>
+                    <view class="empty-content">
+                        <text>暂无项目动态信息</text>
+                    </view>
+                </view>
             </view>
         </van-tab>
         <van-tab title="证书信息">
             <view class="certificate-container">
-                <!-- 土地合同信息 -->
-                <view wx:if="{{showCerInfo}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">土地合同信息</view>
-                        <picker wx:if="{{cerInfo_box.length > 1}}" mode="selector" range="{{cerInfo_box}}"
-                            range-key="approvalAuthority" value="{{cerInfo_item}}" bindchange="handleCerInfoChange">
-                            <view class="picker">可选择证书</view>
+                <!-- 建筑施工许可证 -->
+                <view class="certificate-card">
+                    <view class="card-header">
+                        <text class="card-title">建筑施工许可证</text>
+                        <picker wx:if="{{certificates.construction.list.length > 0}}" mode="selector"
+                            range="{{certificates.construction.list}}" range-key="constructionPermitNumber"
+                            value="{{certificates.construction.selectedIndex}}" bindchange="onConstructionChange">
+                            <view class="cert-select">
+                                <text class="select-text">
+                                    {{certificates.construction.selectedText || '请选择许可证编号'}}
+                                </text>
+                            </view>
                         </picker>
                     </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{cerInfoList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="6" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="4" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
-                    </view>
-                </view>
-
-                <!-- 建筑用地规划许可证 -->
-                <view wx:if="{{showUserPer}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑用地规划许可证</view>
-                        <picker wx:if="{{landUserPermitVO.length > 1}}" mode="selector" range="{{landUserPermitVO}}"
-                            range-key="issuingAuthority" value="{{landUserPermitVOList_item}}"
-                            bindchange="handleLandUserPermitChange">
-                            <view class="picker">可选择证书</view>
-                        </picker>
-                    </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{landUserPermitDisplayList}}" wx:key="label">
-
-                            <van-row>
-                                <van-col span="6" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="4" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
+                    <view class="card-content">
+                        <view class="info-grid" wx:if="{{certificates.construction.info}}">
+                            <view class="info-item" wx:for="{{certificates.construction.fields}}" wx:key="label">
+                                <text class="info-label">{{item.label}}：</text>
+                                <text class="info-value">{{certificates.construction.info[item.value] || '暂无'}}</text>
+                            </view>
+                        </view>
+                        <view class="no-data" wx:else>暂无许可证信息</view>
                     </view>
                 </view>
 
                 <!-- 建筑工程规划许可证 -->
-                <view wx:if="{{showbuiPlan}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑工程规划许可证</view>
-                        <picker wx:if="{{buildingPlanPermitVO.length > 1}}" mode="selector"
-                            range="{{buildingPlanPermitVO}}" range-key="issuingAuthority"
-                            value="{{buildingPlanPermitVOList_item}}" bindchange="handleBuildingPlanPermitChange">
-                            <view class="picker">可选择证书</view>
+                <view class="certificate-card">
+                    <view class="card-header">
+                        <text class="card-title">建筑工程规划许可证</text>
+                        <picker wx:if="{{certificates.buildingPlan.list.length > 0}}" mode="selector"
+                            range="{{certificates.buildingPlan.list}}" range-key="constructionPlanPermitNumber"
+                            value="{{certificates.buildingPlan.selectedIndex}}" bindchange="onBuildingPlanChange">
+                            <view class="cert-select">
+                                <text class="select-text">
+                                    {{certificates.buildingPlan.selectedText || '请选择许可证编号'}}
+                                </text>
+                            </view>
                         </picker>
                     </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{buildingPlanPermitDisplayList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="6" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="4" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
+                    <view class="card-content">
+                        <view class="info-grid" wx:if="{{certificates.buildingPlan.info}}">
+                            <view class="info-item" wx:for="{{certificates.buildingPlan.fields}}" wx:key="label">
+                                <text class="info-label">{{item.label}}：</text>
+                                <text class="info-value">{{certificates.buildingPlan.info[item.value] || '暂无'}}</text>
+                            </view>
+                        </view>
+                        <view class="no-data" wx:else>暂无许可证信息</view>
                     </view>
                 </view>
 
-                <!-- 建筑施工许可证 -->
-                <view wx:if="{{showConster}}" class="certificate">
-                    <view class="select">
-                        <view class="cer_tit">建筑施工许可证</view>
-                        <picker wx:if="{{constructionPermitVO.length > 1}}" mode="selector"
-                            range="{{constructionPermitVO}}" range-key="issuingAuthority"
-                            value="{{constructionPermitVOList_item}}" bindchange="handleConstructionPermitChange">
-                            <view class="picker">可选择证书</view>
+                <!-- 土地合同信息 -->
+                <view class="certificate-card">
+                    <view class="card-header">
+                        <text class="card-title">土地合同信息</text>
+                        <picker wx:if="{{certificates.landContract.list.length > 0}}" mode="selector"
+                            range="{{certificates.landContract.list}}" range-key="contractNumber"
+                            value="{{certificates.landContract.selectedIndex}}" bindchange="onLandContractChange">
+                            <view class="cert-select">
+                                <text class="select-text">
+                                    {{certificates.landContract.selectedText || '请选择合同编号'}}
+                                </text>
+                            </view>
                         </picker>
                     </view>
-                    <view class="divider"></view>
-                    <view class="cer_box">
-                        <block wx:for="{{constructionPermitDisplayList}}" wx:key="label">
-                            <van-row>
-                                <van-col span="6" class="info-label">{{item.label}}</van-col>
-                                <van-col span="14" offset="4" class="info-value">{{item.value || '暂无'}}</van-col>
-                            </van-row>
-                        </block>
+                    <view class="card-content">
+                        <view class="info-grid" wx:if="{{certificates.landContract.info}}">
+                            <view class="info-item" wx:for="{{certificates.landContract.fields}}" wx:key="label">
+                                <text class="info-label">{{item.label}}：</text>
+                                <text class="info-value">{{certificates.landContract.info[item.value] || '暂无'}}</text>
+                            </view>
+                        </view>
+                        <view class="no-data" wx:else>暂无合同信息</view>
+                    </view>
+                </view>
+
+                <!-- 建设用地规划许可证 -->
+                <view class="certificate-card">
+                    <view class="card-header">
+                        <text class="card-title">建设用地规划许可证</text>
+                        <picker wx:if="{{certificates.landUse.list.length > 0}}" 
+                          mode="selector"
+                            range="{{certificates.landUse.list}}" range-key="landPermitNumber"
+                            value="{{certificates.landUse.selectedIndex}}" bindchange="onLandUseChange">
+                            <view class="cert-select">
+                                <text class="select-text">
+                                    {{certificates.landUse.selectedText || '请选择许可证编号'}}
+                                </text>
+                            </view>
+                        </picker>
+                    </view>
+                    <view class="card-content">
+                        <view class="info-grid" wx:if="{{certificates.landUse.info}}">
+                            <view class="info-item" wx:for="{{certificates.landUse.fields}}" wx:key="label">
+                                <text class="info-label">{{item.label}}：</text>
+                                <text class="info-value">{{certificates.landUse.info[item.value] || '暂无'}}</text>
+                            </view>
+                        </view>
+                        <view class="no-data" wx:else>暂无许可证信息</view>
                     </view>
                 </view>
             </view>
