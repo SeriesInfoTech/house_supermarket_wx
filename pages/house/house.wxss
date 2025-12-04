@@ -674,41 +674,280 @@ page {
   justify-content: space-between;
 }
 
-/* 样板房 */
-.yangban {
-  padding: 0rpx 30rpx;
-}
-.yb_item {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid #efefef;
-  border-radius: 16rpx;
-  box-shadow: 1rpx 1rpx 16rpx #ddd;
-  padding: 20rpx 30rpx 30rpx 30rpx;
-  margin-bottom: 30rpx;
-}
-.yb-custom-swiper {
-  width: 100%;
-  height: 300rpx;
+/* 样板房样式 */
+.screed-container {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  min-height: 1000rpx;
 }
 
-.yb_img_item {
-  width: 60%;
+/* 样板房标签页样式 */
+.screed-tabs {
+  margin-bottom: 30rpx;
+  border-bottom: 1rpx solid #eee;
 }
-.yb-swiper-image {
-  width: 80%;
-  height: 384rpx;
-  border-radius: 32rpx;
-  margin: 0 auto;
+
+.tabs-scroll {
+  white-space: nowrap;
+  padding: 20rpx 0;
 }
-.yb_js {
-  margin-top: 20rpx;
+
+.tabs-container {
+  display: inline-block;
 }
-.yb_js text {
-  color: #666666;
+
+.tab-item {
+  display: inline-block;
+  padding: 20rpx 30rpx;
+  margin-right: 20rpx;
+  background: #f5f7fa;
+  border-radius: 8rpx;
+  color: #666;
   font-size: 28rpx;
+  border: 1rpx solid #e4e7ed;
+}
+
+.tab-item.active {
+  background: #409eff;
+  color: #fff;
+  border-color: #409eff;
+}
+
+/* 样板房详情卡片 */
+.property-card {
+  display: flex;
+  width: 100%;
+  border: 1rpx solid #ebeef5;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  min-height: 500rpx;
+}
+
+/* 图片区域 */
+.property-image-section {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-container {
+  flex: 1;
+  height: 500rpx;
+  position: relative;
+}
+
+.carousel-swiper {
+  width: 100%;
+  height: 500rpx;
+}
+
+.main-image-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.image-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  padding: 20rpx 15rpx 10rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.empty-image {
+  height: 500rpx;
+  background-color: #f5f7fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #909399;
+  font-size: 28rpx;
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+/* 信息区域 */
+.property-details {
+  width: 40%;
+  padding: 30rpx;
+  background: #fafafa;
+}
+
+.property-title {
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 32rpx;
+  color: #2c3e50;
+  font-weight: 600;
+  margin: 0;
+}
+
+.property-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #e4e7ed;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #666;
+  font-weight: 500;
+  min-width: 120rpx;
+  margin-right: 10rpx;
+  font-size: 26rpx;
+}
+
+.value {
+  color: #333;
+  flex: 1;
+  word-break: break-all;
+  font-size: 26rpx;
+}
+
+/* 加载状态 */
+.loading-section {
+  height: 500rpx;
+  position: relative;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #909399;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #409eff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15rpx;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  margin: 0;
+}
+
+/* 无数据状态 */
+.no-data-section {
   text-align: center;
-  line-height: 40rpx;
+  padding: 100rpx 0;
+  color: #909399;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .screed-container {
+    padding: 20rpx 25rpx;
+  }
+
+  .property-card {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .property-image-section {
+    width: 100%;
+    margin-bottom: 30rpx;
+  }
+
+  .property-details {
+    width: 100%;
+    padding: 20rpx;
+  }
+
+  .title-text {
+    font-size: 28rpx;
+  }
+
+  .carousel-swiper {
+    height: 500rpx;
+  }
+
+  .main-image {
+    height: 350rpx;
+  }
+}
+
+@media (max-width: 480px) {
+  .screed-container {
+    padding: 15rpx 20rpx;
+  }
+
+  .property-details {
+    padding: 15rpx;
+  }
+
+  .label {
+    min-width: 100rpx;
+    font-size: 24rpx;
+  }
+
+  .value {
+    font-size: 24rpx;
+  }
+
+  .carousel-swiper {
+    height: 280rpx;
+  }
+
+  .main-image {
+    height: 280rpx;
+  }
+
+  .tab-item {
+    padding: 15rpx 20rpx;
+    font-size: 24rpx;
+    margin-right: 15rpx;
+  }
 }
 /* 底部 */
 .back_color {
@@ -820,7 +1059,7 @@ page {
 
 /* 户型图片区域 */
 .house-image-section {
-  width:  100%;
+  width: 100%;
   height: 300rpx;
   display: flex;
   flex-direction: column;

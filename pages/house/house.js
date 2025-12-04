@@ -209,31 +209,12 @@ Page({
         houseTypeLoading: false,       // 加载状态
 
         // 样板房相关数据
-        yangbanList: [],
-        categoryList: [
-            { name: 'bedroom', field: 'bedroomImgUrl', label: '卧室' },
-            { name: 'toilet', field: 'toiletImgUrl', label: '卫生间' },
-            { name: 'livingroom', field: 'livingroomImgId', label: '客厅' },
-            { name: 'kitchen', field: 'kitchenImgId', label: '厨房' }
-        ],
-        currentYangbanIndex: 0,
-        currentCategory: 'bedroom',
-        currentYangbanImages: [],
-        yangbanSwiperCurrent: 0, // 新增，用于控制当前轮播索引
-        disableSwiperAnimation: false, // 新增，用于控制是否禁用切换动画
+        screedList: [],              // 样板房列表
+        currentScreedDetail: null,   // 当前样板房详情
+        activeScreedIndex: 0,        // 当前激活的样板房索引
+        // 样板房轮播图相关数据
+        currentScreedSwiperIndex: 0,
 
-        // 图片预览
-        previewVisible: false,
-        previewImages: [],
-        previewIndex: 0,
-
-        // 轮播图
-        current: 0,
-        autoplay: true,
-        duration: 500,
-        interval: 5000,
-        paginationPosition: 'bottom-right',
-        navigation: { type: 'fraction' },
 
         // 楼盘表相关数据--开始
         CommercialFloorInfo: {},
@@ -1573,8 +1554,8 @@ Page({
         return parts.length > 0 ? parts.join('') : '户型信息';
     },
     /**
- * 切换户型
- */
+     * 切换户型
+     */
     switchHouseType(e) {
         const typeId = e.currentTarget.dataset.id;
         if (typeId) {
@@ -1599,240 +1580,128 @@ Page({
 
     // ==================== 样板房相关方法 ====================
     /**
-     * 获取样板房信息
+     * 获取样板房列表
      */
-    async getScreedInfo() {
-        wx.showLoading({
-            title: '加载中...',
-        });
+    async getScreedList() {
         try {
-            const res = await request({
-                url: '/res/modelHouse/getModelHouse',
-                method: 'GET',
-                data: {
-                    poapId: this.house_id
-                }
+            this.setData({
+                houseTypeLoading: true
             });
 
-            wx.hideLoading();
+            const res = await request({
+                url: '/res/projectModel/page',
+                method: 'GET',
+                data: {
+                    projectId: this.house_id,
+                    current: 1,
+                    size: 100 // 获取足够多的数据
+                },
+            });
 
-            if (res.data.code === 0 && res.data.data) {
-                this.processYangbanData(res.data.data);
-            } else {
-                wx.showToast({
-                    title: '暂无样板房数据',
-                    icon: 'none'
-                });
+            if (res.data.code === 0 && res.data.data && res.data.data.list) {
                 this.setData({
-                    yangbanList: [],
-                    yangbanSwiperCurrent: 0
+                    screedList: res.data.data.list
+                });
+
+                // 如果有数据，默认选中第一个
+                if (res.data.data.list.length > 0) {
+                    const firstScreedId = String(res.data.data.list[0].id);
+                    this.setData({
+                        activeScreed: `screed${firstScreedId}`
+                    });
+                    // 获取第一个样板房的详情
+                    this.getScreedDetail(firstScreedId);
+                }
+            } else {
+                this.setData({
+                    screedList: []
                 });
             }
         } catch (error) {
-            wx.hideLoading();
-            console.error('获取样板房数据失败:', error);
-            wx.showToast({
-                title: '获取样板房数据失败',
-                icon: 'none'
-            });
+            console.error('获取样板房列表失败:', error);
             this.setData({
-                yangbanList: [],
-                yangbanSwiperCurrent: 0
+                screedList: []
+            });
+        } finally {
+            this.setData({
+                houseTypeLoading: false
             });
         }
     },
 
     /**
-     * 处理样板房数据
+     * 获取样板房详情
      */
-    processYangbanData(data) {
-        if (!data || data.length === 0) {
+    async getScreedDetail(modelId) {
+        try {
             this.setData({
-                yangbanList: [],
-                currentYangban: null,
-                currentYangbanImages: [],
-                yangbanSwiperCurrent: 0
+                houseTypeLoading: true
             });
-            return;
-        }
 
-        // 处理数据，确保每个样板房都有必要的字段
-        const processedData = data.map(item => {
-            return {
-                ...item,
-                bedroomImgUrl: item.bedroomImgUrl || [],
-                toiletImgUrl: item.toiletImgUrl || [],
-                livingroomImgId: item.livingroomImgId || [],
-                kitchenImgId: item.kitchenImgId || [],
-                areaPlotHouseDTO: item.areaPlotHouseDTO || {
-                    num: '--',
-                    state: 3,
-                    unitHouse: '--',
-                    totalArea: '--',
-                    nature: 3,
-                    example: 3,
-                    unitAttic: '--',
-                    unitBasement: '--',
-                    totalFee: '--',
-                    decorated: '暂无',
-                    materials: '暂无',
-                    technology: '暂无',
-                    detail: '暂无'
-                }
-            };
-        });
+            const res = await request({
+                url: `/res/projectModel/${modelId}`,
+                method: 'GET',
+            });
 
-        // 设置默认显示的样板房和图片
-        const firstYangban = processedData[0];
-        let initialImages = [];
-        let initialCategory = 'bedroom';
-
-        // 查找第一个有图片的分类
-        for (const category of this.data.categoryList) {
-            if (firstYangban[category.field] && firstYangban[category.field].length > 0) {
-                initialImages = firstYangban[category.field];
-                initialCategory = category.name;
-                break;
-            }
-        }
-
-        this.setData({
-            yangbanList: processedData,
-            currentYangban: firstYangban,
-            currentYangbanImages: initialImages,
-            currentCategory: initialCategory,
-            currentYangbanIndex: 0,
-            yangbanSwiperCurrent: 0,
-            disableSwiperAnimation: false
-        });
-    },
-
-    /**
-     * 切换样板房
-     */
-    switchYangban(e) {
-        const index = e.currentTarget.dataset.index;
-        const yangban = this.data.yangbanList[index];
-
-        if (!yangban || index === this.data.currentYangbanIndex) return;
-
-        // 保持当前分类，如果没有则使用第一个有图片的分类
-        let images = [];
-        let category = this.data.currentCategory;
-
-        // 检查当前分类是否有图片
-        const currentCategoryConfig = this.data.categoryList.find(item => item.name === category);
-        if (currentCategoryConfig && yangban[currentCategoryConfig.field]?.length > 0) {
-            images = yangban[currentCategoryConfig.field];
-        } else {
-            // 查找第一个有图片的分类
-            for (const cat of this.data.categoryList) {
-                if (yangban[cat.field]?.length > 0) {
-                    images = yangban[cat.field];
-                    category = cat.name;
-                    break;
-                }
-            }
-        }
-
-        this.setData({
-            disableSwiperAnimation: true, // 禁用切换动画
-            currentYangbanIndex: index,
-            currentYangban: yangban,
-            currentYangbanImages: images || [],
-            currentCategory: category,
-            yangbanSwiperCurrent: 0 // 重置轮播索引
-        }, () => {
-            // 在下一个时间周期重新启用动画
-            setTimeout(() => {
+            if (res.data.code === 0 && res.data.data) {
                 this.setData({
-                    disableSwiperAnimation: false
+                    currentScreedDetail: res.data.data
                 });
-            }, 50);
-        });
-    },
-
-    /**
-     * 切换图片分类
-     */
-    switchCategory(e) {
-        const category = e.currentTarget.dataset.category;
-        const currentYangban = this.data.yangbanList[this.data.currentYangbanIndex];
-
-        if (!currentYangban || category === this.data.currentCategory) return;
-
-        const field = this.data.categoryList.find(item => item.name === category)?.field;
-
-        if (field && currentYangban[field]?.length > 0) {
+            } else {
+                this.setData({
+                    currentScreedDetail: null
+                });
+            }
+        } catch (error) {
+            console.error('获取样板房详情失败:', error);
             this.setData({
-                disableSwiperAnimation: true, // 禁用切换动画
-                currentCategory: category,
-                currentYangbanImages: currentYangban[field],
-                yangbanSwiperCurrent: 0 // 重置轮播索引
-            }, () => {
-                // 在下一个时间周期重新启用动画
-                setTimeout(() => {
-                    this.setData({
-                        disableSwiperAnimation: false
-                    });
-                }, 50);
+                currentScreedDetail: null
             });
-        } else {
-            wx.showToast({
-                title: '该分类暂无图片',
-                icon: 'none'
+        } finally {
+            this.setData({
+                houseTypeLoading: false
             });
         }
     },
 
     /**
-     * 轮播变化处理 - 禁止自动切换样板房
+     * 处理样板房tab切换
      */
-    onYangbanSwiperChange(e) {
-        // 只更新当前轮播索引，不自动切换样板房
-        this.setData({
-            yangbanSwiperCurrent: e.detail.current
-        });
-    },
-
-    /**
-     * 预览图片
-     */
-    previewYangbanImage(e) {
+    handleScreedTabClick(e) {
         const index = e.currentTarget.dataset.index;
-        if (!this.data.currentYangbanImages || this.data.currentYangbanImages.length === 0) {
-            return;
-        }
+        const screedList = this.data.screedList;
 
-        // 确保图片URL是字符串数组
-        const previewImages = this.data.currentYangbanImages.map(img => {
-            return typeof img === 'string' ? img : img.url || '';
-        }).filter(img => img);
-
-        if (previewImages.length === 0) {
-            wx.showToast({
-                title: '暂无有效图片',
-                icon: 'none'
+        if (screedList && screedList[index]) {
+            const modelId = String(screedList[index].id);
+            this.setData({
+                activeScreedIndex: index
             });
-            return;
+            this.getScreedDetail(modelId);
         }
-
+    },
+    /**
+     * 样板房轮播图变化处理
+     */
+    onScreedSwiperChange(e) {
         this.setData({
-            previewVisible: true,
-            previewImages: previewImages,
-            previewIndex: Math.min(index, previewImages.length - 1) // 确保不越界
+            currentScreedSwiperIndex: e.detail.current
         });
     },
 
     /**
-     * 关闭预览
+     * 预览样板房图片
      */
-    onPreviewClose() {
-        this.setData({
-            previewVisible: false,
-            previewImages: [],
-            previewIndex: 0
-        });
+    previewScreedImage(e) {
+        const url = e.currentTarget.dataset.url;
+        const index = e.currentTarget.dataset.index;
+
+        if (url && this.data.currentScreedDetail && this.data.currentScreedDetail.imgS) {
+            const urls = this.data.currentScreedDetail.imgS.map(item => item.img);
+            wx.previewImage({
+                urls: urls,
+                current: url
+            });
+        }
     },
 
     // ==================== 页面生命周期 ====================
@@ -1853,7 +1722,7 @@ Page({
             this.getBrokerInfo(),
             this.getCertificates(),
             this.getHouseTypeList(),
-            this.getScreedInfo(),
+            this.getScreedList(),
             this.getProInfo(),
             this.getLoupanInfo(),
             this.getBuildingList(),

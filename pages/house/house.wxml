@@ -548,158 +548,95 @@
                 </view>
             </view>
         </van-tab>
-        <!-- 样板房tab内容 -->
+        <!-- 样板房 -->
         <van-tab title="样板房">
-            <view class="yangban-page">
-                <!-- 动态生成的样板房标签 -->
-                <scroll-view class="yangban-tabs-scroll" scroll-x>
-                    <view class="yangban-tabs-container">
-                        <block wx:for="{{yangbanList}}" wx:key="index">
-                            <view class="yangban-tab {{currentYangbanIndex === index ? 'active' : ''}}"
-                                bindtap="switchYangban" data-index="{{index}}">
-                                样板房{{index + 1}}
-                            </view>
-                        </block>
-                    </view>
-                </scroll-view>
-
-                <!-- 样板房内容区 -->
-                <block wx:if="{{yangbanList.length > 0}}">
-                    <view class="yangban-content">
-                        <!-- 轮播图区域 -->
-                        <swiper class="yangban-swiper" current="{{currentYangbanIndex}}" interval="3000" duration="500"
-                            bindchange="onYangbanSwiperChange">
-                            <block wx:for="{{currentYangbanImages}}" wx:key="index">
-                                <swiper-item>
-                                    <image src="{{item}}" mode="aspectFill" class="yangban-image"
-                                        bindtap="previewYangbanImage" data-index="{{index}}" />
-                                </swiper-item>
-                            </block>
-                        </swiper>
-
-                        <!-- 缩略图分类区域 -->
-                        <view class="yangban-thumbnails">
-                            <block wx:for="{{categoryList}}" wx:key="name">
-                                <view class="thumbnail-category {{currentCategory === item.name ? 'active' : ''}}"
-                                    wx:if="{{currentYangban[item.field] && currentYangban[item.field].length > 0}}"
-                                    bindtap="switchCategory" data-category="{{item.name}}">
-                                    <image src="{{currentYangban[item.field][0]}}" mode="aspectFill" />
-                                    <text>{{item.label}}</text>
+            <view class="screed-container">
+                <!-- 样板房标签页 -->
+                <view class="screed-tabs" wx:if="{{screedList.length > 0}}">
+                    <scroll-view class="tabs-scroll" scroll-x>
+                        <view class="tabs-container">
+                            <block wx:for="{{screedList}}" wx:key="id">
+                                <view class="tab-item {{activeScreedIndex === index ? 'active' : ''}}"
+                                    bindtap="handleScreedTabClick" data-index="{{index}}">
+                                    {{item.modelName || '样板房' + item.id}}
                                 </view>
                             </block>
                         </view>
+                    </scroll-view>
+                </view>
 
-                        <!-- 样板房详细信息 -->
-                        <view class="yangban-info">
-                            <view class="yangban-title">样板房{{currentYangbanIndex + 1}}</view>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">户号:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.num || '暂无数据'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">状态:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    <t-tag
-                                        theme="{{currentYangban.areaPlotHouseDTO.state === 0? 'primary':currentYangban.areaPlotHouseDTO.state === 1? 'success': currentYangban.areaPlotHouseDTO.state === 2? 'danger': 'info'}}"
-                                        size="small">
-                                        {{currentYangban.areaPlotHouseDTO.state === 0? '未售出':
-                                        currentYangban.areaPlotHouseDTO.state === 1? '已售出':
-                                        currentYangban.areaPlotHouseDTO.state === 2? '删除': '暂无'}}
-                                    </t-tag>
-                                </van-col>
-                            </van-row>
-
-
-
-                            <!-- 其他信息行... -->
-
-                            <van-row>
-                                <van-col span="6" class="info-label">房屋单价:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitHouse || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-                            <van-row>
-                                <van-col span="6" class="info-label">总面积:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.totalArea || '--'}}m²
-                                </van-col>
-                            </van-row>
-                            <van-row>
-                                <van-col span="6" class="info-label">房屋性质:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.nature === 0? '新房':
-                                    currentYangban.areaPlotHouseDTO.nature === 1? '出租':
-                                    currentYangban.areaPlotHouseDTO.nature === 2? '二手': '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">房屋类型:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.example === 0? '样板房':
-                                    currentYangban.areaPlotHouseDTO.example === 1? '实体房': '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">阁楼单价:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitAttic || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">地下室单价:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.unitBasement || '--'}}元/m²
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">总价:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.totalFee || '--'}}万元
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">装修标准:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.decorated || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">材质说明:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.materials || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">工艺说明:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.technology || '暂无'}}
-                                </van-col>
-                            </van-row>
-
-                            <van-row>
-                                <van-col span="6" class="info-label">详细说明:</van-col>
-                                <van-col span="14" offset="4" class="info-value">
-                                    {{currentYangban.areaPlotHouseDTO.detail || '暂无'}}
-                                </van-col>
-                            </van-row>
+                <!-- 样板房详情展示 -->
+                <view class="property-card" wx:if="{{currentScreedDetail && !houseTypeLoading}}">
+                    <!-- 图片轮播区域 -->
+                    <view class="property-image-section">
+                        <view class="carousel-container">
+                            <swiper wx:if="{{currentScreedDetail.imgS && currentScreedDetail.imgS.length > 0}}"
+                                class="carousel-swiper" indicator-dots autoplay="{{false}}" interval="5000"
+                                duration="500" bindchange="onScreedSwiperChange">
+                                <block wx:for="{{currentScreedDetail.imgS}}" wx:key="index">
+                                    <swiper-item>
+                                        <view class="main-image-wrapper">
+                                            <image class="main-image" src="{{item.img}}" mode="aspectFit"
+                                                bindtap="previewScreedImage" data-url="{{item.img}}"
+                                                data-index="{{index}}" />
+                                            <!-- 图片名称标签 -->
+                                            <view class="image-title" wx:if="{{item.imgName}}">
+                                                {{item.imgName}}
+                                            </view>
+                                        </view>
+                                    </swiper-item>
+                                </block>
+                            </swiper>
+                            <view wx:else class="empty-image">
+                                <view class="empty-content">
+                                    <text class="empty-text">暂无图片</text>
+                                </view>
+                            </view>
                         </view>
                     </view>
-                </block>
-                <block wx:else>
-                    <view class="yangban-empty">暂无样板房数据</view>
-                </block>
+
+                    <!-- 信息区域 -->
+                    <view class="property-details">
+                        <view class="property-title">
+                            <text class="title-text">{{currentScreedDetail.modelName || '样板房'}}</text>
+                        </view>
+
+                        <view class="divider"></view>
+
+                        <view class="property-info">
+                            <view class="info-item">
+                                <text class="label">样板房名称：</text>
+                                <text class="value">{{currentScreedDetail.modelName || '暂无'}}</text>
+                            </view>
+
+                            <view class="info-item" wx:if="{{currentScreedDetail.description}}">
+                                <text class="label">描述：</text>
+                                <text class="value">{{currentScreedDetail.description}}</text>
+                            </view>
+
+                            <view class="info-item">
+                                <text class="label">图片数量：</text>
+                                <text class="value">{{currentScreedDetail.imgS ? currentScreedDetail.imgS.length :
+                                    0}}张</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+
+                <!-- 加载状态 -->
+                <view class="loading-section" wx:elif="{{houseTypeLoading}}">
+                    <view class="loading-container">
+                        <view class="loading-spinner"></view>
+                        <text class="loading-text">加载中...</text>
+                    </view>
+                </view>
+
+                <!-- 无数据状态 -->
+                <view class="no-data-section" wx:elif="{{screedList.length === 0 && !houseTypeLoading}}">
+                    <view class="empty-container">
+                        <text class="empty-text">暂无样板房数据</text>
+                    </view>
+                </view>
             </view>
         </van-tab>
 
