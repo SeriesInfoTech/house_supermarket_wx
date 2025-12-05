@@ -382,6 +382,7 @@ page {
 
 .gongsi {
   padding: 0 30rpx;
+  min-height: 400rpx;
 }
 
 .gongsi_people {
@@ -1975,4 +1976,31 @@ page {
   .qrcode-section {
     align-self: flex-end;
   }
+}
+
+.license-img-container .info-label {
+  display: block;
+  margin: 10rpx 0;
+}
+
+.license-img-wrapper {
+  text-align: center;
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  border-radius: 10rpx;
+  min-height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.license-img {
+  max-width: 100%;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.no-license-img {
+  color: #999;
+  font-size: 28rpx;
 }

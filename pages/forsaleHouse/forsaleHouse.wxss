@@ -975,3 +975,7 @@ page {
   padding: 100rpx 0;
   color: #999;
 }
+
+.license-img-container .info-label{
+  margin: 10rpx 0;
+}

@@ -42,18 +42,8 @@ Page({
         FloorInfo: {},
         showNoDataHint: true,
 
-        // 销售信息
-        companyInfo: {},
-        brokerInfo: {},
-        xiaoshou: [
-            { label: '机构全名：', value: 'projectCompany' },
-            { label: '售楼电话：', value: 'phoneConsultation' },
-            { label: '项目地址：', value: 'projectAddress' }
-        ],
-        salesInfo: {},
-        renyuan: [
-            // 销售人员信息从项目信息中提取
-        ],
+        // 销售信息相关数据
+        enterpriseInfo: {},
         // 项目信息--开始
         proInfo_box: {},
         proInfo: [
@@ -1022,7 +1012,6 @@ Page({
     },
 
     // ==================== 销售信息相关方法 ====================
-    // ==================== 销售信息相关方法 ====================
     async getCompanyInfo() {
         try {
             const res = await request({
@@ -1061,6 +1050,35 @@ Page({
             console.log('获取销售人员信息失败:', error);
         }
     },
+    // 获取企业信息的方法
+    async getEnterpriseInfo() {
+        try {
+            const res = await request({
+                url: `/res/projectOnSale/getEnterprise/${this.house_id}`,
+                method: 'GET'
+            });
+
+            if (res.data.code === 0 && res.data.data) {
+                this.setData({
+                    enterpriseInfo: res.data.data
+                });
+            }
+        } catch (error) {
+            console.log('获取企业信息失败:', error);
+        }
+    },
+    /**
+     * 预览营业执照图片
+     */
+    previewLicenseImage(e) {
+        const url = e.currentTarget.dataset.url;
+        if (url) {
+            wx.previewImage({
+                urls: [url]
+            });
+        }
+    },
+
 
     // ==================== 项目动态相关方法 ====================
     /**
@@ -1728,7 +1746,8 @@ Page({
             this.getBuildingList(),
             this.getUserPageInfo(),
             this.getQrCode(),
-            this.getProjectDynamic()
+            this.getProjectDynamic(),
+            this.getEnterpriseInfo()
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
         });

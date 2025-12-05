@@ -255,52 +255,92 @@
                 </van-row>
             </view>
         </van-tab>
+        <!-- 在销售信息 tab 中添加企业信息展示 -->
         <van-tab title="销售信息">
             <view class="gongsi">
                 <van-divider contentPosition="center"
                     customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx; ">
                     销售企业信息
                 </van-divider>
+
+                <!-- 企业信息展示 -->
+                <van-row>
+                    <van-col span="9" class="info-label">备案编号：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.enterpriseNum || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">企业名称：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.enterpriseName || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">联系电话：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.enterprisePhone || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">企业地址：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.enterpriseAddress || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">法人名称：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.corporateName || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">管理人姓名：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.caretakerName || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <van-row>
+                    <van-col span="9" class="info-label">营业执照编号：</van-col>
+                    <van-col span="14" offset="1" class="info-value">
+                        {{enterpriseInfo.licenseNum || "暂无"}}
+                    </van-col>
+                </van-row>
+
+                <!-- 营业执照照片展示 -->
+                <view class="license-img-container" wx:if="{{enterpriseInfo.licenseImg}}">
+                    <text span="9" class="info-label">营业执照照片：</text>
+                    <view class="license-img-wrapper">
+                        <image class="license-img" src="{{enterpriseInfo.licenseImg}}" mode="widthFix"
+                            bindtap="previewLicenseImage" data-url="{{enterpriseInfo.licenseImg}}"></image>
+                    </view>
+                </view>
+
+                <view class="license-img-container" wx:else>
+                    <text class="info-label">营业执照照片：</text>
+                    <view class="license-img-wrapper">
+                        <text class="no-license-img">暂无营业执照照片</text>
+                    </view>
+                </view>
+
                 <van-row wx:for="{{xiaoshou}}" wx:key="label">
                     <van-col span="9" class="info-label">{{item.label}}</van-col>
                     <van-col span="14" offset="1" class="info-value">
                         <!-- 特别处理售楼电话字段 -->
                         <block wx:if="{{item.value === 'phoneConsultation'}}">
-                            {{phoneConsultation ||
-                            "暂无"}}
+                            {{phoneConsultation || "暂无"}}
                         </block>
                         <block wx:else>
                             {{companyInfo[item.value] || "暂无"}}
                         </block>
                     </van-col>
                 </van-row>
-
-                <van-divider contentPosition="center"
-                    customStyle="color: #666666; border-color: #dddddd; font-size: 30rpx;">
-                    销售人员信息
-                </van-divider>
-                <view class="gongsi_people">
-                    <view class="people_row">
-                        <van-row wx:for="{{renyuan}}" wx:key="label">
-                            <van-col span="9" class="info-label">{{item.label}}</van-col>
-                            <van-col span="14" offset="1" class="info-value">
-                                <block wx:if="{{item.label === '状态'}}">
-                                    <t-tag class="margin-16" variant="light-outline"
-                                        theme="{{brokerInfo[item.value] === 0? 'success': brokerInfo[item.value] === 1? 'warning': brokerInfo[item.value] === 2? 'danger': 'info'}}"
-                                        size="small">{{brokerInfo[item.value] === 0? '正常':brokerInfo[item.value] === 1?
-                                        '注销': brokerInfo[item.value] === 2? '冻结': '暂无'}}</t-tag>
-                                </block>
-                                <block wx:else>
-                                    {{brokerInfo[item.value] || '暂无'}}
-                                </block>
-                            </van-col>
-                        </van-row>
-
-                    </view>
-                    <view class="people_img">
-                        <image src="{{brokerInfo.photoUrl}}" style="height: 100%;" />
-                    </view>
-                </view>
             </view>
         </van-tab>
         <van-tab title="项目动态">

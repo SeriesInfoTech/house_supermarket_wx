@@ -29,7 +29,9 @@ Page({
         houseTypeImages: [],
         roomtype: '',
         // 二维码
-        qrCodeImage: ''
+        qrCodeImage: '',
+        // 经纪人信息
+        getBrokerAndAgencyById:''
     },
 
     // 获取二手房信息
@@ -87,6 +89,24 @@ Page({
             console.error('获取户型图失败:', error);
         }
     },
+
+    //获取经济人信息的方法
+        async getEnterpriseInfo() {
+          try {
+              const res = await request({
+                  url: `/res/houseshinfo/getBrokerAndAgencyById/${this.house_id}`,
+                  method: 'GET'
+              });
+  
+              if (res.data.code === 0 && res.data.data) {
+                  this.setData({
+                    getBrokerAndAgencyById: res.data.data
+                  });
+              }
+          } catch (error) {
+              console.log('获取企业信息失败:', error);
+          }
+      },
 
     // 获取二维码的方法
     async getQrCode() {
@@ -161,6 +181,7 @@ Page({
         this.getTwoInfo()
         this.getImage()
         this.getQrCode()
+        this.getEnterpriseInfo()
     },
 
     /**
