@@ -5,46 +5,73 @@ Page({
    */
   data: {
     activeCategory: "new",
+    showLoginModal: false
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad(options) {},
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {},
+  onLoad(options) { },
 
   /**
    * 生命周期函数--监听页面显示
    */
-  onShow() {},
+  onShow() {
+    this.checkLoginStatus()
+  },
+
+  checkLoginStatus() {
+    const isLogin = wx.getStorageSync('isLogin')
+
+    if (!isLogin) {
+      setTimeout(() => {
+        this.setData({
+          showLoginModal: true
+        })
+      }, 300)
+    }
+  },
+
+  onCloseLogin() {
+    this.setData({
+      showLoginModal: false
+    })
+  },
+
+  onLoginSuccess() {
+    this.setData({
+      showLoginModal: false
+    })
+  },
+
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady() { },
 
   /**
    * 生命周期函数--监听页面隐藏
    */
-  onHide() {},
+  onHide() { },
 
   /**
    * 生命周期函数--监听页面卸载
    */
-  onUnload() {},
+  onUnload() { },
 
   /**
    * 页面相关事件处理函数--监听用户下拉动作
    */
-  onPullDownRefresh() {},
+  onPullDownRefresh() { },
 
   /**
    * 页面上拉触底事件的处理函数
    */
-  onReachBottom() {},
+  onReachBottom() { },
 
   /**
    * 用户点击右上角分享
    */
-  onShareAppMessage() {},
+  onShareAppMessage() { },
   onCategoryChange(e) {
     this.setData({ activeCategory: e.detail.key });
   },

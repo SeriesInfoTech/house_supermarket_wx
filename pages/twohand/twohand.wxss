@@ -413,6 +413,10 @@ page {
   justify-content: flex-end;
 }
 
+.code-info-left{
+  margin-right: 20rpx;
+}
+
 .qrcode-section {
   display: flex;
   flex-direction: column;

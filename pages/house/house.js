@@ -621,6 +621,7 @@ Page({
         try {
             // 构造二维码图片的URL
             const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/1/${this.house_id}`;
+            // const qrCodeUrl = `https://res.hnssyin.cn/res/sema/code/generate/1/${this.house_id}`;
             // const qrCodeUrl = `http://10.102.197.97:8080/res/sema/code/generate/1/${this.house_id}`;
 
             // 使用setData更新页面数据

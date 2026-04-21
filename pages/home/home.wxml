@@ -10,7 +10,8 @@
         <view class="top-cards">
             <navigator url="/pages/houseSelect/houseSelect" class="big-card">
                 <view class="q-icon">
-                    <image src="https://img.js.design/assets/img/67e0b756e2d88ad539734a4c.png#a7d3305f95fef7af74ff78f676db9bd1" />
+                    <image
+                        src="https://img.js.design/assets/img/67e0b756e2d88ad539734a4c.png#a7d3305f95fef7af74ff78f676db9bd1" />
                 </view>
                 <text class="q-title">房源超市</text>
                 <text class="q-sub">新乡市房源超市</text>
@@ -18,7 +19,8 @@
             <view class="side-cards-row">
                 <navigator url="/pages/secondHouse/secondHouse" class="side-card">
                     <view class="q-icon small pink">
-                        <image src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" />
+                        <image
+                            src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" />
                     </view>
                     <text class="q-title-sm">二手房</text>
                     <text class="q-sub-sm">高性价比二手好房</text>
@@ -35,14 +37,16 @@
         <view class="second-row-cards">
             <navigator url="/pages/houseRent/houseRent" class="mini-card">
                 <view class="q-icon small blue">
-                    <image src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" />
+                    <image
+                        src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" />
                 </view>
                 <text class="q-title-sm">租赁</text>
                 <text class="q-sub-sm">超多房源随时租</text>
             </navigator>
             <view class="mini-card clean">
                 <view class="q-icon small clean-bg">
-                    <image src="https://img.js.design/assets/img/67e4abb807c4c2e467ab59ba.png#07dab6527f4875d661e72dbd0d2fe682" />
+                    <image
+                        src="https://img.js.design/assets/img/67e4abb807c4c2e467ab59ba.png#07dab6527f4875d661e72dbd0d2fe682" />
                 </view>
                 <text class="q-title-sm">保洁清洗</text>
                 <text class="q-sub-sm">家居保洁清洗</text>
@@ -59,13 +63,13 @@
     <view class="info-pill-row">
         <view class="pill-item">
             <view class="pill-icon water">
-              <image src="/images/tabs/water.png"/>
+                <image src="/images/tabs/water.png" />
             </view>
             <text class="pill-text">积水预警信息</text>
         </view>
         <view class="pill-item">
             <view class="pill-icon service">
-              <image src="/images/tabs/house-trade.png"/>
+                <image src="/images/tabs/house-trade.png" />
             </view>
             <text class="pill-text">房产交易服务包</text>
         </view>
@@ -73,31 +77,31 @@
     <view class="mini-features">
         <view class="mini-item">
             <view class="mini-icon gas">
-              <image src="/images/tabs/gas.png"/>
+                <image src="/images/tabs/gas.png" />
             </view>
             <text class="mini-text">燃气充值</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon map">
-              <image src="/images/tabs/map.png"/>
+                <image src="/images/tabs/map.png" />
             </view>
             <text class="mini-text">楼市地图</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon clean">
-              <image src="/images/tabs/clean.png"/>
+                <image src="/images/tabs/clean.png" />
             </view>
             <text class="mini-text">保洁清洗</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon ticket">
-              <image src="/images/tabs/ticket.png"/>
+                <image src="/images/tabs/ticket.png" />
             </view>
             <text class="mini-text">景点购票</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon hot">
-              <image src="/images/tabs/hot-goods.png"/>
+                <image src="/images/tabs/hot-goods.png" />
             </view>
             <text class="mini-text">热门产品</text>
         </view>
@@ -106,27 +110,20 @@
 
 <!-- 轮播图区域 -->
 <view class="swiper">
-<swiper
-  autoplay
-  circular
-  indicator-dots
-  interval="2000"
-  indicator-color="white"
-  indicator-active-color="#1f6ced"
->
-  <swiper-item>
-  <image src="/images/carousel/banner1.png" mode=""/>
-  </swiper-item>
-  <swiper-item>
-  <image src="/images/carousel/banner2.png" mode=""/>
-  </swiper-item>
-  <swiper-item>
-  <image src="/images/carousel/banner3.png" mode=""/>
-  </swiper-item>
-</swiper>
+    <swiper autoplay circular indicator-dots interval="2000" indicator-color="white" indicator-active-color="#1f6ced">
+        <swiper-item>
+            <image src="/images/carousel/banner1.png" mode="" />
+        </swiper-item>
+        <swiper-item>
+            <image src="/images/carousel/banner2.png" mode="" />
+        </swiper-item>
+        <swiper-item>
+            <image src="/images/carousel/banner3.png" mode="" />
+        </swiper-item>
+    </swiper>
 </view>
 <home-categoryTabs activeKey="{{activeCategory}}" bind:change="onCategoryChange"></home-categoryTabs>
 <home-houseList category="{{activeCategory}}" bind:more="onMoreHouse"></home-houseList>
 <home-ProjectPermit></home-ProjectPermit>
 <!-- <home-news></home-news> -->
-
+<login-modal show="{{showLoginModal}}" bind:close="onCloseLogin" bind:success="onLoginSuccess"></login-modal>
