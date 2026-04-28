@@ -1,6 +1,6 @@
 <view class="home-hero">
     <view class="hero-bg">
-        <image class="logo" src="/images/logo/logo1.png" mode="widthFix" />
+        <image class="logo" src="https://minio.hnssyin.cn/res/20260428/d3e3f211c59145d19ce239a384c26a79.png" mode="widthFix" />
         <view class="brand-block">
             <text class="brand-name">新宜居</text>
             <text class="brand-slogan">XINYIJU.COM</text>
@@ -11,7 +11,7 @@
             <navigator url="/pages/houseSelect/houseSelect" class="big-card">
                 <view class="q-icon">
                     <image
-                        src="https://img.js.design/assets/img/67e0b756e2d88ad539734a4c.png#a7d3305f95fef7af74ff78f676db9bd1" />
+                        src="https://minio.hnssyin.cn/res/20260428/d3f6fbc3f4e74506a8e08f66c1728856.png" />
                 </view>
                 <text class="q-title">房源超市</text>
                 <text class="q-sub">新乡市房源超市</text>
@@ -20,14 +20,15 @@
                 <navigator url="/pages/secondHouse/secondHouse" class="side-card">
                     <view class="q-icon small pink">
                         <image
-                            src="https://img.js.design/assets/img/67de5ee1429d6bf48939581e.png#3d9e5f2cbbbc1db27e055fb40d998baf" />
+                            src="https://minio.hnssyin.cn/res/20260428/775a7988c6d845f3a23997b7e22f9c12.png" />
                     </view>
                     <text class="q-title-sm">二手房</text>
                     <text class="q-sub-sm">高性价比二手好房</text>
                 </navigator>
                 <navigator url="/pages/houseLegal/houseLegal" class="side-card">
                     <view class="q-icon small gold">
-                        <text class="iconfont icon-maodunjiufen"></text>
+                      <image
+                      src="https://minio.hnssyin.cn/res/20260428/782b79e634a84497b5041d3d4f9ecec6.png" />
                     </view>
                     <text class="q-title-sm">法拍房</text>
                     <text class="q-sub-sm">法拍低价好房</text>
@@ -38,7 +39,7 @@
             <navigator url="/pages/houseRent/houseRent" class="mini-card">
                 <view class="q-icon small blue">
                     <image
-                        src="https://img.js.design/assets/img/67de5e93791458ad14178a88.png#1eb233e478d7723bc2ef8a803003c655" />
+                        src="https://minio.hnssyin.cn/res/20260428/efaf5d3865fa4c1cb979da465281e7c6.png" />
                 </view>
                 <text class="q-title-sm">租赁</text>
                 <text class="q-sub-sm">超多房源随时租</text>
@@ -46,14 +47,14 @@
             <view class="mini-card clean">
                 <view class="q-icon small clean-bg">
                     <image
-                        src="https://img.js.design/assets/img/67e4abb807c4c2e467ab59ba.png#07dab6527f4875d661e72dbd0d2fe682" />
+                        src="https://minio.hnssyin.cn/res/20260428/022722843ff24eb39ff66767327ed304.png" />
                 </view>
                 <text class="q-title-sm">保洁清洗</text>
                 <text class="q-sub-sm">家居保洁清洗</text>
             </view>
             <view class="mini-card yicheng">
                 <view class="q-icon small yicheng-bg">
-                    <image src="/images/functions/live-house.png" />
+                    <image src="https://minio.hnssyin.cn/res/20260428/cd6565ab8ee648259c149c2058ff3bc9.png" />
                 </view>
                 <text class="q-title-sm">邑城居</text>
                 <text class="q-sub-sm">一站式家装仓</text>
@@ -63,13 +64,13 @@
     <view class="info-pill-row">
         <view class="pill-item">
             <view class="pill-icon water">
-                <image src="/images/tabs/water.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/c729ed606e9b433db7d0ef9e0047d971.png" />
             </view>
             <text class="pill-text">积水预警信息</text>
         </view>
         <view class="pill-item">
             <view class="pill-icon service">
-                <image src="/images/tabs/house-trade.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/19bf1c11387c4a909a240ef56486ae08.png" />
             </view>
             <text class="pill-text">房产交易服务包</text>
         </view>
@@ -77,31 +78,31 @@
     <view class="mini-features">
         <view class="mini-item">
             <view class="mini-icon gas">
-                <image src="/images/tabs/gas.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/9c227831371946d8bcd7e387ad114e87.png" />
             </view>
             <text class="mini-text">燃气充值</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon map">
-                <image src="/images/tabs/map.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/113d432dde2846b1afca08b99a4214cd.png" />
             </view>
             <text class="mini-text">楼市地图</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon clean">
-                <image src="/images/tabs/clean.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/7079f0bc87f641e18212622fbb2ae17d.png" />
             </view>
             <text class="mini-text">保洁清洗</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon ticket">
-                <image src="/images/tabs/ticket.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/896e0f91481d421c9601ec77c96f7c77.png" />
             </view>
             <text class="mini-text">景点购票</text>
         </view>
         <view class="mini-item">
             <view class="mini-icon hot">
-                <image src="/images/tabs/hot-goods.png" />
+                <image src="https://minio.hnssyin.cn/res/20260428/63f96a89e61c4b1991a38ccb337e72b0.png" />
             </view>
             <text class="mini-text">热门产品</text>
         </view>
@@ -112,13 +113,13 @@
 <view class="swiper">
     <swiper autoplay circular indicator-dots interval="2000" indicator-color="white" indicator-active-color="#1f6ced">
         <swiper-item>
-            <image src="/images/carousel/banner1.png" mode="" />
+            <image src="https://minio.hnssyin.cn/res/20260428/494abc8bf7b04d45a68c3fb5d06b12a2.jpg" mode="" />
         </swiper-item>
         <swiper-item>
-            <image src="/images/carousel/banner2.png" mode="" />
+            <image src="https://minio.hnssyin.cn/res/20260428/09148b8b4905409aaf119d3dfa5d9c3e.jpg" mode="" />
         </swiper-item>
         <swiper-item>
-            <image src="/images/carousel/banner3.png" mode="" />
+            <image src="https://minio.hnssyin.cn/res/20260428/e679d6f4d33341018a9c792ebeb48dd0.jpg" mode="" />
         </swiper-item>
     </swiper>
 </view>

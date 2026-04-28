@@ -3,22 +3,22 @@ Page({
   data: {
     serviceList: [
       {
-        imageUrl: "	https://3wt.img.zhangtiandi.cn/2025/11-28/39b92361ecc34bc98a6c8e14a2a4f2533wcn734264.jpeg", // 新房待售图片
+        imageUrl: "	https://minio.hnssyin.cn/res/20260428/088727a81ece4a8a9fcaf50d5841a2d1.jpg", // 新房待售图片
         title: "新房待售",
         path: "/pages/houseNotSold/houseNotSold"
       },
       {
-        imageUrl: "https://3wt.img.zhangtiandi.cn/2025/11-28/da93fefda0a047d7bfd541f6da3917ec3wcn712992.jpeg", // 新房在售图片
+        imageUrl: "https://minio.hnssyin.cn/res/20260428/50a72aaba5924c1599f7963721c767ce.jpg", // 新房在售图片
         title: "新房在售",
         path: "/pages/houseSold/houseSold"
       },
       {
-        imageUrl: "/images/houseSelect/search.png", // 合同查询图片
+        imageUrl: "https://minio.hnssyin.cn/res/20260428/464271a847fc4e918fc795c82a146c5e.jpg", // 合同查询图片
         title: "合同查询",
         path: "/pages/contractAsk/contractAsk"
       },
       {
-        imageUrl: "https://3wt.img.zhangtiandi.cn/2025/11-28/14129420cdd34197bd0b2fae658fb3293wcn734264.jpeg", // 房源验真图片
+        imageUrl: "https://minio.hnssyin.cn/res/20260428/0d6315e3880a4d71898bf1d692442631.jpg", // 房源验真图片
         title: "房源验真",
         path: "/pages/houseTrue/houseTrue"
       }

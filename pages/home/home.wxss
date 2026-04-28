@@ -315,10 +315,10 @@
 .mini-card.clean{background:linear-gradient(180deg,#ffffff 0%,#f9f4ff 70%,#ffffff 100%);} 
 .mini-card.yicheng{background:linear-gradient(180deg,#ffffff 0%,#fff5ed 70%,#ffffff 100%);} 
 .big-card{background:linear-gradient(180deg,#ffffff 0%,#f6f9ff 60%,#ffffff 100%);} 
-.side-card:nth-child(1){background:linear-gradient(180deg,#ffffff 0%,#fff2dd 60%,#ffffff 100%);} 
-.side-card:nth-child(2){background:linear-gradient(180deg,#ffffff 0%,#e8efff 60%,#ffffff 100%);} 
+.side-card:nth-child(1){background:linear-gradient(200deg,#ffffff 10%,#fff2dd 80%,#ffffff 100%);} 
+.side-card:nth-child(2){background:linear-gradient(200deg,#ffffff 10%,#e8efff 80%,#ffffff 100%);} 
 .q-icon{width:140rpx;height:140rpx;display:flex;align-items:center;justify-content:center;}
-.q-icon.small{width:80rpx;height:80rpx;border-radius:50%;margin-top:4rpx;}
+.q-icon.small{width:95rpx;height:95rpx;border-radius:50%;margin-top:4rpx;}
 .q-icon.small.pink{background:#EFB5BB;}
 .q-icon.small.gold{background:#EABA84;}
 .q-icon.small.green{background:#ABC9B8;}

@@ -1,7 +1,7 @@
 <!--pages/houseNotSold/houseNotSold.wxml-->
 <view class="container">
   <view class="header"> 
-    <image src="/images/logo/logo1.png" mode=""/>
+    <image src="https://minio.hnssyin.cn/res/20260428/d3e3f211c59145d19ce239a384c26a79.png" mode=""/>
     <view class="search-bar">
       <icon type="search" size="20"></icon>
       <view></view>
