@@ -478,6 +478,10 @@ page {
 
 .cert-select {
   width: 30rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-items: center;
   border: 1px solid #d0d7de;
   border-radius: 8rpx;
   background: #ffffff;
@@ -500,6 +504,7 @@ page {
 }
 
 .select-text {
+  font-size: 30rpx;
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;

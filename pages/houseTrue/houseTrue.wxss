@@ -3,36 +3,39 @@
   width: 100%;
   height: 100%;
   opacity: 1;
-  /* background: #e3ecfd; */
 }
 
 .contract-theme {
   width: 86%;
-  height: 560rpx;
   opacity: 1;
   border-radius: 15px;
   background: rgba(255, 255, 255, 1);
-  box-shadow: 0px 2.5px 15px  rgba(0, 0, 0, 0.08);
-  margin-top: -180rpx;
+  box-shadow: 0px 2.5px 15px rgba(0, 0, 0, 0.08);
+  margin-top: 100rpx;
   padding: 30rpx;
+  margin-left: 7%;
 }
 
 .section {
-  margin-bottom: 20rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
 }
+
 .title {
   font-size: 34rpx;
-  font-weight: 400;
+  font-weight: 800;
   letter-spacing: 1px;
   line-height: 24.62px;
   color: rgba(85, 85, 85, 1);
   text-align: left;
 }
+
 .input-item {
   display: flex;
   align-items: center;
   margin-bottom: 20rpx;
 }
+
 .label {
   width: 200rpx;
   height: 44rpx;
@@ -43,16 +46,17 @@
   color: rgba(85, 85, 85, 1);
   text-align: left;
 }
+
 .input {
   flex: 1;
   height: 62rpx;
   border-radius: 5px;
   font-size: 20rpx;
   opacity: 1;
-  color: rgba(187, 187, 187, 1);
+  color: rgba(85, 85, 85, 1);
   padding-left: 20rpx;
   margin-right: 20rpx;
-  background: rgba(240, 240, 240, 0.1);
+  background: rgba(240, 240, 240, 0.5);
   border: 0.3px solid rgba(153, 153, 153, 1);
 }
 
@@ -60,6 +64,7 @@
   position: relative;
   height: 62rpx;
 }
+
 .query-button {
   position: absolute;
   right: 10rpx;
@@ -75,13 +80,11 @@
   color: rgba(255, 255, 255, 1);
   text-align: center;
 }
+
 .result-section {
   margin-top: 20rpx;
-  height: 272rpx;
-  opacity: 1;
-  padding: 20rpx;
-  border-radius: 15px;
 }
+
 .result-title {
   font-size: 34rpx;
   opacity: 1;
@@ -92,10 +95,12 @@
   color: rgba(85, 85, 85, 1);
   text-align: left;
 }
+
 .result-content {
   margin-top: 20rpx;
   padding-left: 30rpx;
 }
+
 .result-content text {
   display: block;
   margin-bottom: 10rpx;
@@ -105,65 +110,95 @@
   color: rgba(85, 85, 85, 1);
 }
 
-.notes {
-  width: 90%;
+.tip {
+  margin-top: 30rpx;
   padding: 20rpx;
-  margin-top: 10rpx;
+  background: #fff7e6;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #ff9800;
 }
+
+.tip text {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: rgba(255, 152, 0, 1);
+  margin-bottom: 12rpx;
+}
+
+.tip view {
+  font-size: 26rpx;
+  font-weight: 400;
+  letter-spacing: 0.5rpx;
+  line-height: 1.7;
+  color: rgba(102, 102, 102, 1);
+}
+
+.notes {
+  width: 92%;
+  padding: 30rpx 20rpx;
+  margin: 40rpx auto 0 auto;
+  background: #f9fafc;
+  border-radius: 16rpx;
+}
+
 .notes-title {
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  margin-bottom: 24rpx;
+  padding-left: 8rpx;
+  border-left: 4rpx solid #409eff;
 }
-.notes-title image {
-  width: 32rpx;
-  height: 32rpx;
-  margin-right: 10rpx;
-}
+
 .notes-title text {
-  font-size: 28rpx;
-  font-weight: 400;
-  color: rgba(85, 85, 85, 1);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: rgba(51, 51, 51, 1);
 }
 
 .notes-item {
-  
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
 }
+
 .notes-item text {
   display: block;
-  font-size: 24rpx;
+  font-size: 28rpx;
   font-weight: 400;
-  letter-spacing: 0px;
-  line-height: 16.46px;
-  color: rgba(102, 102, 102, 1);
-}
-.notes-item image {
-  width: 480rpx;
-  height: 260rpx;
-  opacity: 1;
-  border-radius: 8px;
-  margin: 20rpx 0;
-  background: rgba(234, 234, 234, 1);
+  letter-spacing: 0.5rpx;
+  line-height: 1.8;
+  color: rgba(85, 85, 85, 1);
 }
 
-.tip {
-  display: flex;
-  margin-top: -50rpx;
+.guapai_xinx {
+  border: 1px solid #efefef;
+  border-radius: 27.9rpx;
+  box-shadow: 1rpx 1rpx 15rpx #ddd;
+  padding: 30rpx;
+  margin-top: 20rpx;
 }
 
-.tip text {
-  width: 300rpx;
-  height: 32rpx;
-  line-height: 32rpx;
-  opacity: 1;
+.guapai_xinx text {
+  color: #777777;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.guapai_xinx .info-label {
   font-size: 26rpx;
-  font-weight: 600;
-  letter-spacing: 0px;
-  color: rgba(56, 56, 56, 1);
+  color: #aaaaaa;
+  display: block;
+  margin-bottom: 8rpx;
+  letter-spacing: 1rpx;
 }
-.tip view {
-  font-size: 20rpx;
-  font-weight: 400;
-  letter-spacing: 0px;
-  color: rgba(128, 128, 128, 1);
+
+.guapai_xinx .info-value {
+  font-size: 26rpx;
+  color: #777777;
+  display: block;
+  letter-spacing: 1rpx;
 }

@@ -1,45 +1,42 @@
 <!--pages/houseTrue/houseTrue.wxml-->
+<van-notify id="van-notify" />
 <view class="container">
   <view class="contract-theme">
     <view class="section">
-      <text class="title">备案合同查询：</text>
+      <text class="title">房源验真</text>
     </view>
     <view class="input-item">
       <text class="label">房源检验码：</text>
-      <input class="input" placeholder="房源检验码" />
+      <input class="input" placeholder="房源检验码" value="{{verifyCode}}" bindinput="onInputChange" />
     </view>
-    
     <view class="button-container">
-      <button class="query-button">查询</button>
+      <button class="query-button" bind:tap="handleQuery">查询</button>
     </view>
-    <view class="result-section">
-      <text class="result-title">查询结果：</text>
-      <view class="result-content">
-        <text>xx小区xx栋xxx</text>
-        <text>合同编号： xxxxxxx03321xxx</text>
-        <text>买受人姓名： xxx</text>
+    <view class="result-section" wx:if="{{showResult}}">
+      <view class="guapai_xinx">
+        <text>查询结果</text>
+        <t-divider />
+        <t-row wx:for="{{dataList}}" wx:key="label">
+          <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">{{item.label}}</t-col>
+          <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;">{{verifyInfo[item.value] || '暂无'}}</t-col>
+        </t-row>
       </view>
     </view>
-    <view class="tip">  
+    <view class="tip">
       <text>温馨提示:</text>
-      <view>房屋权利状态信息随不动产登记共享信息动态更新，最终以不动产登记资料记载为准。
-本平台发布的挂牌信息由经纪机构提供，仅供参考。</view>
+      <view>房屋权利状态信息随不动产登记共享信息动态更新，最终以不动产登记资料记载为准。本平台发布的挂牌信息由经纪机构提供，仅供参考。</view>
     </view>
   </view>
   <view class="notes">
     <view class="notes-title">
-      <image src="https://img.js.design/assets/img/67e6510e07c4c2e467f8b382.png#4edd6c89a0fa5be96f85bc2dc2f3e487" mode=""/>
       <text>注:</text>
     </view>
     <view class="notes-item">
-      <text>        此前，《关于加强房地产经纪管理的实施意见》对存量房买卖网签手续的流程做出了详细规定，无论是当事人自行协商成交还是委托经纪机构，都必须有“房源核验”这一步骤，即通过存量房买卖网上签约备案系统进行房源核验、并生成房源核验码。平台将及时更新已核验房源的状态信息，并根据状态变化情况限制其交易，确保出售房源的真实可靠。 但目前互联网上主要存在两种“欺骗性”挂牌行为：
-一、 互联网上的二手房源拥有真实的房源核验码，但其下的房屋并非真实房屋信息。
-二、 互联网上的二手房源拥有“相似”的房源核验码，实际上并未在官方渠道进行过房    源核验。
-
-因此，本平台推出“二手房房源验真”，提供房源核验码查询服务，若房源核验码为真，则会显示该房源核验码下的真房屋信息以供大众核对。
-
-</text>
+      <text>此前，《关于加强房地产经纪管理的实施意见》对存量房买卖网签手续的流程做出了详细规定，无论是当事人自行协商成交还是委托经纪机构，都必须有“房源核验”这一步骤，即通过存量房买卖网上签约备案系统进行房源核验、并生成房源核验码。平台将及时更新已核验房源的状态信息，并根据状态变化情况限制其交易，确保出售房源的真实可靠。</text>
+      <text style="margin-top: 16rpx;">但目前互联网上主要存在两种“欺骗性”挂牌行为：</text>
+      <text style="margin-top: 12rpx;">一、 互联网上的二手房源拥有真实的房源核验码，但其下的房屋并非真实房屋信息。</text>
+      <text style="margin-top: 12rpx;">二、 互联网上的二手房源拥有“相似”的房源核验码，实际上并未在官方渠道进行过房源核验。</text>
+      <text style="margin-top: 20rpx;">因此，本平台推出“二手房房源验真”，提供房源核验码查询服务，若房源核验码为真，则会显示该房源核验码下的真房屋信息以供大众核对。</text>
     </view>
-    
   </view>
 </view>

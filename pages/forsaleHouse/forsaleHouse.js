@@ -17,20 +17,15 @@ Page({
         LP_id: 0,
 
         loupan_details: [
-            { label: '楼盘名称:', value: 'projectName' },
-            { label: '房屋性质：', value: 'propertyType' },
-            { label: '装修情况：', value: 'decorationStandard' },
-            { label: '容积率：', value: 'plotRatio' },
-            { label: '绿地率：', value: 'greeneryRate' },
-            { label: '占地面积：', value: 'floorSpace' },
-            { label: '总建筑面积：', value: 'totalConstructionArea' },
-            { label: '总户数：', value: 'totalHouseholds' },
-            { label: '物业费：', value: 'propertyFee' },
-            { label: '物业公司：', value: 'propertyCompany' },
-            { label: '项目公司：', value: 'projectCompany' },
-            { label: '竣工时间：', value: 'completionYear' },
-            { label: '交付时间：', value: 'deliveryDate' },
-            { label: '周边配套：', value: 'surroundingInfo' }
+            { label: '绿化率:', value: 'greeneryRate' },
+            { label: '容积率:', value: 'plotRatio' },
+            { label: '占地面积:', value: 'floorSpace' },
+            { label: '总建筑面积:', value: 'totalConstructionArea' },
+            { label: '竣工年份:', value: 'completionYear' },
+            { label: '总户数:', value: 'totalHouseholds' },
+            { label: '物业公司:', value: 'propertyCompany' },
+            { label: '物业费:', value: 'propertyFee' },
+            { label: '产权年限:', value: 'propertyRightYears' }
         ],
         FloorInfo: {},
         showNoDataHint: true,
@@ -130,6 +125,18 @@ Page({
                 processedData = { ...res.data.data };
 
                 // 为特定字段添加单位，但保留空值检查
+                if (processedData.greeneryRate && processedData.greeneryRate !== '--') {
+                    processedData.greeneryRate = processedData.greeneryRate + '%';
+                } else {
+                    processedData.greeneryRate = '暂无';
+                }
+
+                if (processedData.plotRatio && processedData.plotRatio !== '--') {
+                    processedData.plotRatio = processedData.plotRatio + '%';
+                } else {
+                    processedData.plotRatio = '暂无';
+                }
+
                 if (processedData.floorSpace && processedData.floorSpace !== '--') {
                     processedData.floorSpace = processedData.floorSpace + '㎡';
                 } else {
@@ -142,28 +149,28 @@ Page({
                     processedData.totalConstructionArea = '暂无';
                 }
 
+                if (processedData.completionYear && processedData.completionYear !== '--') {
+                    processedData.completionYear = processedData.completionYear + '年';
+                } else {
+                    processedData.completionYear = '暂无';
+                }
+
+                if (processedData.totalHouseholds && processedData.totalHouseholds !== '--') {
+                    processedData.totalHouseholds = processedData.totalHouseholds + '套';
+                } else {
+                    processedData.totalHouseholds = '暂无';
+                }
+
                 if (processedData.propertyFee && processedData.propertyFee !== '--') {
-                    processedData.propertyFee = processedData.propertyFee + '元/㎡·月';
+                    processedData.propertyFee = processedData.propertyFee + '元/月';
                 } else {
                     processedData.propertyFee = '暂无';
                 }
 
-                if (processedData.plotRatio && processedData.plotRatio !== '--') {
-                    processedData.plotRatio = processedData.plotRatio + '%';
+                if (processedData.propertyRightYears && processedData.propertyRightYears !== '--') {
+                    processedData.propertyRightYears = processedData.propertyRightYears + '年';
                 } else {
-                    processedData.plotRatio = '暂无';
-                }
-
-                if (processedData.greeneryRate && processedData.greeneryRate !== '--') {
-                    processedData.greeneryRate = processedData.greeneryRate + '%';
-                } else {
-                    processedData.greeneryRate = '暂无';
-                }
-
-                if (processedData.totalHouseholds && processedData.totalHouseholds !== '--') {
-                    processedData.totalHouseholds = processedData.totalHouseholds + '户';
-                } else {
-                    processedData.totalHouseholds = '暂无';
+                    processedData.propertyRightYears = '暂无';
                 }
             }
 

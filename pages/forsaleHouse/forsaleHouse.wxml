@@ -48,8 +48,8 @@
 
             <view class="container_price">
                 <view class="info-item_price">
-                    <view class="value">{{baseInfo.sitePriceRange || "--"}}元/m²</view>
-                    <view class="label">案场价格</view>
+                    <view class="value">{{baseInfo.referencePrice || "--"}}元/m²</view>
+                    <view class="label">参考价格</view>
                 </view>
 
                 <view class="info-item_price">
@@ -58,8 +58,8 @@
                 </view>
 
                 <view class="info-item_price">
-                    <view class="value">{{baseInfo.referencePrice || '--'}}元/m²</view>
-                    <view class="label">备案均价</view>
+                    <view class="value">{{baseInfo.decorationStandard || '暂无'}}</view>
+                    <view class="label">装修标准</view>
                 </view>
             </view>
 
@@ -69,10 +69,6 @@
                 <van-row>
                     <van-col span="8" class="info-label">建筑类型</van-col>
                     <van-col span="14" offset="2" class="info-value">{{baseInfo.propertyType || '暂无'}}</van-col>
-                </van-row>
-                <van-row>
-                    <van-col span="8" class="info-label">装修标准</van-col>
-                    <van-col span="14" offset="2" class="info-value">{{baseInfo.decorationStandard || '暂无'}}</van-col>
                 </van-row>
                 <van-row>
                     <van-col span="8" class="info-label">开发商</van-col>
@@ -138,73 +134,73 @@
             </van-row>
         </view>
 
-          <view class="loupan_intro">
+        <view class="loupan_intro">
             <text class="loupan_tit">销售信息</text>
             <t-divider />
             <van-row>
-              <van-col span="9" class="info-label">备案编号：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.enterpriseNum || "暂无"}}
-              </van-col>
-          </van-row>
+                <van-col span="9" class="info-label">备案编号：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.enterpriseNum || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">企业名称：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.enterpriseName || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">企业名称：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.enterpriseName || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">联系电话：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.enterprisePhone || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">联系电话：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.enterprisePhone || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">企业地址：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.enterpriseAddress || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">企业地址：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.enterpriseAddress || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">法人名称：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.corporateName || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">法人名称：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.corporateName || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">管理人姓名：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.caretakerName || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">管理人姓名：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.caretakerName || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <van-row>
-              <van-col span="9" class="info-label">营业执照编号：</van-col>
-              <van-col span="14" offset="1" class="info-value">
-                  {{enterpriseInfo.licenseNum || "暂无"}}
-              </van-col>
-          </van-row>
+            <van-row>
+                <van-col span="9" class="info-label">营业执照编号：</van-col>
+                <van-col span="14" offset="1" class="info-value">
+                    {{enterpriseInfo.licenseNum || "暂无"}}
+                </van-col>
+            </van-row>
 
-          <!-- 营业执照照片展示 -->
-          <view class="license-img-container" wx:if="{{enterpriseInfo.licenseImg}}">
-              <text span="9" class="info-label">营业执照照片：</text>
-              <view class="license-img-wrapper">
-                  <image class="license-img" src="{{enterpriseInfo.licenseImg}}" mode="widthFix"
-                      bindtap="previewLicenseImage" data-url="{{enterpriseInfo.licenseImg}}"></image>
-              </view>
-          </view>
+            <!-- 营业执照照片展示 -->
+            <view class="license-img-container" wx:if="{{enterpriseInfo.licenseImg}}">
+                <text span="9" class="info-label">营业执照照片：</text>
+                <view class="license-img-wrapper">
+                    <image class="license-img" src="{{enterpriseInfo.licenseImg}}" mode="widthFix"
+                        bindtap="previewLicenseImage" data-url="{{enterpriseInfo.licenseImg}}"></image>
+                </view>
+            </view>
 
-          <view class="license-img-container" wx:else>
-              <text class="info-label">营业执照照片：</text>
-              <view class="license-img-wrapper">
-                  <text class="no-license-img">暂无营业执照照片</text>
-              </view>
-          </view>
+            <view class="license-img-container" wx:else>
+                <text class="info-label">营业执照照片：</text>
+                <view class="license-img-wrapper">
+                    <text class="no-license-img">暂无营业执照照片</text>
+                </view>
+            </view>
         </view>
     </block>
 

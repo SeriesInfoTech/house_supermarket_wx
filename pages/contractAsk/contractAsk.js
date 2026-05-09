@@ -24,6 +24,10 @@ Page({
         {label: '坐落位置：', value:'location'},
         {label: '合同状态：', value:'status'},
         
+    ],
+    previewImages: [
+      'https://minio.hnssyin.cn/res/20260509/ee0b0f9a9d0f4d1899ddb35a8bbee3d1.jpg',
+      'https://minio.hnssyin.cn/res/20260509/361a32d06a4d4b17980fb4aef921f8ee.png'
     ]
   },
   handleQuery(){
@@ -56,7 +60,14 @@ Page({
     this.setData({
         contractNumber: e.detail.value
     });
-},
+  },
+  previewImage(e) {
+    const url = e.currentTarget.dataset.url;
+    wx.previewImage({
+      urls: this.data.previewImages,
+      current: url
+    });
+  },
   /**
    * 生命周期函数--监听页面加载
    */

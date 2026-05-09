@@ -3,11 +3,11 @@
 <view class="container">
   <view class="contract-theme">
     <view class="section">
-      <text class="title">备案合同查询：</text>
+      <text class="title">备案合同查询</text>
     </view>
     <view class="input-item">
       <text class="label">合同编号：</text>
-      <input class="input" placeholder="合同编号" value="{{contractNumber}}" bindinput="onInputChange"/>
+      <input class="input" placeholder="合同编号" value="{{contractNumber}}" bindinput="onInputChange" />
     </view>
     <!-- <view class="input-item">
       <text class="label">买受人姓名：</text>
@@ -16,43 +16,45 @@
     <view class="button-container">
       <button class="query-button" bind:tap="handleQuery">查询</button>
     </view>
-    
 
-     
-      <view class="result-content" wx:if="{{pid !== 0}}">
-        <view class="guapai_xinx">
+    <view class="result-content" wx:if="{{pid !== 0}}">
+      <view class="guapai_xinx">
         <text>合同信息</text>
         <t-divider />
 
         <t-row wx:for="{{dataList}}" wx:key="label">
-            <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">{{item.label}}</t-col>
+          <t-col span="9" t-class="dark" class="info-label" style="color: #888888;">{{item.label}}</t-col>
 
-            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:if="{{item.label === '合同状态：'}}">{{contractInfo[item.value] === 0? '草稿': contractInfo[item.value] === 1? '生效': contractInfo[item.value] === 2? '终止': '暂无'}}</t-col>
+          <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;"
+            wx:if="{{item.label === '合同状态：'}}">{{contractInfo[item.value] === 0? '草稿': contractInfo[item.value] === 1?
+            '生效': contractInfo[item.value] === 2? '终止': '暂无'}}</t-col>
 
-    
-            <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;" wx:else>{{contractInfo[item.value]}}</t-col>
+
+          <t-col span="14" offset="1" t-class="light" class="info-value" style="color: #777777;"
+            wx:else>{{contractInfo[item.value]}}</t-col>
         </t-row>
 
 
-    </view>
-        
-
       </view>
 
-    
+
+    </view>
+
+
   </view>
   <view class="notes">
     <view class="notes-title">
-      <image src="https://img.js.design/assets/img/67e6510e07c4c2e467f8b382.png#4edd6c89a0fa5be96f85bc2dc2f3e487" mode=""/>
       <text>注:</text>
     </view>
     <view class="notes-item">
       <text>① 合同编号：指新房（预）销售合同签订及网上备案后自动生成的一串编号，购房者可以翻开自己手上的新房（预）销售合同，如下图：</text>
-      <image src="" mode=""/>
+      <image src="https://minio.hnssyin.cn/res/20260509/ee0b0f9a9d0f4d1899ddb35a8bbee3d1.jpg" mode="widthFix"
+        bindtap="previewImage" data-url="https://minio.hnssyin.cn/res/20260509/ee0b0f9a9d0f4d1899ddb35a8bbee3d1.jpg" />
     </view>
     <view class="notes-item">
       <text>②主购房人：指新房（预）销售合同中有两人（含）以上一起购买时，主购房人的名应该是合同中买受人一栏第一个购房者的姓名。购房者可以翻开自己手上的新房（预）销售合同，如下图：</text>
-      <image src="" mode=""/>
+      <image src="https://minio.hnssyin.cn/res/20260509/361a32d06a4d4b17980fb4aef921f8ee.png" mode="widthFix"
+        bindtap="previewImage" data-url="https://minio.hnssyin.cn/res/20260509/361a32d06a4d4b17980fb4aef921f8ee.png" />
     </view>
   </view>
 </view>
