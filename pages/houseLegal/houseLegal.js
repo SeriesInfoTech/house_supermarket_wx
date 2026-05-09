@@ -80,8 +80,24 @@ async loadHouseData() {
     const res = await request('/res/houseahinfo/page', this.data.houseDate, 'GET');
     console.log(this.data.houseDate);
     console.log(res.data.list);
+    const processedHouses = (res.data.list || []).map(item => {
+      let processedItem = {...item};
+      
+      // 统一处理houseType
+      if (!processedItem.houseType || processedItem.houseType === 'null' || processedItem.houseType === null) {
+        processedItem.houseType = '';
+      }
+      
+      // 统一处理type
+      if (!processedItem.type && processedItem.type !== 0) {
+        processedItem.type = 0;
+      }
+      
+      return processedItem;
+    });
+    
     this.setData({
-      houses: res.data.list || []  
+      houses: processedHouses
     });
     console.log(this.data.houses);
   } catch (error) {

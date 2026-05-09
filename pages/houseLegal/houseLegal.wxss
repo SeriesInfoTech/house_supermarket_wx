@@ -113,8 +113,8 @@
   padding-left: 10rpx;
 }
 .house-img image {
-  width: 100%;
-  height: 100%;
+  width: 300rpx;
+  height: 200rpx;
   border-radius:30rpx;
 }
 .house-status-tag {

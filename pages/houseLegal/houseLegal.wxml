@@ -50,21 +50,20 @@
     <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/foreclosure/foreclosure?house_id={{item.id}}">
       <view class="house-img">
         <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
-        <view class="house-status-tag {{auctionTypeMap[item.auction_type] === '一拍'? 'tag-green' : 'tag-orange'}}">
-          {{auctionTypeMap[item.auction_type] ? auctionTypeMap[item.auction_type] : '未知'}}
+        <view class="house-status-tag tag-orange">
+          未知
         </view>
       </view>
       <view class="house-info">
-        <text class="house-name">{{item.estateName}}</text>
+        <text class="house-name">{{item.estateName || '暂无'}}</text>
         <view class="house-location">
-          <text>{{item.address}}</text> | <text>建面{{item.area}}㎡</text>
+          <text>{{item.address || '暂无'}}</text> | <text>建面{{item.area || 0}}㎡</text>
         </view>
-        <!-- <text class="house-company">检验码:{{item.checkCode}}</text> -->
-        <text class="house-price">起拍价：￥<text>{{item.startPrice}}</text>万元</text>
-        <text class="house-origin">开拍时间：{{item.startTime}}</text>
+        <text class="house-price">起拍价：<text>¥{{item.startPrice || 0}}</text>万元</text>
+        <text class="house-origin">开拍时间：{{item.startTime || '暂无'}}</text>
         <view class="house-tags">
-          <view class="tag {{item.houseType === '一居室'? 'tag-blue' : 'tag-orange'}}">{{item.houseType}}</view>
-          <view class="tag {{typeMap[item.type] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{typeMap[item.type] ? typeMap[item.type] : '未知'}}</view>
+          <view class="tag tag-blue" wx:if="{{item.houseType && item.houseType !== 'null' && item.houseType.length > 0}}">{{item.houseType}}</view>
+          <view class="tag tag-purple">未知</view>
         </view>
       </view>
     </navigator>
