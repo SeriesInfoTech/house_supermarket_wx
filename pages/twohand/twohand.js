@@ -37,21 +37,24 @@ Page({
     // 获取二手房信息
     async getTwoInfo() {
         try {
-            // 修改接口地址与Vue文件保持一致
             const res = await request({
                 url: `/res/houseshinfo/${this.house_id}`,
                 method: 'GET'
             })
 
-            console.log(res.data.data.typeImg);
+            const data = res.data.data || {};
+            console.log('二手房详情:', data);
+            console.log('户型图列表 typeImg:', data.typeImg);
+            
             this.setData({
-                TwoHandInfo: res.data.data || {},  // 添加默认值处理
-                TwoHandImage: res.data.data?.previewImg || [],
-                headImg: res.data.data.broker?.photoUrl,
+                TwoHandInfo: data,
+                TwoHandImage: data.previewImg || [],
+                houseTypeImages: data.typeImg || [],
+                houseTypeInfo: {},
+                roomtype: data.type || ''
             })
         } catch (error) {
             console.log(error);
-            // 错误处理，设置默认空对象
             this.setData({
                 TwoHandInfo: {}
             });
@@ -180,7 +183,6 @@ Page({
     onLoad(options) {
         this.house_id = options.house_id || ""
         this.getTwoInfo()
-        this.getImage()
         this.getQrCode()
         this.getEnterpriseInfo()
     },
