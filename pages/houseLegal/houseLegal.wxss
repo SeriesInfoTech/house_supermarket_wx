@@ -114,7 +114,7 @@
 }
 .house-img image {
   width: 300rpx;
-  height: 200rpx;
+  height: 220rpx;
   border-radius:30rpx;
 }
 .house-status-tag {
