@@ -1,0 +1,83 @@
+<view class="page">
+    <!-- 顶部标签栏 -->
+    <view class="tabs">
+        <view
+            class="tab-item {{activeTab === index ? 'active' : ''}}"
+            wx:for="{{tabs}}"
+            wx:key="index"
+            data-index="{{index}}"
+            bindtap="switchTab"
+        >
+            <text>{{item.name}}</text>
+        </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view class="list-container">
+        <view class="favorite-item" wx:for="{{favoriteList}}" wx:key="id">
+            <view class="item-content" data-item="{{item}}" bindtap="navigateToDetail">
+                <!-- 图片区域 -->
+                <view class="item-image" wx:if="{{item.projectImg || item.previewImgS}}">
+                    <image
+                        src="{{item.projectImg || item.previewImgS}}"
+                        mode="aspectFill"
+                    ></image>
+                    <view class="type-badge {{item.projectType == 1 ? 'badge-onsale' : item.projectType == 2 ? 'badge-commercial' : 'badge-second'}}">
+                        {{item.projectType == 1 ? '在售' : item.projectType == 2 ? '商品房' : '二手'}}
+                    </view>
+                </view>
+                <view class="item-image placeholder" wx:else>
+                    <text class="placeholder-text">暂无图片</text>
+                    <view class="type-badge {{item.projectType == 1 ? 'badge-onsale' : item.projectType == 2 ? 'badge-commercial' : 'badge-second'}}">
+                        {{item.projectType == 1 ? '在售' : item.projectType == 2 ? '商品房' : '二手'}}
+                    </view>
+                </view>
+
+                <!-- 信息区域 -->
+                <view class="item-info">
+                    <text class="item-name">{{item.projectName || item.houseName || '暂无名称'}}</text>
+                    <view class="item-row" wx:if="{{item.mainHouseType || item.type}}">
+                        <text class="item-label">户型：</text>
+                        <text class="item-value">{{item.mainHouseType || item.type || '暂无'}}</text>
+                    </view>
+                    <view class="item-row" wx:if="{{item.projectAddress || item.houseAddress}}">
+                        <text class="item-label">地址：</text>
+                        <text class="item-value address">{{item.projectAddress || item.houseAddress || '暂无'}}</text>
+                    </view>
+                    <view class="item-price-row">
+                        <text class="item-price" wx:if="{{item.referenceValue || item.price || item.totalPrice}}">
+                            {{item.referenceValue || item.price || item.totalPrice}}{{item.projectType == 1 ? '元/m²' : item.projectType == 2 ? '元/m²' : '万'}}
+                        </text>
+                        <text class="item-price" wx:else>价格暂无</text>
+                        <view class="remove-btn" catchtap="removeFavorite" data-item="{{item}}">
+                            <text>取消收藏</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <!-- 加载状态 -->
+        <view class="loading-container" wx:if="{{loading}}">
+            <view class="loading-spinner"></view>
+            <text class="loading-text">加载中...</text>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-container" wx:if="{{favoriteList.length === 0 && !loading}}">
+            <text class="empty-icon">❤️</text>
+            <text class="empty-text">暂无收藏</text>
+            <text class="empty-hint">去首页看看感兴趣的房源吧</text>
+        </view>
+
+        <!-- 加载更多 -->
+        <view class="loading-more" wx:if="{{loadingMore}}">
+            <text>正在加载更多...</text>
+        </view>
+
+        <!-- 没有更多 -->
+        <view class="no-more" wx:if="{{favoriteList.length > 0 && !hasMore && !loadingMore}}">
+            <text>已显示全部收藏 (共{{total}}条)</text>
+        </view>
+    </view>
+</view>

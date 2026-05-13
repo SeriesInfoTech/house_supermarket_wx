@@ -188,7 +188,7 @@ Page({
             method: 'GET',
             data: {
                 projectId: this.house_id,
-                projectType: 2
+                projectType: 3
             }
         }).then(res => {
             if (res.data.code === 0) {
@@ -211,7 +211,7 @@ Page({
             method: 'PUT',
             data: {
                 projectId: this.house_id,
-                projectType: 2,
+                projectType: 3,
                 userId: this.data.userId || 0
             }
         }).then(res => {
@@ -232,7 +232,7 @@ Page({
             method: 'PUT',
             data: {
                 projectIds: [this.house_id],
-                projectType: 2
+                projectType: 3
             }
         }).then(res => {
             if (res.data.code === 0) {

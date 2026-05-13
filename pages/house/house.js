@@ -6,8 +6,8 @@ Page({
      * 页面的初始数据
      */
     data: {
-        // 基础信息
-        house_id: '',
+        // 基础信息                                      
+        house_id: '',                         
         qrCodeImage: '',
         isCollect: true,
         houseImages: [],
