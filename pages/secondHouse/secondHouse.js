@@ -51,6 +51,12 @@ Page({
       1: '办公',
       2:'商业'
     },
+    favoriteImages: {
+      collected: 'https://minio.hnssyin.cn/res/20260512/2bb58d6b5a3a4cf1a4460d1765646465.png',
+      uncollected: 'https://minio.hnssyin.cn/res/20260512/bac3f6a655494ad9bfd4d284e759189e.png'
+    },
+    favoriteMap: {},
+    userId: null,
     
   },
   
@@ -86,6 +92,7 @@ async loadHouseData() {
       houses: res.data.list || []  
     });
     console.log(this.data.houses);
+    this.checkFavorites();
   } catch (error) {
     console.error('获取房源数据失败:', error)
     wx.showToast({
@@ -93,6 +100,92 @@ async loadHouseData() {
       icon: 'none'
     })
   } 
+},
+
+checkFavorites() {
+  const houses = this.data.houses;
+  const favoriteMap = {};
+  houses.forEach(item => {
+    this.checkFavoriteStatus(item.id, (isFavorite) => {
+      favoriteMap[item.id] = isFavorite;
+      this.setData({ favoriteMap });
+    });
+  });
+},
+
+checkFavoriteStatus(houseId, callback) {
+  request({
+    url: '/sys/favorite/isFavorite',
+    method: 'GET',
+    data: {
+      projectId: houseId,
+      projectType: 2
+    }
+  }).then(res => {
+    if (res.data.code === 0) {
+      callback(res.data.data);
+    } else {
+      callback(false);
+    }
+  }).catch(() => {
+    callback(false);
+  });
+},
+
+toggleFavorite(e) {
+  const houseId = e.currentTarget.dataset.id;
+  const isFavorite = this.data.favoriteMap[houseId];
+  
+  if (isFavorite) {
+    this.removeFavorite(houseId);
+  } else {
+    this.addFavorite(houseId);
+  }
+},
+
+addFavorite(houseId) {
+  request({
+    url: '/sys/favorite/add',
+    method: 'PUT',
+    data: {
+      projectId: houseId,
+      projectType: 2,
+      userId: this.data.userId || 0
+    }
+  }).then(res => {
+    if (res.data.code === 0) {
+      wx.showToast({ title: '收藏成功', icon: 'success' });
+      const favoriteMap = { ...this.data.favoriteMap };
+      favoriteMap[houseId] = true;
+      this.setData({ favoriteMap });
+    } else {
+      wx.showToast({ title: res.data.msg || '收藏失败', icon: 'none' });
+    }
+  }).catch(() => {
+    wx.showToast({ title: '收藏失败', icon: 'none' });
+  });
+},
+
+removeFavorite(houseId) {
+  request({
+    url: '/sys/favorite/delete',
+    method: 'PUT',
+    data: {
+      projectIds: [houseId],
+      projectType: 2
+    }
+  }).then(res => {
+    if (res.data.code === 0) {
+      wx.showToast({ title: '已取消收藏', icon: 'success' });
+      const favoriteMap = { ...this.data.favoriteMap };
+      favoriteMap[houseId] = false;
+      this.setData({ favoriteMap });
+    } else {
+      wx.showToast({ title: res.data.msg || '取消失败', icon: 'none' });
+    }
+  }).catch(() => {
+    wx.showToast({ title: '取消失败', icon: 'none' });
+  });
 },
 
 onAreaChange(e){

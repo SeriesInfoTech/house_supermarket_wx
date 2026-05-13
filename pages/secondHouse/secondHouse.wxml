@@ -48,23 +48,27 @@
 
   <!-- 房源列表 -->
   <view class="house-list">
-    <navigator class="house-item" wx:for="{{houses}}" wx:key="index" url="/pages/twohand/twohand?house_id={{item.id}}">
-      <view class="house-img">
-        <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
-      </view>
-      <view class="house-info">
-        <text class="house-name">{{item.houseName}}</text>
-        <view class="house-location">
-          <text>{{item.type}}</text> | <text>建面{{item.totalArea}}㎡</text>
+    <view class="house-item" wx:for="{{houses}}" wx:key="index">
+      <navigator class="house-item-left" url="/pages/twohand/twohand?house_id={{item.id}}">
+        <view class="house-img">
+          <image src="{{item.previewImg[0]}}" mode="aspectFill"></image>
         </view>
-        <text class="house-company">检验码:{{item.verificationCode}}</text>
-        <text class="house-price">总价：￥<text>{{item.totalPrice}}</text>万元</text>
-        <!-- <text class="house-origin">房东：{{item.name}}</text> -->
-        <view class="house-tags">
-          <view class="tag {{item.type === '三居室'? 'tag-blue' : 'tag-orange'}}">{{item.type}}</view>
-          <view class="tag {{purposeMap[item.purposes] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{purposeMap[item.purposes]}}</view>
+        <view class="house-info">
+          <text class="house-name">{{item.houseName}}</text>
+          <view class="house-location">
+            <text>{{item.type}}</text> | <text>建面{{item.totalArea}}㎡</text>
+          </view>
+          <text class="house-company">检验码:{{item.verificationCode}}</text>
+          <text class="house-price">总价：￥<text>{{item.totalPrice}}</text>万元</text>
+          <view class="house-tags">
+            <view class="tag {{item.type === '三居室'? 'tag-blue' : 'tag-orange'}}">{{item.type}}</view>
+            <view class="tag {{purposeMap[item.purposes] === '住宅'? 'tag-yellow' : 'tag-purple'}}">{{purposeMap[item.purposes]}}</view>
+          </view>
         </view>
+      </navigator>
+      <view class="favorite-icon" catchtap="toggleFavorite" data-id="{{item.id}}">
+        <image src="{{favoriteMap[item.id] ? favoriteImages.collected : favoriteImages.uncollected}}" mode="aspectFit"></image>
       </view>
-    </navigator>
+    </view>
   </view>
 </view>

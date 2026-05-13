@@ -98,6 +98,27 @@ page {
   /* 图标高度 */
 }
 
+/* 收藏图标 */
+.favorite-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.favorite-icon image {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.house-code-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .house-code {
   font-size: 20rpx;
   color: #666;
@@ -791,10 +812,10 @@ page {
 }
 
 .filter-row {
-  display:flex;
-  align-items:baseline;
-  gap:20rpx;
-  margin-bottom:10rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 20rpx;
+  margin-bottom: 10rpx;
 }
 
 .filter-label {
@@ -802,7 +823,6 @@ page {
   color: #666;
   white-space: nowrap;
 }
-
 
 .picker {
   font-size: 26rpx;
@@ -874,7 +894,6 @@ page {
 
 /* 响应式调整 */
 @media (max-width: 480px) {
-
   .picker {
     margin-right: 0;
     flex: 1;
@@ -976,6 +995,6 @@ page {
   color: #999;
 }
 
-.license-img-container .info-label{
+.license-img-container .info-label {
   margin: 10rpx 0;
 }

@@ -98,13 +98,33 @@
   flex-direction: column;
 }
 .house-item {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
   background-color: #fff;
   border-radius: 10px;
   margin-bottom: 10px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.house-item-left {
+  display: flex !important;
+  flex: 1 !important;
+}
+
+.favorite-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.favorite-icon image {
+  width: 48rpx;
+  height: 48rpx;
 }
 .house-img {
   width: 320rpx;

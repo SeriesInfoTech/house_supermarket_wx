@@ -1,6 +1,6 @@
 // pages/twohand/twohand.js
 import { Toast } from 'tdesign-miniprogram';
-import { request } from "../../request/index";
+import { baseUrl, request } from "../../request/index";
 
 Page({
     /**
@@ -31,7 +31,7 @@ Page({
         // 二维码
         qrCodeImage: '',
         // 经纪人信息
-        getBrokerAndAgencyById:''
+        getBrokerAndAgencyById: ''
     },
 
     // 获取二手房信息
@@ -45,7 +45,7 @@ Page({
             const data = res.data.data || {};
             console.log('二手房详情:', data);
             console.log('户型图列表 typeImg:', data.typeImg);
-            
+
             this.setData({
                 TwoHandInfo: data,
                 TwoHandImage: data.previewImg || [],
@@ -94,30 +94,28 @@ Page({
     },
 
     //获取经济人信息的方法
-        async getEnterpriseInfo() {
-          try {
-              const res = await request({
-                  url: `/res/houseshinfo/getBrokerAndAgencyById/${this.house_id}`,
-                  method: 'GET'
-              });
-  
-              if (res.data.code === 0 && res.data.data) {
-                  this.setData({
+    async getEnterpriseInfo() {
+        try {
+            const res = await request({
+                url: `/res/houseshinfo/getBrokerAndAgencyById/${this.house_id}`,
+                method: 'GET'
+            });
+
+            if (res.data.code === 0 && res.data.data) {
+                this.setData({
                     getBrokerAndAgencyById: res.data.data
-                  });
-              }
-          } catch (error) {
-              console.log('获取企业信息失败:', error);
-          }
-      },
+                });
+            }
+        } catch (error) {
+            console.log('获取企业信息失败:', error);
+        }
+    },
 
     // 获取二维码的方法
     async getQrCode() {
         try {
             // 构造二维码图片的URL
-            const qrCodeUrl = `http://10.104.0.106:18040/res/sema/code/generate/2/${this.house_id}`;
-            // const qrCodeUrl = `https://res.hnssyin.cn/res/sema/code/generate/2/${this.house_id}`;
-            // const qrCodeUrl = `http://10.102.197.97:8080/res/sema/code/generate/2/${this.house_id}`;
+            const qrCodeUrl = `${baseUrl}/res/sema/code/generate/2/${this.house_id}`;
 
             // 使用setData更新页面数据
             this.setData({
