@@ -13,7 +13,7 @@ Page({
         tabs: [
             { name: '全部', projectType: '' },
             { name: '在售', projectType: '1' },
-            { name: '商品房', projectType: '2' },
+            { name: '预售', projectType: '2' },
             { name: '二手房', projectType: '3' }
         ],
         currentProjectType: ''

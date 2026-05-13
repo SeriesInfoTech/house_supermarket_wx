@@ -120,7 +120,7 @@ Page({
             method: 'GET',
             data: {
                 projectId: this.house_id,
-                projectType: 1
+                projectType: 2
             }
         }).then(res => {
             if (res.data.code === 0) {
@@ -143,7 +143,7 @@ Page({
             method: 'PUT',
             data: {
                 projectId: this.house_id,
-                projectType: 1,
+                projectType: 2,
                 userId: this.data.userId || 0
             }
         }).then(res => {
