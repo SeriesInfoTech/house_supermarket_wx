@@ -38,6 +38,25 @@ page {
   box-shadow: 1rpx 1rpx 15rpx #ddd;
   padding: 30rpx;
   margin: 20rpx 30rpx 30rpx 30rpx;
+  position: relative;
+}
+
+/* 收藏图标 */
+.favorite-icon {
+  position: absolute;
+  right: 30rpx;
+  bottom: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.favorite-icon image {
+  width: 60rpx;
+  height: 60rpx;
 }
 
 /* 房产信息 */
@@ -49,13 +68,9 @@ page {
 /* 房产名称和图标的外层容器 */
 .house-name-container {
   display: flex;
-  /* 启用 flex 布局 */
   justify-content: space-between;
-  /* 左右对齐 */
   align-items: center;
-  /* 垂直居中对齐 */
   padding: 0 30rpx 0 0;
-  /* 左右内边距，确保距离一致 */
   margin-bottom: 20rpx;
 }
 
@@ -71,21 +86,15 @@ page {
 /* 图标容器 */
 .action-icons {
   display: flex;
-  /* 图标水平排列 */
   align-items: center;
-  /* 垂直居中对齐 */
   gap: 20rpx;
-  /* 图标之间的间距 */
 }
 
 /* 单个图标容器 */
 .icon-placeholder {
   width: 40rpx;
-  /* 图标容器宽度 */
   height: 40rpx;
-  /* 图标容器高度 */
   display: flex;
-  /* 确保图标居中 */
   align-items: center;
   justify-content: center;
 }
@@ -93,24 +102,7 @@ page {
 /* 图标 */
 .icon-placeholder image {
   width: 36rpx;
-  /* 图标宽度 */
   height: 36rpx;
-  /* 图标高度 */
-}
-
-/* 收藏图标 */
-.favorite-icon {
-  width: 60rpx;
-  height: 60rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.favorite-icon image {
-  width: 60rpx;
-  height: 60rpx;
 }
 
 .house-code-row {

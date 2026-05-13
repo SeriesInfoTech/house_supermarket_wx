@@ -105,6 +105,12 @@
                 </view>
                 <text class="address-text">{{TwoHandInfo.address || '暂无'}}</text>
             </navigator>
+
+            <!-- 收藏图标 -->
+            <view class="favorite-icon" catchtap="toggleFavorite">
+                <image src="{{isFavorite ? favoriteImages.collected : favoriteImages.uncollected}}" mode="aspectFit">
+                </image>
+            </view>
         </view>
 
     </view>
@@ -203,23 +209,28 @@
 
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">用户名</t-col>
-            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.userName || "暂无"}}</t-col>
+            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.userName ||
+                "暂无"}}</t-col>
         </t-row>
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">所属公司名称</t-col>
-            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.agencyName || "暂无"}}</t-col>
+            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.agencyName ||
+                "暂无"}}</t-col>
         </t-row>
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">所属公司备案编号</t-col>
-            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.agencyNum || '暂无'}}</t-col>
+            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.agencyNum ||
+                '暂无'}}</t-col>
         </t-row>
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">真实姓名</t-col>
-            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.realName || '暂无'}}</t-col>
+            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.realName ||
+                '暂无'}}</t-col>
         </t-row>
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">联系电话</t-col>
-            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.brokerPhone || '暂无'}}</t-col>
+            <t-col span="10" offset="3" t-class="light" class="info-value">{{getBrokerAndAgencyById.brokerPhone ||
+                '暂无'}}</t-col>
         </t-row>
         <t-row>
             <t-col span="10" t-class="dark" class="info-label" style="color: #888888;">从业证号</t-col>

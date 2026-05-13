@@ -11,7 +11,13 @@ Page({
         qrCodeImage: '',
         isCollect: true,
         houseImages: [],
-        baseInfo: {}, // 项目基本信息
+        baseInfo: {},
+        favoriteImages: {
+            collected: 'https://minio.hnssyin.cn/res/20260512/2bb58d6b5a3a4cf1a4460d1765646465.png',
+            uncollected: 'https://minio.hnssyin.cn/res/20260512/bac3f6a655494ad9bfd4d284e759189e.png'
+        },
+        isFavorite: false,
+        userId: null,
         loupanInfo: {},
         buildingHousesInfo: {}, //楼栋下所有房源信息
         maxDisplayHouses: 50, // 限制最大显示房源数
@@ -1746,7 +1752,8 @@ Page({
             this.getUserPageInfo(),
             this.getQrCode(),
             this.getProjectDynamic(),
-            this.getEnterpriseInfo()
+            this.getEnterpriseInfo(),
+            this.checkFavoriteStatus()
         ]).catch(error => {
             console.error("部分数据获取失败:", error);
         });
@@ -1763,6 +1770,70 @@ Page({
             buildings: this.data.buildings,
             buildingKeyMap: this.data.buildingKeyMap,
             allFloorData: this.data.allFloorData
+        });
+    },
+
+    checkFavoriteStatus() {
+        request({
+            url: '/sys/favorite/isFavorite',
+            method: 'GET',
+            data: {
+                projectId: this.house_id,
+                projectType: 1
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                this.setData({ isFavorite: res.data.data });
+            }
+        }).catch(() => { });
+    },
+
+    toggleFavorite() {
+        if (this.data.isFavorite) {
+            this.removeFavorite();
+        } else {
+            this.addFavorite();
+        }
+    },
+
+    addFavorite() {
+        request({
+            url: '/sys/favorite/add',
+            method: 'PUT',
+            data: {
+                projectId: this.house_id,
+                projectType: 1,
+                userId: this.data.userId || 0
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                wx.showToast({ title: '收藏成功', icon: 'success' });
+                this.setData({ isFavorite: true });
+            } else {
+                wx.showToast({ title: res.data.msg || '收藏失败', icon: 'none' });
+            }
+        }).catch(() => {
+            wx.showToast({ title: '收藏失败', icon: 'none' });
+        });
+    },
+
+    removeFavorite() {
+        request({
+            url: '/sys/favorite/delete',
+            method: 'PUT',
+            data: {
+                projectIds: [this.house_id],
+                projectType: 1
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                wx.showToast({ title: '已取消收藏', icon: 'success' });
+                this.setData({ isFavorite: false });
+            } else {
+                wx.showToast({ title: res.data.msg || '取消失败', icon: 'none' });
+            }
+        }).catch(() => {
+            wx.showToast({ title: '取消失败', icon: 'none' });
         });
     },
 

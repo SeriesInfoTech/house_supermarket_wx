@@ -173,6 +173,24 @@ page {
   box-shadow: 1rpx 1rpx 15rpx #ddd;
   padding: 30rpx;
   margin: 20rpx 30rpx 0 30rpx;
+  position: relative;
+}
+
+.favorite-icon {
+  position: absolute;
+  right: 30rpx;
+  bottom: 30rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.favorite-icon image {
+  width: 60rpx;
+  height: 60rpx;
 }
 
 .guapai_xinx text {

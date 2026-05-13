@@ -31,7 +31,14 @@ Page({
         // 二维码
         qrCodeImage: '',
         // 经纪人信息
-        getBrokerAndAgencyById: ''
+        getBrokerAndAgencyById: '',
+        // 收藏功能
+        favoriteImages: {
+            collected: 'https://minio.hnssyin.cn/res/20260512/2bb58d6b5a3a4cf1a4460d1765646465.png',
+            uncollected: 'https://minio.hnssyin.cn/res/20260512/bac3f6a655494ad9bfd4d284e759189e.png'
+        },
+        isFavorite: false,
+        userId: null
     },
 
     // 获取二手房信息
@@ -175,6 +182,70 @@ Page({
         });
     },
 
+    checkFavoriteStatus() {
+        request({
+            url: '/sys/favorite/isFavorite',
+            method: 'GET',
+            data: {
+                projectId: this.house_id,
+                projectType: 2
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                this.setData({ isFavorite: res.data.data });
+            }
+        }).catch(() => { });
+    },
+
+    toggleFavorite() {
+        if (this.data.isFavorite) {
+            this.removeFavorite();
+        } else {
+            this.addFavorite();
+        }
+    },
+
+    addFavorite() {
+        request({
+            url: '/sys/favorite/add',
+            method: 'PUT',
+            data: {
+                projectId: this.house_id,
+                projectType: 2,
+                userId: this.data.userId || 0
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                wx.showToast({ title: '收藏成功', icon: 'success' });
+                this.setData({ isFavorite: true });
+            } else {
+                wx.showToast({ title: res.data.msg || '收藏失败', icon: 'none' });
+            }
+        }).catch(() => {
+            wx.showToast({ title: '收藏失败', icon: 'none' });
+        });
+    },
+
+    removeFavorite() {
+        request({
+            url: '/sys/favorite/delete',
+            method: 'PUT',
+            data: {
+                projectIds: [this.house_id],
+                projectType: 2
+            }
+        }).then(res => {
+            if (res.data.code === 0) {
+                wx.showToast({ title: '已取消收藏', icon: 'success' });
+                this.setData({ isFavorite: false });
+            } else {
+                wx.showToast({ title: res.data.msg || '取消失败', icon: 'none' });
+            }
+        }).catch(() => {
+            wx.showToast({ title: '取消失败', icon: 'none' });
+        });
+    },
+
     /**
      * 生命周期函数--监听页面加载
      */
@@ -183,6 +254,7 @@ Page({
         this.getTwoInfo()
         this.getQrCode()
         this.getEnterpriseInfo()
+        this.checkFavoriteStatus()
     },
 
     /**

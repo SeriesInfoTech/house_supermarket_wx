@@ -24,10 +24,6 @@
                         <t-tag class="margin-16" theme="success"
                             style="background-color: #97bcfc9f;border-color: #1f6ced;color: #1f6ced; letter-spacing: 1.5rpx; height: 40rpx; font-size: 20rpx; text-align: center; line-height: 30rpx;">待售</t-tag>
                     </view>
-                    <view class="favorite-icon" catchtap="toggleFavorite">
-                        <image src="{{isFavorite ? favoriteImages.collected : favoriteImages.uncollected}}"
-                            mode="aspectFit"></image>
-                    </view>
                 </view>
 
                 <view class="house-code-row">
@@ -105,6 +101,12 @@
                 </view>
                 <text class="address-text">{{baseInfo.projectAddress || '暂无'}}</text>
             </navigator>
+
+            <!-- 收藏图标 -->
+            <view class="favorite-icon" catchtap="toggleFavorite">
+                <image src="{{isFavorite ? favoriteImages.collected : favoriteImages.uncollected}}" mode="aspectFit">
+                </image>
+            </view>
         </view>
 
 

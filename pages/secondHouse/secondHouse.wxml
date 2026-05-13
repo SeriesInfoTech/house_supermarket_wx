@@ -66,9 +66,6 @@
           </view>
         </view>
       </navigator>
-      <view class="favorite-icon" catchtap="toggleFavorite" data-id="{{item.id}}">
-        <image src="{{favoriteMap[item.id] ? favoriteImages.collected : favoriteImages.uncollected}}" mode="aspectFit"></image>
-      </view>
     </view>
   </view>
 </view>
