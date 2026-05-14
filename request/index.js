@@ -1,7 +1,7 @@
 let ajaxTimes = 0;
-// const baseUrl = "https://res.hnssyin.cn";
+const baseUrl = "https://res.hnssyin.cn";
 // const baseUrl = "http://10.104.0.106:18040";
-const baseUrl = "http://192.168.2.154:8080";
+// const baseUrl = "http://192.168.2.154:8080";
 // const baseUrl = "http://10.102.33.194:8080";
 // const baseUrl = "http://10.102.197.97:8080";
 
