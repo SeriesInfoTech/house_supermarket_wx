@@ -34,26 +34,26 @@
     <view class="function-grid">
       <view class="function-item" bindtap="navigateToHouses">
         <view class="function-icon gradient-bg">
-          <text class="icon-text">🏠</text>
+          <image src="https://minio.hnssyin.cn/res/20260514/563727128f0d4c08b3ba326eb0eec906.png" class="icon-image" mode="aspectFit"></image>
         </view>
         <text class="function-name">我的房产</text>
       </view>
       <view class="function-item" bindtap="navigateToCertificates">
         <view class="function-icon gradient-bg">
-          <text class="icon-text">📄</text>
+          <image src="https://minio.hnssyin.cn/res/20260514/bea98ae078e64550981c3a4cfb0b3e4a.png" class="icon-image" mode="aspectFit"></image>
         </view>
         <text class="function-name">证件办理</text>
       </view>
       <view class="function-item" bindtap="navigateToNotifications">
         <view class="function-icon gradient-bg">
-          <text class="icon-text">🔔</text>
+          <image src="https://minio.hnssyin.cn/res/20260514/14fe84e8f767460bbeb9acbe7b07403c.png" class="icon-image" mode="aspectFit"></image>
         </view>
         <text class="function-name">消息通知</text>
         <view class="notification-badge" wx:if="{{notificationCount > 0}}">{{notificationCount}}</view>
       </view>
       <view class="function-item" bindtap="navigateToFavorites">
         <view class="function-icon gradient-bg">
-          <text class="icon-text">❤️</text>
+          <image src="https://minio.hnssyin.cn/res/20260514/86fab41da23a43bfb5d226520fdc4ce8.png" class="icon-image" mode="aspectFit"></image>
         </view>
         <text class="function-name">我的收藏</text>
       </view>

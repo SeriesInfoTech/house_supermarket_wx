@@ -148,6 +148,11 @@
   font-size: 54rpx;
 }
 
+.icon-image {
+  width: 54rpx;
+  height: 54rpx;
+}
+
 .function-name {
   font-size: 28rpx;
   color: #333;
