@@ -17,6 +17,11 @@ Page({
     this.fetchMessages();
   },
 
+  onShow: function () {
+    // 每次页面显示时刷新消息列表
+    this.fetchMessages();
+  },
+
   // 获取消息类型文本
   getNoticeTypeText: function (type) {
     const typeMap = {

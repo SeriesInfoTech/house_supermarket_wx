@@ -1,10 +1,12 @@
 // personal.js
+import { request } from '../../request/index.js';
+
 Page({
   data: {
     userInfo: {},
     userId: '10086753',
     memberProgress: 68,
-    notificationCount: 3,
+    notificationCount: 0,
     propertyCount: 2,
     contractCount: 3
   },
@@ -15,6 +17,14 @@ Page({
     
     // 获取用户数据
     this.getUserData();
+
+    // 获取未读消息数
+    this.getUnreadCount();
+  },
+
+  onShow: function() {
+    // 每次页面显示时刷新未读消息数
+    this.getUnreadCount();
   },
 
   // 获取用户信息
@@ -34,6 +44,24 @@ Page({
     }
   },
 
+  // 获取未读消息数
+  getUnreadCount: async function() {
+    try {
+      const result = await request({
+        method: 'GET',
+        url: '/sys/notice/mynotice/unread'
+      });
+
+      if (result.data?.code === 0) {
+        this.setData({
+          notificationCount: result.data.data || 0
+        });
+      }
+    } catch (error) {
+      console.error('获取未读消息数失败:', error);
+    }
+  },
+
   // 获取用户数据
   getUserData: function() {
     // 这里应该是从服务器获取数据的逻辑
@@ -48,7 +76,6 @@ Page({
       const userData = {
         userId: '10086753',
         memberProgress: 68,
-        notificationCount: 3,
         propertyCount: 2,
         contractCount: 3
       };
@@ -92,10 +119,6 @@ Page({
   navigateToNotifications: function() {
     wx.navigateTo({
       url: '/pages/notifications/notifications'
-    });
-    // 清除未读消息数
-    this.setData({
-      notificationCount: 0
     });
   },
 
