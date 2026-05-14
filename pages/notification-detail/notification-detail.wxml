@@ -1,0 +1,34 @@
+<view class="page">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+
+  <!-- 详情内容 -->
+  <view class="detail-container" wx:if="{{!loading && detail}}">
+    <!-- 标题区域 -->
+    <view class="header">
+      <view class="title">{{detail.title}}</view>
+      <view class="meta">
+        <view class="message-type tag-{{detail.noticeTypeColor}}">
+          {{detail.noticeTypeText}}
+        </view>
+        <view class="sender">{{detail.senderName}}</view>
+        <view class="time">{{detail.senderDate}}</view>
+      </view>
+    </view>
+
+    <!-- 分隔线 -->
+    <view class="divider"></view>
+
+    <!-- 内容区域 -->
+    <view class="content">
+      <rich-text class="content-text" nodes="{{detail.content}}"></rich-text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !detail}}">
+    <t-empty description="消息不存在" />
+  </view>
+</view>

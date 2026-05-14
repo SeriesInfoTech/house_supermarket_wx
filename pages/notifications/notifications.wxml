@@ -1,0 +1,31 @@
+<view class="page">
+  <!-- 消息列表 -->
+  <view class="message-list" wx:if="{{list.length > 0}}">
+    <view 
+      class="message-item {{item.readStatus === 0 ? 'unread' : ''}}" 
+      wx:for="{{list}}" 
+      wx:key="id"
+      data-item="{{item}}"
+      bindtap="viewDetail"
+    >
+      <view class="message-header">
+        <view class="message-type tag-{{item.noticeTypeColor}}">
+          {{item.noticeTypeText}}
+        </view>
+        <view class="message-time">{{item.senderDate}}</view>
+      </view>
+      <view class="message-title">{{item.title}}</view>
+      <rich-text class="message-content" nodes="{{item.content}}"></rich-text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <t-empty description="暂无消息" />
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+  </view>
+</view>

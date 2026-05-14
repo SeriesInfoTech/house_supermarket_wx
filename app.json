@@ -23,7 +23,9 @@
     "pages/presaleList/presaleList",
     "pages/forsaleHouse/forsaleHouse",
     "pages/newForOld-detail/newForOld-detail",
-    "pages/favorites/favorites"
+    "pages/favorites/favorites",
+    "pages/notifications/notifications",
+    "pages/notification-detail/notification-detail"
   ],
   "usingComponents": {
     "van-tag": "@vant/weapp/tag/index",

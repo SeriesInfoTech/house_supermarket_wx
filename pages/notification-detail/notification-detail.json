@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "消息详情",
+  "usingComponents": {
+    "t-tag": "tdesign-miniprogram/tag/tag",
+    "t-empty": "tdesign-miniprogram/empty/empty"
+  }
+}

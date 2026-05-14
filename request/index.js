@@ -7,7 +7,7 @@ const baseUrl = "https://res.hnssyin.cn";
 
 export const request = (params) => {
   let header = { ...params.header };
-  if (params.url.includes("/auth/") || params.url.includes("/sys/favorite/")) {
+  if (params.url.includes("/auth/") || params.url.includes("/sys/favorite/") || params.url.includes("/sys/notice/")) {
     header["Authorization"] = wx.getStorageSync("token");
   }
 
@@ -48,3 +48,4 @@ export const request = (params) => {
 export {
   baseUrl
 };
+
